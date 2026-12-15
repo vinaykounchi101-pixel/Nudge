@@ -1,0 +1,7 @@
+/* Theme variables for Nudge */
+:root {
+  --nudge-bg: #ffffff;
+  --nudge-fg: #111827;
+  --nudge-muted: #6b7280;
+  --nudge-border: #e5e7eb;
+}

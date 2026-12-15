@@ -1,0 +1,6 @@
+/* Design tokens for Nudge (expanded during approved UI phases) */
+:root {
+  --nudge-radius-sm: 0.375rem;
+  --nudge-radius-md: 0.5rem;
+  --nudge-radius-lg: 0.75rem;
+}
