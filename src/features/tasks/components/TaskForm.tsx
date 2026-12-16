@@ -64,6 +64,10 @@ export function TaskForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) {
+      return;
+    }
+
     const trimmedTitle = title.trim();
 
     if (trimmedTitle.length === 0) {
@@ -83,20 +87,24 @@ export function TaskForm({
     const trimmedDesc = description.trim();
     const dueDateIso = fromDateTimeLocalValue(dueDateLocal);
 
-    if (isEditing && task) {
-      await onUpdate(task.id, {
-        title: trimmedTitle,
-        description: trimmedDesc.length > 0 ? trimmedDesc : null,
-        priority,
-        dueDate: dueDateIso,
-      });
-    } else {
-      await onCreate({
-        title: trimmedTitle,
-        description: trimmedDesc.length > 0 ? trimmedDesc : null,
-        priority,
-        dueDate: dueDateIso,
-      });
+    try {
+      if (isEditing && task) {
+        await onUpdate(task.id, {
+          title: trimmedTitle,
+          description: trimmedDesc.length > 0 ? trimmedDesc : null,
+          priority,
+          dueDate: dueDateIso,
+        });
+      } else {
+        await onCreate({
+          title: trimmedTitle,
+          description: trimmedDesc.length > 0 ? trimmedDesc : null,
+          priority,
+          dueDate: dueDateIso,
+        });
+      }
+    } catch {
+      // Mutation error state is surfaced via serverError prop without unhandled rejection.
     }
   }
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/lib/constants";
-import { handleRoute, okResponse } from "@/server/api/response";
+import { handleRoute, okResponse, parseJsonBody } from "@/server/api/response";
+import { confirmationService } from "@/server/services/confirmation.service";
 import { conversationService } from "@/server/services/conversation.service";
 import {
   conversationIdParamSchema,
@@ -16,7 +17,20 @@ export async function GET(_request: Request, context: RouteContext) {
     const userId = getCurrentUserId();
     const { id } = conversationIdParamSchema.parse(await context.params);
     const data = await conversationService.getWithMessages(userId, id);
-    return okResponse(data);
+    const confirmations = await confirmationService.listForConversation(
+      userId,
+      id,
+    );
+    return okResponse({
+      ...data,
+      confirmations: confirmations.map((c) => ({
+        id: c.id,
+        status: c.status,
+        actionType: c.actionType,
+        expiresAt: c.expiresAt.toISOString(),
+        resolvedAt: c.resolvedAt ? c.resolvedAt.toISOString() : null,
+      })),
+    });
   });
 }
 
@@ -24,7 +38,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   return handleRoute(async () => {
     const userId = getCurrentUserId();
     const { id } = conversationIdParamSchema.parse(await context.params);
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = updateConversationSchema.parse(body);
     const conversation = await conversationService.updateTitle(
       userId,

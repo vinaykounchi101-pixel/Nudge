@@ -120,6 +120,7 @@ describe("ConfirmationService", () => {
         userId === row.userId && id === row.id ? row : null,
       ),
       listPendingForConversation: vi.fn(async () => []),
+      listForConversation: vi.fn(async () => [row]),
       transitionFromPending: vi.fn(async (userId, id, nextStatus) => {
         if (
           userId !== row.userId ||

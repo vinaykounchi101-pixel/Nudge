@@ -1,7 +1,7 @@
 import { voiceProviderFactory } from "@/agent/providers/voice";
 import { getCurrentUserId } from "@/lib/constants";
 import { ValidationError } from "@/lib/errors";
-import { handleRoute, okResponse } from "@/server/api/response";
+import { handleRoute, okResponse, parseJsonBody } from "@/server/api/response";
 import { voiceService } from "@/server/services/voice.service";
 import {
   ALLOWED_AUDIO_MIME_TYPES,
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
       });
     }
 
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = voiceTranscribeJsonSchema.parse(body);
 
     const estimatedBytes = Math.floor((parsed.audioBase64.length * 3) / 4);

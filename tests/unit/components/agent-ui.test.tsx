@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgentToggleControl } from "@/features/agent/components/AgentToggleControl";
 import { ConfirmationCard } from "@/features/agent/components/ConfirmationCard";
+import { ConversationSidebar } from "@/features/agent/components/ConversationSidebar";
 import { ToolCallCard } from "@/features/agent/components/ToolCallCard";
 
 afterEach(() => {
@@ -54,5 +55,72 @@ describe("Agent UI components", () => {
     const confirmBtn = screen.getByRole("button", { name: /Confirm Delete/i });
     expect((confirmBtn as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText("Enable agent to confirm deletion.")).toBeTruthy();
+  });
+
+  it("hydrates persisted CONFIRMED, CANCELLED, and EXPIRED states on reload (AUD-HYBRID-04)", () => {
+    const qc = new QueryClient();
+    const { rerender } = render(
+      <QueryClientProvider client={qc}>
+        <ConfirmationCard
+          confirmationId="11111111-1111-4111-8111-111111111111"
+          title="Old task"
+          summary="Confirm"
+          agentEnabled={true}
+          persistedStatus="CONFIRMED"
+        />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText('Deleted "Old task".')).toBeTruthy();
+    expect(
+      screen.queryByRole("button", { name: /Confirm Delete/i }),
+    ).toBeNull();
+
+    rerender(
+      <QueryClientProvider client={qc}>
+        <ConfirmationCard
+          confirmationId="11111111-1111-4111-8111-111111111111"
+          title="Old task"
+          summary="Confirm"
+          agentEnabled={true}
+          persistedStatus="CANCELLED"
+        />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText('Cancelled deletion of "Old task".')).toBeTruthy();
+
+    rerender(
+      <QueryClientProvider client={qc}>
+        <ConfirmationCard
+          confirmationId="11111111-1111-4111-8111-111111111111"
+          title="Old task"
+          summary="Confirm"
+          agentEnabled={true}
+          persistedStatus="EXPIRED"
+        />
+      </QueryClientProvider>,
+    );
+    expect(
+      screen.getByText('Confirmation expired for "Old task".'),
+    ).toBeTruthy();
+  });
+
+  it("renders accessible conversation list error and retry action (AUD-HYBRID-03)", () => {
+    const onRetry = vi.fn();
+    render(
+      <ConversationSidebar
+        conversations={[]}
+        activeConversationId={null}
+        errorMessage="Failed to load conversations."
+        onRetry={onRetry}
+        onSelect={vi.fn()}
+        onRename={vi.fn()}
+        onDelete={vi.fn()}
+      />,
+    );
+
+    const alert = screen.getByRole("alert");
+    expect(alert.textContent).toContain("Failed to load conversations.");
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

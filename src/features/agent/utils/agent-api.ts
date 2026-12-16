@@ -2,6 +2,7 @@ import type {
   AgentSettingsDto,
   AgentSettingsPatchInput,
   ConfirmationActionResult,
+  ConversationConfirmationDto,
   ConversationDto,
   StoredMessageDto,
   ToolCallLogDto,
@@ -97,11 +98,13 @@ export async function fetchConversations(): Promise<ConversationDto[]> {
 export async function fetchConversationDetail(id: string): Promise<{
   conversation: ConversationDto;
   messages: StoredMessageDto[];
+  confirmations?: ConversationConfirmationDto[];
 }> {
   const res = await fetch(`/api/conversations/${id}`, { cache: "no-store" });
   return parseJsonOrThrow<{
     conversation: ConversationDto;
     messages: StoredMessageDto[];
+    confirmations?: ConversationConfirmationDto[];
   }>(res);
 }
 

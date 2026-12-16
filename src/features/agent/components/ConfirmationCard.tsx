@@ -1,19 +1,36 @@
 "use client";
 
 import { AlertTriangle, Check, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   useCancelActionMutation,
   useConfirmActionMutation,
 } from "@/features/agent/hooks/use-agent";
+import type { PersistedConfirmationStatus } from "@/features/agent/types/agent";
 
 interface ConfirmationCardProps {
   confirmationId: string;
   title: string;
   summary: string;
   agentEnabled: boolean;
+  persistedStatus?: PersistedConfirmationStatus;
   onResolved?: (outcome: "confirmed" | "cancelled", title: string) => void;
+}
+
+type CardResolution = "pending" | "confirmed" | "cancelled" | "expired";
+
+function toResolution(status?: PersistedConfirmationStatus): CardResolution {
+  switch (status) {
+    case "CONFIRMED":
+      return "confirmed";
+    case "CANCELLED":
+      return "cancelled";
+    case "EXPIRED":
+      return "expired";
+    default:
+      return "pending";
+  }
 }
 
 export function ConfirmationCard({
@@ -21,12 +38,19 @@ export function ConfirmationCard({
   title,
   summary,
   agentEnabled,
+  persistedStatus,
   onResolved,
 }: ConfirmationCardProps) {
-  const [resolution, setResolution] = useState<
-    "pending" | "confirmed" | "cancelled"
-  >("pending");
+  const [resolution, setResolution] = useState<CardResolution>(() =>
+    toResolution(persistedStatus),
+  );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (persistedStatus && persistedStatus !== "PENDING") {
+      setResolution(toResolution(persistedStatus));
+    }
+  }, [persistedStatus]);
 
   const confirmMutation = useConfirmActionMutation();
   const cancelMutation = useCancelActionMutation();
@@ -114,7 +138,9 @@ export function ConfirmationCard({
         <p className="mt-2 font-medium text-amber-900">
           {resolution === "confirmed"
             ? `Deleted "${title}".`
-            : `Cancelled deletion of "${title}".`}
+            : resolution === "expired"
+              ? `Confirmation expired for "${title}".`
+              : `Cancelled deletion of "${title}".`}
         </p>
       )}
     </div>

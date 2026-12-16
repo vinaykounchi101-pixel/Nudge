@@ -137,6 +137,19 @@ export class ConfirmationService {
   ): Promise<PendingActionRow[]> {
     return this.repo.listPendingForConversation(userId, conversationId);
   }
+
+  async listForConversation(
+    userId: string,
+    conversationId: string,
+    now = new Date(),
+  ): Promise<PendingActionRow[]> {
+    const rows = await this.repo.listForConversation(userId, conversationId);
+    return rows.map((row) =>
+      row.status === "PENDING" && row.expiresAt.getTime() <= now.getTime()
+        ? { ...row, status: "EXPIRED" }
+        : row,
+    );
+  }
 }
 
 export const confirmationService = new ConfirmationService();

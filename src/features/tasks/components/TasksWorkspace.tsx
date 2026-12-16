@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { DeleteTaskDialog } from "@/features/tasks/components/DeleteTaskDialog";
 import { TaskFilters } from "@/features/tasks/components/TaskFilters";
@@ -35,13 +35,26 @@ interface TasksWorkspaceProps {
 
 export function TasksWorkspace({ embedded = false }: TasksWorkspaceProps) {
   const [filters, setFilters] = useState<ListTasksFilters>(DEFAULT_FILTERS);
+  const [debouncedQuery, setDebouncedQuery] = useState(DEFAULT_FILTERS.q ?? "");
   const [formOpen, setFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<TaskDto | null>(null);
   const [deletingTask, setDeletingTask] = useState<TaskDto | null>(null);
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
-  const tasksQuery = useTasksQuery(filters);
+  useEffect(() => {
+    const raw = filters.q ?? "";
+    if (raw === "") {
+      setDebouncedQuery("");
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(raw);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [filters.q]);
+
+  const tasksQuery = useTasksQuery({ ...filters, q: debouncedQuery });
   const createMutation = useCreateTaskMutation();
   const updateMutation = useUpdateTaskMutation();
   const completeMutation = useCompleteTaskMutation();

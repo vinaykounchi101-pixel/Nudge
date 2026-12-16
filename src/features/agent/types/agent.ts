@@ -64,10 +64,21 @@ export interface ToolCallLogDto {
   createdAt: string;
 }
 
+export type PersistedConfirmationStatus =
+  "PENDING" | "CONFIRMED" | "CANCELLED" | "EXPIRED";
+
+export interface ConversationConfirmationDto {
+  id: string;
+  status: PersistedConfirmationStatus;
+  actionType: string;
+  expiresAt: string;
+  resolvedAt: string | null;
+}
+
 export interface ConfirmationActionResult {
   confirmation: {
     id: string;
-    status: "PENDING" | "CONFIRMED" | "CANCELLED" | "EXPIRED";
+    status: PersistedConfirmationStatus;
     resolvedAt: string | null;
   };
   deletedTaskId?: string;

@@ -1,7 +1,7 @@
 import { runAgent } from "@/agent/run-agent";
 import { getCurrentUserId } from "@/lib/constants";
 import { ValidationError } from "@/lib/errors";
-import { handleRoute } from "@/server/api/response";
+import { handleRoute, parseJsonBody } from "@/server/api/response";
 import {
   chatRequestSchema,
   extractUserMessageText,
@@ -10,7 +10,7 @@ import {
 export async function POST(request: Request) {
   return handleRoute(async (requestId) => {
     const userId = getCurrentUserId();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = chatRequestSchema.parse(body);
     const message = extractUserMessageText(parsed);
 

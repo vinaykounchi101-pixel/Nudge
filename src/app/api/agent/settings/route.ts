@@ -1,5 +1,5 @@
 import { getCurrentUserId } from "@/lib/constants";
-import { handleRoute, okResponse } from "@/server/api/response";
+import { handleRoute, okResponse, parseJsonBody } from "@/server/api/response";
 import { agentSettingsService } from "@/server/services/agent-settings.service";
 import { agentSettingsUpdateSchema } from "@/validation/agent.schema";
 
@@ -32,7 +32,7 @@ export async function GET() {
 export async function PATCH(request: Request) {
   return handleRoute(async () => {
     const userId = getCurrentUserId();
-    const body = await request.json();
+    const body = await parseJsonBody(request);
     const parsed = agentSettingsUpdateSchema.parse(body);
     const status = await agentSettingsService.updateSettings(userId, parsed);
     return okResponse(formatSettingsResponse(status));

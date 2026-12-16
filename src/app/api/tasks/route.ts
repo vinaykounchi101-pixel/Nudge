@@ -1,19 +1,10 @@
 import { getCurrentUserId } from "@/lib/constants";
-import { ValidationError } from "@/lib/errors";
-import { handleRoute, okResponse } from "@/server/api/response";
+import { handleRoute, okResponse, parseJsonBody } from "@/server/api/response";
 import { taskService } from "@/server/services/task.service";
 import {
   createTaskSchema,
   listTasksQuerySchema,
 } from "@/validation/task.schema";
-
-async function parseJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch {
-    throw new ValidationError("Request body must be valid JSON.");
-  }
-}
 
 export async function GET(request: Request) {
   return handleRoute(async () => {

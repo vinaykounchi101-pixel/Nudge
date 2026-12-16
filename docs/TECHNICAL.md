@@ -12,13 +12,15 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - `src/components/*` & `src/features/*` → `/api/*` only.
 
 ## Classic TODO (Phase 1)
-- **Validation (`src/validation/task.schema.ts`):** `createTaskSchema`, `updateTaskSchema`, `listTasksQuerySchema`, `taskIdParamSchema`.
+- **Classic TODO (Phase 1):** `TaskService` + `TaskRepository` (`tasks`), `TasksWorkspace` (250ms debounced `q` search), `TaskForm` (safe `try/catch` submit & pending guard), `Dialog` (focus trap + focus restoration).
+- **API Helpers (`src/server/api/response.ts`):** `parseJsonBody(request)` maps malformed JSON to `400 VALIDATION_ERROR` across all JSON routes.
+- **Confirmed Actions Hydration:** `GET /api/conversations/[id]` returns `confirmations` (`PENDING`, `CONFIRMED`, `CANCELLED`, `EXPIRED`) via `ConfirmationService.listForConversation()` so `ConfirmationCard` renders accurate persisted status on reload.
 - **Service & Repo:** `TaskService` + `TaskRepository` scoped by `userId` and targeting `nudge_test` in `NODE_ENV === "test"`.
 - **UI (`src/features/tasks/`):** `TasksWorkspace` (supports `embedded` prop inside `HybridWorkspace`), `TaskFilters`, `TaskList`, `TaskItem`, `TaskForm`, `DeleteTaskDialog`.
 
 ## Agentic AI Architecture (Phase 2)
 - **Provider Abstraction (`src/agent/providers/`):** `ModelProviderFactory` (`ProviderRegistryFactory`) decouples orchestration from provider SDKs. `GeminiProviderAdapter` reads `GOOGLE_GENERATIVE_AI_API_KEY ?? GEMINI_API_KEY` and `AI_MODEL` (default `gemini-2.5-flash`; live-verified with `gemini-3.5-flash-lite`) via `getServerEnv()` (which normalizes empty-string optional AI env vars to `undefined`) and classifies 429/timeout/auth/provider errors safely.
-- **Tools (`src/agent/tools/`):** 7 approved tools (`createTask`, `getAllTasks`, `getTaskById`, `updateTask`, `deleteTask`, `completeTask`, `getPendingTasks`) built via `buildTaskTools(ctx)` with `userId` bound in closure, Zod input validation, and `{ ok: true, data } | { ok: false, error }` envelopes. `deleteTask` creates a `pending_actions` row via `ConfirmationService` and never deletes directly.
+- **Tools (`src/agent/tools/`):** 7 approved tools (`createTask`, `getAllTasks`, `getTaskById`, `updateTask`, `deleteTask`, `completeTask`, `getPendingTasks`) built via `buildTaskTools(ctx)` with `userId` bound in closure, Zod input validation, and `{ ok: true, data } | { ok: false, error }` envelopes. `createTask` and `updateTask` use string-typed tool input schemas (`createTaskToolSchema`, `updateTaskToolSchema`) at the AI SDK boundary and parse `createTaskSchema`/`updateTaskSchema` once inside the execution handler to avoid double-transforming `dueDate`. `deleteTask` creates a `pending_actions` row via `ConfirmationService` and never deletes directly.
 - **Orchestrator (`src/agent/run-agent.ts`):** Enforces `agentSettingsService.assertEnabled(userId)`, manages isolated conversation history (`MAX_HISTORY_MESSAGES`), runs `streamText` with `stepCountIs(MAX_AGENT_STEPS)`, `maxOutputTokens`, `maxRetries`, and `AbortSignal.timeout(AI_REQUEST_TIMEOUT_MS)`, streams AI SDK UI message stream, and persists assistant parts + `tool_call_logs`.
 - **Agent UI (`src/features/agent/`):** `HybridWorkspace` (desktop split view + mobile tabs + "Focus Manual Tasks" toggle), `AgentToggleControl` (`role="switch"` backed by `/api/agent/settings`), `ChatPanel` (`useChat` + `DefaultChatTransport`), `ConversationSidebar`, `ToolCallCard`, `ConfirmationCard`, and `TracePanel`.
 

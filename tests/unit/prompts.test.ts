@@ -12,6 +12,7 @@ describe("buildSystemPrompt", () => {
     expect(prompt).toContain("Asia/Kolkata");
     expect(prompt).toContain("2026-12-16T10:00:00.000Z");
     expect(prompt).toContain("ok: true");
+    expect(prompt).toContain("omitted or failed to apply");
     expect(prompt).toContain("untrusted user data");
     expect(prompt).toContain("confirmation_required");
     expect(prompt).toContain("Hinglish");

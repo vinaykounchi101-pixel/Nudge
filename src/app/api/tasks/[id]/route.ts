@@ -1,20 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserId } from "@/lib/constants";
-import { ValidationError } from "@/lib/errors";
-import { handleRoute, okResponse } from "@/server/api/response";
+import { handleRoute, okResponse, parseJsonBody } from "@/server/api/response";
 import { taskService } from "@/server/services/task.service";
 import { taskIdParamSchema, updateTaskSchema } from "@/validation/task.schema";
 
 interface RouteContext {
   params: Promise<{ id: string }>;
-}
-
-async function parseJsonBody(request: Request): Promise<unknown> {
-  try {
-    return await request.json();
-  } catch {
-    throw new ValidationError("Request body must be valid JSON.");
-  }
 }
 
 export async function GET(_request: Request, context: RouteContext) {

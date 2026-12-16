@@ -187,4 +187,121 @@ describe("Agent task tools", () => {
       error: { code: "NOT_FOUND", message: "Task not found." },
     });
   });
+
+  it("preserves createTask dueDate across AI SDK schema boundary without double-parsing (AUD-AGENT-04)", async () => {
+    const createMock = vi.fn(
+      async (
+        _userId: string,
+        input: { dueDate?: Date | null; priority?: string; title: string },
+      ) =>
+        makeTask({
+          title: input.title,
+          priority: (input.priority as "LOW" | "MEDIUM" | "HIGH") ?? "MEDIUM",
+          dueDate: input.dueDate ?? null,
+        }),
+    );
+    const mockTaskService = {
+      create: createMock,
+    } as unknown as TaskService;
+
+    const tools = buildTaskTools(
+      {
+        userId: "user-1",
+        now: new Date("2026-12-16T10:00:00.000Z"),
+        timezone: "Asia/Kolkata",
+      },
+      { taskService: mockTaskService },
+    );
+
+    const exec = (input: unknown) =>
+      tools.createTask.execute!(input as never, {} as never);
+
+    // Test A: Create with valid ISO dueDate string -> service receives Date
+    const withDue = await exec({
+      title: "Submit project report",
+      priority: "HIGH",
+      dueDate: "2026-12-17T18:29:59.000Z",
+    });
+    expect(withDue).toMatchObject({
+      ok: true,
+      data: {
+        task: {
+          title: "Submit project report",
+          priority: "HIGH",
+          dueDate: "2026-12-17T18:29:59.000Z",
+        },
+      },
+    });
+    expect(createMock).toHaveBeenLastCalledWith(
+      "user-1",
+      expect.objectContaining({
+        title: "Submit project report",
+        priority: "HIGH",
+        dueDate: new Date("2026-12-17T18:29:59.000Z"),
+      }),
+    );
+
+    // Test B: Create without dueDate (omitted)
+    const omittedDue = await exec({ title: "No due date task" });
+    expect(omittedDue).toMatchObject({
+      ok: true,
+      data: { task: { title: "No due date task", dueDate: null } },
+    });
+
+    // Test C: Create with explicit null dueDate
+    const nullDue = await exec({
+      title: "Null due date task",
+      dueDate: null,
+    });
+    expect(nullDue).toMatchObject({
+      ok: true,
+      data: { task: { title: "Null due date task", dueDate: null } },
+    });
+
+    // Test D: Invalid dueDate rejected safely without calling service
+    const callsBeforeInvalid = createMock.mock.calls.length;
+    const invalidDue = await exec({
+      title: "Bad date task",
+      dueDate: "not-a-valid-date",
+    });
+    expect(invalidDue).toMatchObject({
+      ok: false,
+      error: { code: "VALIDATION_ERROR" },
+    });
+    expect(createMock.mock.calls.length).toBe(callsBeforeInvalid);
+
+    // Test E: Priority and title preservation
+    const lowPriority = await exec({
+      title: "Low priority task",
+      priority: "LOW",
+    });
+    expect(lowPriority).toMatchObject({
+      ok: true,
+      data: { task: { title: "Low priority task", priority: "LOW" } },
+    });
+
+    // Test F: Simulate AI SDK inputSchema.parse() before execute()
+    const rawSdkInput = {
+      title: "SDK boundary task",
+      priority: "HIGH",
+      dueDate: "2026-12-18T09:00:00+05:30",
+    };
+    const sdkParsed = (
+      tools.createTask.inputSchema as unknown as {
+        parse: (v: unknown) => unknown;
+      }
+    ).parse(rawSdkInput);
+    expect(typeof (sdkParsed as { dueDate?: unknown }).dueDate).toBe("string");
+    const sdkResult = await exec(sdkParsed);
+    expect(sdkResult).toMatchObject({
+      ok: true,
+      data: {
+        task: {
+          title: "SDK boundary task",
+          priority: "HIGH",
+          dueDate: "2026-12-18T03:30:00.000Z",
+        },
+      },
+    });
+  });
 });

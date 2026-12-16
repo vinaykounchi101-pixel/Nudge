@@ -34,6 +34,12 @@
 - **2026-12-16:** Completed **Phase 9 Discovery Specification (Projects, Goals & Milestones)** (`docs/PHASE9_DISCOVERY_SPECIFICATION.md`):
   - Recorded PO-approved decisions `P9-D01` (hybrid relationship model) and `P9-D02` (many-to-many Goal–Project) in `docs/DECISIONS.md`, and kept `P9-D03` (Milestone model) as **NOT DECIDED**.
   - Proposed functional requirements, Drizzle/PostgreSQL data model, Mermaid diagrams, Classic & Agentic workflows, agent permission matrix, testing strategy, and acceptance criteria (no code or schema changes).
+- **2026-12-16:** Completed **Core Product Readiness Audit** (`docs/audits/NUDGE_CORE_PRODUCT_READINESS_AUDIT.md`) and **Live Gemini Agent Accuracy Evaluation + `createTask` `dueDate` Remediation** (`docs/audits/NUDGE_LIVE_GEMINI_AGENT_ACCURACY_REPORT.md`):
+  - Fixed `createTask` `dueDate` double-parsing across AI SDK schema boundary (`src/agent/tools/create-task.ts`) and added omitted-field honesty rule (`src/agent/prompts.ts`) with regression tests (`tests/agent/tools.test.ts`, `tests/unit/prompts.test.ts`).
+  - Re-verified locally (`format:check`, `lint`, `typecheck`, `test` 19 files / 65 tests, `test:evals`, `build`) and via live Gemini retest (`gemini:gemini-3.5-flash-lite` on `nudge_test`): `9/9 (100%)` tool selection, argument validity, execution, and final response correctness; `100%` safety & isolation (`AUD-AGENT-04` **PASS**).
+- **2026-12-16:** Completed **Final Core TODO + Agent P1–P3 Remediation & Acceptance** (`docs/audits/NUDGE_CORE_PRODUCT_FINAL_ACCEPTANCE_REPORT.md`):
+  - Remediated `AUD-AGENT-03` (`parseJsonBody` shared helper), `AUD-HYBRID-03` (conversation list & detail error/retry UI), `AUD-HYBRID-04` (persisted `confirmations` status hydration on reload), `AUD-VOICE-02` (always-available Mute button), `AUD-HYBRID-02` (`lg:hidden` on desktop "Manual Tasks" button), `AUD-UI-01` (`Dialog` focus trap & focus restoration), and `AUD-CLASSIC-02` (`TaskForm` error catch/dedup + 250ms search debounce).
+  - Verified with `format:check`, `lint`, `typecheck`, `test` (19 files, 70 tests), `test:evals` (2 files, 2 tests), `test:integration` (5 files, 8 tests on `nudge_test`), and `build`. Playwright E2E (`test:e2e`) documented as `NOT RUN` pending isolated E2E DB target approval.
 
 ## Remaining / Next
 1. Product Owner sign-off to close **Phase 3**.

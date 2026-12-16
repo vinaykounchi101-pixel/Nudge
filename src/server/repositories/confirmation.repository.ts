@@ -24,6 +24,10 @@ export interface ConfirmationRepositoryContract {
     userId: string,
     conversationId: string,
   ): Promise<PendingActionRow[]>;
+  listForConversation(
+    userId: string,
+    conversationId: string,
+  ): Promise<PendingActionRow[]>;
   transitionFromPending(
     userId: string,
     id: string,
@@ -101,6 +105,20 @@ export class ConfirmationRepository implements ConfirmationRepositoryContract {
           eq(table.conversationId, conversationId),
           eq(table.status, "PENDING"),
         ),
+      )
+      .orderBy(desc(table.createdAt));
+  }
+
+  async listForConversation(
+    userId: string,
+    conversationId: string,
+  ): Promise<PendingActionRow[]> {
+    const { db, table } = this.resolveDbAndTable();
+    return db
+      .select()
+      .from(table)
+      .where(
+        and(eq(table.userId, userId), eq(table.conversationId, conversationId)),
       )
       .orderBy(desc(table.createdAt));
   }

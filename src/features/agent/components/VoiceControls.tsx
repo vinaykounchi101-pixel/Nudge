@@ -136,25 +136,24 @@ export function VoiceControls({
                   Stop
                 </Button>
               )}
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={onToggleMute}
-                aria-pressed={isMuted}
-                aria-label={
-                  isMuted ? "Unmute voice output" : "Mute voice output"
-                }
-                className="h-7 px-2 text-xs"
-              >
-                {isMuted ? (
-                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-              </Button>
             </>
           )}
+
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={onToggleMute}
+            aria-pressed={isMuted}
+            aria-label={isMuted ? "Unmute voice output" : "Mute voice output"}
+            className="h-7 px-2 text-xs"
+          >
+            {isMuted ? (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </Button>
 
           <Button
             type="button"

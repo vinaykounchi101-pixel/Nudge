@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
-import { AppError } from "@/lib/errors";
+import { AppError, ValidationError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
+
+export async function parseJsonBody(request: Request): Promise<unknown> {
+  try {
+    return await request.json();
+  } catch {
+    throw new ValidationError("Request body must be valid JSON.");
+  }
+}
 
 export interface ApiErrorBody {
   error: {

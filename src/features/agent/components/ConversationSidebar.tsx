@@ -10,6 +10,9 @@ import type { ConversationDto } from "@/features/agent/types/agent";
 interface ConversationSidebarProps {
   conversations: ConversationDto[];
   activeConversationId: string | null;
+  isLoading?: boolean;
+  errorMessage?: string | null;
+  onRetry?: () => void;
   onSelect: (id: string | null) => void;
   onRename: (id: string, title: string) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
@@ -18,6 +21,9 @@ interface ConversationSidebarProps {
 export function ConversationSidebar({
   conversations,
   activeConversationId,
+  isLoading = false,
+  errorMessage = null,
+  onRetry,
   onSelect,
   onRename,
   onDelete,
@@ -69,6 +75,31 @@ export function ConversationSidebar({
           New Chat
         </Button>
       </div>
+
+      {isLoading && (
+        <p className="mt-2 text-xs text-neutral-500">
+          Loading conversations...
+        </p>
+      )}
+
+      {errorMessage && (
+        <div
+          role="alert"
+          className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-800"
+        >
+          <span>{errorMessage}</span>
+          {onRetry && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={onRetry}
+            >
+              Retry
+            </Button>
+          )}
+        </div>
+      )}
 
       {conversations.length > 0 && (
         <ul

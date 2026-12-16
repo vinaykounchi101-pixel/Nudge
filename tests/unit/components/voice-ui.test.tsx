@@ -160,4 +160,29 @@ describe("Voice UI Controls & Browser Fallback", () => {
     expect(findSuitableDeviceVoice(voices, "hi-IN")?.name).toBe("Hindi");
     expect(findSuitableDeviceVoice(voices, "mr-IN")).toBeNull();
   });
+
+  it("exposes Mute/Unmute button even before any replayable assistant reply (AUD-VOICE-02)", () => {
+    const onToggleMute = vi.fn();
+    render(
+      <VoiceControls
+        agentEnabled={true}
+        voiceLanguage="auto"
+        voiceAutoSend={false}
+        voiceTtsEnabled={true}
+        voiceStyle="indian-neutral"
+        isPlaying={false}
+        isMuted={false}
+        hasReplayableText={false}
+        voiceStatusMessage={null}
+        onUpdateSettings={vi.fn()}
+        onReplay={vi.fn()}
+        onStopAudio={vi.fn()}
+        onToggleMute={onToggleMute}
+      />,
+    );
+
+    const muteBtn = screen.getByRole("button", { name: "Mute voice output" });
+    fireEvent.click(muteBtn);
+    expect(onToggleMute).toHaveBeenCalledTimes(1);
+  });
 });

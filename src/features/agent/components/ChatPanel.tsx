@@ -289,6 +289,7 @@ export function ChatPanel({
             size="sm"
             variant="ghost"
             onClick={onReturnToManual}
+            className="lg:hidden"
           >
             Manual Tasks
           </Button>
@@ -298,6 +299,14 @@ export function ChatPanel({
       <ConversationSidebar
         conversations={conversationsQuery.data ?? []}
         activeConversationId={activeConversationId}
+        isLoading={conversationsQuery.isLoading}
+        errorMessage={
+          conversationsQuery.isError
+            ? conversationsQuery.error?.message ||
+              "Could not load conversations."
+            : null
+        }
+        onRetry={() => void conversationsQuery.refetch()}
         onSelect={(id) => {
           setActiveConversationId(id);
           if (id === null) {
@@ -355,7 +364,35 @@ export function ChatPanel({
       )}
 
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-        {messages.length === 0 && (
+        {activeConversationId && detailQuery.isLoading && (
+          <p role="status" className="text-xs text-neutral-500">
+            Loading conversation...
+          </p>
+        )}
+
+        {activeConversationId && detailQuery.isError && (
+          <div
+            role="alert"
+            className="flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {detailQuery.error?.message ||
+                "Could not load conversation messages."}
+            </span>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() => void detailQuery.refetch()}
+            >
+              <RotateCcw className="mr-1 h-3 w-3" aria-hidden="true" />
+              Retry
+            </Button>
+          </div>
+        )}
+
+        {messages.length === 0 && !detailQuery.isLoading && (
           <div className="rounded-xl border border-dashed border-neutral-200 bg-neutral-50 p-4 text-xs text-neutral-600">
             <p className="font-medium text-neutral-800">
               Ask Nudge to manage your tasks
@@ -425,6 +462,20 @@ export function ChatPanel({
                               : "Confirm deleting this task."
                           }
                           agentEnabled={agentEnabled}
+                          persistedStatus={
+                            detailQuery.data?.confirmations?.find(
+                              (c) => c.id === data.confirmationId,
+                            )?.status
+                          }
+                          onResolved={() => {
+                            if (activeConvRef.current) {
+                              void queryClient.invalidateQueries({
+                                queryKey: agentKeys.conversation(
+                                  activeConvRef.current,
+                                ),
+                              });
+                            }
+                          }}
                         />
                       )}
                     </div>

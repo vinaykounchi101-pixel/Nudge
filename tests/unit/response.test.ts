@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { ValidationError } from "@/lib/errors";
-import { errorResponse, handleRoute, okResponse } from "@/server/api/response";
+import {
+  errorResponse,
+  handleRoute,
+  okResponse,
+  parseJsonBody,
+} from "@/server/api/response";
 
 describe("HTTP response helpers", () => {
   it("creates structured ok and error responses", async () => {
@@ -45,6 +50,32 @@ describe("HTTP response helpers", () => {
       error: {
         code: "INTERNAL",
         message: "An unexpected error occurred.",
+      },
+    });
+  });
+
+  it("parseJsonBody parses valid JSON and maps malformed JSON to 400 VALIDATION_ERROR (AUD-AGENT-03)", async () => {
+    const validReq = new Request("http://localhost/api/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hello: "world" }),
+    });
+    expect(await parseJsonBody(validReq)).toEqual({ hello: "world" });
+
+    const malformedReq = new Request("http://localhost/api/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{bad-json",
+    });
+    const res = await handleRoute(async () => {
+      await parseJsonBody(malformedReq);
+      return okResponse({});
+    });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({
+      error: {
+        code: "VALIDATION_ERROR",
+        message: "Request body must be valid JSON.",
       },
     });
   });

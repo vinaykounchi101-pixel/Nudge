@@ -221,4 +221,42 @@ describe("Classic TODO UI components (FR-UI-001..007)", () => {
     });
     expect(onChange).toHaveBeenCalledWith({ ...filters, q: "milk" });
   });
+
+  it("handles rejected TaskForm submission without unhandled rejection and prevents duplicate submits (AUD-CLASSIC-02)", async () => {
+    const onCreate = vi.fn().mockRejectedValue(new Error("Server error"));
+    const { rerender } = render(
+      <TaskForm
+        open={true}
+        task={null}
+        isSubmitting={false}
+        serverError={null}
+        onClose={vi.fn()}
+        onCreate={onCreate}
+        onUpdate={vi.fn()}
+      />,
+    );
+
+    fireEvent.change(screen.getByLabelText(/Title/i), {
+      target: { value: "Resilient task" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Create task" }));
+    await Promise.resolve();
+    expect(onCreate).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <TaskForm
+        open={true}
+        task={null}
+        isSubmitting={true}
+        serverError={null}
+        onClose={vi.fn()}
+        onCreate={onCreate}
+        onUpdate={vi.fn()}
+      />,
+    );
+    fireEvent.submit(
+      screen.getByRole("button", { name: "Creating..." }).closest("form")!,
+    );
+    expect(onCreate).toHaveBeenCalledTimes(1);
+  });
 });
