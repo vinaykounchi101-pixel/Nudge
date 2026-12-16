@@ -12,8 +12,12 @@ export type TestDatabaseClient = ReturnType<
   }>
 >;
 
+export type DbClient = DatabaseClient | TestDatabaseClient;
+
 let cachedPublicClient: DatabaseClient | null = null;
 let cachedPublicSql: ReturnType<typeof postgres> | null = null;
+let cachedTestClient: TestDatabaseClient | null = null;
+let cachedTestSql: ReturnType<typeof postgres> | null = null;
 
 function isLocalDatabaseUrl(url: string): boolean {
   return (
@@ -85,6 +89,35 @@ export function createTestDbClient(): {
   };
   const db = drizzle(sql, { schema: testSchema });
   return { db, sql };
+}
+
+/**
+ * Returns the active Drizzle client for the current runtime environment:
+ * `nudge_test` when `NODE_ENV === "test"`, otherwise `public`.
+ */
+export function getActiveDb(): { db: DbClient; target: DbSchemaTarget } {
+  const target = getActiveDbSchemaTarget();
+  if (target === "nudge_test") {
+    if (!cachedTestClient) {
+      const created = createTestDbClient();
+      cachedTestClient = created.db;
+      cachedTestSql = created.sql;
+    }
+    return { db: cachedTestClient, target };
+  }
+
+  return { db: getDb(), target };
+}
+
+/**
+ * Closes any cached test SQL connection (useful for clean test teardown).
+ */
+export async function closeTestDb(): Promise<void> {
+  if (cachedTestSql) {
+    await cachedTestSql.end();
+    cachedTestSql = null;
+    cachedTestClient = null;
+  }
 }
 
 export async function checkDatabaseHealth(): Promise<{

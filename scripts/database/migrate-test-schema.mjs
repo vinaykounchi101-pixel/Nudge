@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import postgres from "postgres";
 
 const TARGET_SCHEMA = "nudge_test";
@@ -13,14 +14,46 @@ function isLocalUrl(url) {
   );
 }
 
-function qualifySqlForTestSchema(sqlText) {
+/**
+ * Rewrites Drizzle-generated SQL so all schema-qualified and unqualified DDL
+ * targets the isolated test schema rather than `public`.
+ */
+export function qualifySqlForTestSchema(sqlText, targetSchema = TARGET_SCHEMA) {
+  const notTarget = `(?!${targetSchema}"\\.)`;
+
   return sqlText
-    .replaceAll('"public".', `"${TARGET_SCHEMA}".`)
-    .replaceAll(
-      'CREATE TABLE "tasks"',
-      `CREATE TABLE "${TARGET_SCHEMA}"."tasks"`,
+    .replaceAll('"public".', `"${targetSchema}".`)
+    .replace(
+      new RegExp(`CREATE TABLE (IF NOT EXISTS )?"${notTarget}([^"]+)"`, "g"),
+      `CREATE TABLE $1"${targetSchema}"."$2"`,
     )
-    .replaceAll('ON "tasks"', `ON "${TARGET_SCHEMA}"."tasks"`);
+    .replace(
+      new RegExp(`ALTER TABLE (IF EXISTS )?"${notTarget}([^"]+)"`, "g"),
+      `ALTER TABLE $1"${targetSchema}"."$2"`,
+    )
+    .replace(
+      new RegExp(`DROP TABLE (IF EXISTS )?"${notTarget}([^"]+)"`, "g"),
+      `DROP TABLE $1"${targetSchema}"."$2"`,
+    )
+    .replace(
+      new RegExp(
+        `CREATE (UNIQUE )?INDEX (IF NOT EXISTS )?"([^"]+)" ON "${notTarget}([^"]+)"`,
+        "g",
+      ),
+      `CREATE $1INDEX $2"$3" ON "${targetSchema}"."$4"`,
+    )
+    .replace(
+      new RegExp(`REFERENCES "${notTarget}([^"]+)"`, "g"),
+      `REFERENCES "${targetSchema}"."$1"`,
+    )
+    .replace(
+      new RegExp(`CREATE TYPE "${notTarget}([^"]+)"`, "g"),
+      `CREATE TYPE "${targetSchema}"."$1"`,
+    )
+    .replace(
+      new RegExp(`DROP TYPE (IF EXISTS )?"${notTarget}([^"]+)"`, "g"),
+      `DROP TYPE $1"${targetSchema}"."$2"`,
+    );
 }
 
 async function main() {
@@ -103,7 +136,13 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err instanceof Error ? err.message : "Test migration failed");
-  process.exit(1);
-});
+const isEntrypoint =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isEntrypoint) {
+  main().catch((err) => {
+    console.error(err instanceof Error ? err.message : "Test migration failed");
+    process.exit(1);
+  });
+}

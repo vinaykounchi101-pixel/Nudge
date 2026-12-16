@@ -1,5 +1,10 @@
-/**
- * Tasks feature module public exports.
- * Domain implementation begins in Phase 1 per docs/PHASES.md.
- */
-export {};
+export { TasksWorkspace } from "@/features/tasks/components/TasksWorkspace";
+export type {
+  CreateTaskPayload,
+  ListTasksFilters,
+  TaskDto,
+  TaskPriority,
+  TaskSortField,
+  TaskStatusFilter,
+  UpdateTaskPayload,
+} from "@/features/tasks/types/task";
