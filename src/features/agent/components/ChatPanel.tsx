@@ -3,21 +3,33 @@
 import { useChat } from "@ai-sdk/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { AlertCircle, BotOff, RotateCcw, Send, Square } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertCircle,
+  BotOff,
+  Mic,
+  MicOff,
+  RotateCcw,
+  Send,
+  Square,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ConfirmationCard } from "@/features/agent/components/ConfirmationCard";
 import { ConversationSidebar } from "@/features/agent/components/ConversationSidebar";
 import { ToolCallCard } from "@/features/agent/components/ToolCallCard";
 import { TracePanel } from "@/features/agent/components/TracePanel";
+import { VoiceControls } from "@/features/agent/components/VoiceControls";
 import {
   agentKeys,
+  useAgentSettingsQuery,
   useConversationDetailQuery,
   useConversationsQuery,
   useDeleteConversationMutation,
   useRenameConversationMutation,
+  useUpdateAgentSettingsMutation,
 } from "@/features/agent/hooks/use-agent";
+import { useVoiceSession } from "@/features/agent/hooks/use-voice-session";
 import type { StoredMessageDto } from "@/features/agent/types/agent";
 
 interface ChatPanelProps {
@@ -103,11 +115,28 @@ export function ChatPanel({
 
   const [input, setInput] = useState("");
   const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
+  const [lastVerifiedReply, setLastVerifiedReply] = useState<string | null>(
+    null,
+  );
+
+  const settingsQuery = useAgentSettingsQuery();
+  const updateSettingsMutation = useUpdateAgentSettingsMutation();
+  const voiceLanguage = settingsQuery.data?.voiceLanguage ?? "auto";
+  const voiceAutoSend = settingsQuery.data?.voiceAutoSend ?? false;
+  const voiceTtsEnabled = settingsQuery.data?.voiceTtsEnabled ?? false;
+  const voiceStyle = settingsQuery.data?.voiceStyle ?? "indian-neutral";
 
   const conversationsQuery = useConversationsQuery();
   const detailQuery = useConversationDetailQuery(activeConversationId);
   const renameMutation = useRenameConversationMutation();
   const deleteMutation = useDeleteConversationMutation();
+
+  const voiceTtsEnabledRef = useRef(voiceTtsEnabled);
+  voiceTtsEnabledRef.current = voiceTtsEnabled;
+  const speakTextRef = useRef<(text: string) => Promise<void>>(async () => {});
+  const sendMessageRef = useRef<(msg: { text: string }) => Promise<void>>(
+    async () => {},
+  );
 
   const transport = useMemo(
     () =>
@@ -163,8 +192,52 @@ export function ChatPanel({
       if (mutated) {
         void queryClient.invalidateQueries({ queryKey: ["tasks"] });
       }
+
+      // Security rule (T15): TTS receives ONLY the final verified assistant response text.
+      const verifiedText = parts
+        .filter(
+          (part): part is { type: "text"; text: string } =>
+            typeof part === "object" &&
+            part !== null &&
+            (part as Record<string, unknown>).type === "text" &&
+            typeof (part as Record<string, unknown>).text === "string",
+        )
+        .map((part) => part.text.trim())
+        .filter(Boolean)
+        .join(" ");
+
+      if (verifiedText) {
+        setLastVerifiedReply(verifiedText);
+        if (voiceTtsEnabledRef.current) {
+          void speakTextRef.current(verifiedText);
+        }
+      }
     },
   });
+
+  sendMessageRef.current = sendMessage;
+
+  const handleTranscriptReady = useCallback(
+    (transcript: string, shouldAutoSend: boolean) => {
+      if (shouldAutoSend && agentEnabled) {
+        setLastFailedPrompt(transcript);
+        setInput("");
+        void sendMessageRef.current({ text: transcript });
+        return;
+      }
+      setInput(transcript);
+    },
+    [agentEnabled],
+  );
+
+  const voice = useVoiceSession({
+    agentEnabled,
+    voiceLanguage,
+    voiceStyle,
+    voiceAutoSend,
+    onTranscriptReady: handleTranscriptReady,
+  });
+  speakTextRef.current = voice.speakText;
 
   useEffect(() => {
     if (activeConversationId === null) {
@@ -237,6 +310,26 @@ export function ChatPanel({
         onDelete={async (id) => {
           await deleteMutation.mutateAsync(id);
         }}
+      />
+
+      <VoiceControls
+        agentEnabled={agentEnabled}
+        voiceLanguage={voiceLanguage}
+        voiceAutoSend={voiceAutoSend}
+        voiceTtsEnabled={voiceTtsEnabled}
+        voiceStyle={voiceStyle}
+        isPlaying={voice.isPlaying}
+        isMuted={voice.isMuted}
+        hasReplayableText={Boolean(lastVerifiedReply)}
+        voiceStatusMessage={voice.voiceStatusMessage}
+        onUpdateSettings={(patch) => updateSettingsMutation.mutate(patch)}
+        onReplay={() => {
+          if (lastVerifiedReply) {
+            void voice.speakText(lastVerifiedReply);
+          }
+        }}
+        onStopAudio={voice.stopAudio}
+        onToggleMute={voice.toggleMute}
       />
 
       {!agentEnabled && (
@@ -374,12 +467,52 @@ export function ChatPanel({
         onSubmit={handleSubmit}
         className="flex items-center gap-2 border-t border-neutral-200 bg-white px-3 py-3"
       >
+        <Button
+          type="button"
+          size="sm"
+          variant={voice.isListening ? "danger" : "secondary"}
+          disabled={
+            !agentEnabled ||
+            isStreaming ||
+            voice.isTranscribing ||
+            !voice.canUseVoiceInput
+          }
+          onClick={() => {
+            if (voice.isListening) {
+              voice.stopListening();
+            } else {
+              void voice.startListening();
+            }
+          }}
+          aria-label={
+            !voice.canUseVoiceInput
+              ? "Voice input unavailable in this browser"
+              : voice.isListening
+                ? "Stop voice input"
+                : "Start voice input"
+          }
+          title={
+            !voice.canUseVoiceInput
+              ? "Voice input is unavailable in this browser. Type your message instead."
+              : voice.isListening
+                ? "Stop recording"
+                : "Speak in English, Hindi, Hinglish, or Marathi"
+          }
+        >
+          {voice.canUseVoiceInput ? (
+            <Mic className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <MicOff className="h-4 w-4" aria-hidden="true" />
+          )}
+        </Button>
         <Input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder={
             agentEnabled
-              ? "Ask Nudge to add, update, or list tasks..."
+              ? voice.isTranscribing
+                ? "Transcribing voice..."
+                : "Ask Nudge to add, update, or list tasks..."
               : "Agent is disabled"
           }
           aria-label="Agent message input"

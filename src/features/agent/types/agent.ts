@@ -1,6 +1,37 @@
+import type { VoiceLanguage, VoiceStyle } from "@/validation/voice.schema";
+
+export type { VoiceLanguage, VoiceStyle };
+
 export interface AgentSettingsDto {
   enabled: boolean;
+  voiceLanguage: VoiceLanguage;
+  voiceAutoSend: boolean;
+  voiceTtsEnabled: boolean;
+  voiceStyle: VoiceStyle;
   updatedAt: string | null;
+}
+
+export interface AgentSettingsPatchInput {
+  enabled?: boolean;
+  voiceLanguage?: VoiceLanguage;
+  voiceAutoSend?: boolean;
+  voiceTtsEnabled?: boolean;
+  voiceStyle?: VoiceStyle;
+}
+
+export interface VoiceTranscribeResponse {
+  transcript: string;
+  detectedLanguage: VoiceLanguage;
+  confidence: "high" | "medium" | "low";
+  provider: string;
+}
+
+export interface VoiceSynthesizeResponse {
+  audioBase64: string;
+  mimeType: string;
+  voiceName: string;
+  language: VoiceLanguage;
+  provider: string;
 }
 
 export interface ConversationDto {

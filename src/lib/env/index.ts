@@ -18,6 +18,12 @@ const serverEnvSchema = z.object({
   AI_MODEL: emptyStringToUndefined(z.string().min(1).optional()).transform(
     (value) => value ?? "",
   ),
+  AI_TRANSCRIPTION_MODEL: emptyStringToUndefined(
+    z.string().min(1).optional(),
+  ).transform((value) => value ?? ""),
+  AI_TTS_MODEL: emptyStringToUndefined(z.string().min(1).optional()).transform(
+    (value) => value ?? "",
+  ),
   GOOGLE_GENERATIVE_AI_API_KEY: emptyStringToUndefined(
     z.string().min(1).optional(),
   ),

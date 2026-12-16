@@ -1,8 +1,8 @@
 # Nudge — Project Progress
 
 **Last Updated:** 2026-12-16  
-**Current Phase:** Phase 2 — Complete Agentic AI Implementation (**100% Complete — Ready for PO Review**)  
-**Next Phase:** Phase 3 *(awaiting explicit Product Owner approval)*
+**Current Phase:** Phase 3 — Multilingual Voice & Remaining v1 Traceability (**100% Complete — Ready for PO Review**)  
+**Next Phase:** Phase 4 / Auth & Deployment or Discovery-Gated Modules *(awaiting explicit Product Owner approval)*
 
 ## Completed Milestones
 - **2026-12-15:** Extracted `VK_ToDo_Updated_Documentation.zip` into `docs/todo-agent/` and initialized **Nudge** Next.js App Router + TypeScript strict + Tailwind v4 + modular monolith folder structure.
@@ -21,7 +21,20 @@
   - Updated `.env.example` placeholders to Gemini (`OBS-01`, PO-authorized).
   - Normalized empty-string optional AI env vars (`AI_MODEL`, `GOOGLE_GENERATIVE_AI_API_KEY`, `GEMINI_API_KEY`) to `undefined` in `src/lib/env/index.ts` (PO-approved).
   - Verified all 12 live Gemini checks against `gemini:gemini-3.5-flash-lite` and `nudge_test` (3/3 live tests passed, `public` untouched).
+- **2026-12-16:** Completed **Phase 3 — Multilingual Voice & Remaining v1 Traceability** (`FR-VOICE-001`–`004`, SRS v1.1 §B.3, `DECISIONS.md` D-02/D-03, `SECURITY.md` T13–T15, `scripts/agent-cli.ts`, `docs/adr/001-pending-actions-confirmation.md`):
+  - Extended `agent_settings` (`public` & `nudge_test`) via `drizzle/migrations/0002_wild_puma.sql` with `voice_language`, `voice_auto_send` (default `false`), `voice_tts_enabled` (default `false`), and `voice_style` (default `indian-neutral`).
+  - Added provider-neutral `VoiceProviderAdapter` / `VoiceProviderRegistryFactory` (`src/agent/providers/voice.types.ts`, `gemini-voice.adapter.ts`, `voice.ts`) and `VoiceService` (`src/server/services/voice.service.ts`) with zero raw audio retention, redacted logging, and server-side agent disable enforcement.
+  - Added `POST /api/voice/transcribe` and `POST /api/voice/synthesize`, and updated `GET/PATCH /api/agent/settings`.
+  - Built multilingual voice UI (`VoiceControls`, `useVoiceSession`, `voice-browser.ts`, mic integration in `ChatPanel`) supporting English, Hindi, Hinglish, and Marathi with Web Speech API + Gemini transcription fallback, transcript review (`autoSend` off by default), Gemini TTS primary + `SpeechSynthesis` device-voice fallback, Replay/Stop/Mute controls, and graceful degradation.
+  - Added `scripts/agent-cli.ts` (`npm run agent:cli`) and `docs/adr/001-pending-actions-confirmation.md`.
+  - Remediated `LOW-01` (pre-buffer MIME, empty-file, and 10 MB size checks in `POST /api/voice/transcribe` before `file.arrayBuffer()`, with 4 regression tests in `tests/unit/voice-transcribe-route.test.ts`).
+  - Verified `LOW-02` live Gemini voice endpoints (`gemini-2.5-flash-preview-tts` returned `86,970` bytes WAV; `gemini-3.5-flash-lite` transcribed with `detectedLanguage: "en-IN"`, `confidence: "high"`, `transcriptLength: 17`).
+  - Verified with `format:check`, `typecheck`, `lint`, `test` (19 files, 64 tests), `test:evals` (32 agent + 6 multilingual/adversarial voice eval cases), `test:integration` (5 files, 8 tests on `nudge_test`), Playwright E2E (3 tests), and `build`.
+  - Completed Independent Acceptance Audit (`docs/audits/NUDGE_PHASE3_INDEPENDENT_ACCEPTANCE_AUDIT.md`) and Final Acceptance Report (`docs/audits/NUDGE_PHASE3_FINAL_ACCEPTANCE_REPORT.md`) — **PASS**.
+- **2026-12-16:** Completed **Phase 9 Discovery Specification (Projects, Goals & Milestones)** (`docs/PHASE9_DISCOVERY_SPECIFICATION.md`):
+  - Recorded PO-approved decisions `P9-D01` (hybrid relationship model) and `P9-D02` (many-to-many Goal–Project) in `docs/DECISIONS.md`, and kept `P9-D03` (Milestone model) as **NOT DECIDED**.
+  - Proposed functional requirements, Drizzle/PostgreSQL data model, Mermaid diagrams, Classic & Agentic workflows, agent permission matrix, testing strategy, and acceptance criteria (no code or schema changes).
 
 ## Remaining / Next
-1. Product Owner sign-off to close **Phase 2** and authorize **Phase 3** (per `docs/PHASES.md`).
-2. *(Resolved)* Updated `.env.example` placeholders from `anthropic`/`openai` to `gemini` (`OBS-01`).
+1. Product Owner sign-off to close **Phase 3**.
+2. Product Owner review of `docs/PHASE9_DISCOVERY_SPECIFICATION.md` and resolution of `P9-D03` (Milestone model) before any Phase 9 implementation.

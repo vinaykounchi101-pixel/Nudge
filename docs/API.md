@@ -112,13 +112,23 @@ Marks a task completed idempotently.
 ### `GET /api/agent/settings`
 Returns the persisted agent enable/disable status for the current user.
 
-**Response `200 OK`:** `{ "enabled": true, "updatedAt": "2026-12-16T10:00:00.000Z" | null }`
+**Response `200 OK`:**
+```json
+{
+  "enabled": true,
+  "voiceLanguage": "auto",
+  "voiceAutoSend": false,
+  "voiceTtsEnabled": false,
+  "voiceStyle": "indian-neutral",
+  "updatedAt": "2026-12-16T10:00:00.000Z"
+}
+```
 
 ### `PATCH /api/agent/settings`
-Enables or disables the AI agent server-side.
+Updates agent enablement and/or multilingual voice preferences server-side (at least one field required).
 
-**Request Body:** `{ "enabled": boolean }`  
-**Response `200 OK`:** `{ "enabled": boolean, "updatedAt": "2026-12-16T10:00:00.000Z" }`  
+**Request Body:** `{ "enabled"?: boolean, "voiceLanguage"?: "auto" | "en-IN" | "hi-IN" | "hinglish" | "mr-IN", "voiceAutoSend"?: boolean, "voiceTtsEnabled"?: boolean, "voiceStyle"?: "indian-neutral" | "warm" | "clear" | "concise" }`  
+**Response `200 OK`:** Updated settings object  
 **Errors:** `400 VALIDATION_ERROR`
 
 ---
@@ -185,3 +195,23 @@ Cancels a pending confirmation without executing the destructive action.
 
 **Response `200 OK`:** `{ "confirmation": { ... } }`  
 **Errors:** `404 NOT_FOUND`, `409 CONFLICT` (expired or already resolved)
+
+---
+
+## Multilingual Voice (Phase 3)
+
+### `POST /api/voice/transcribe`
+Transcribes spoken audio via the configured provider-neutral `VoiceProviderFactory` (`GeminiVoiceAdapter`) without retaining raw audio on disk or in the database.
+
+**Enforcement:** Rejects with `403 FORBIDDEN` when the agent is disabled.  
+**Request Body:** `multipart/form-data` (`audio` File + optional `languageHint`) or `application/json` (`{ "audioBase64": string, "mimeType": string, "languageHint"?: "auto" | "en-IN" | "hi-IN" | "hinglish" | "mr-IN" }`). Max size: `10 MB`.  
+**Response `200 OK`:** `{ "transcript": string, "detectedLanguage": string, "confidence": "high" | "medium" | "low", "provider": string }`  
+**Errors:** `400 VALIDATION_ERROR`, `403 FORBIDDEN`, `429 RATE_LIMITED`, `503 MODEL_UNAVAILABLE`
+
+### `POST /api/voice/synthesize`
+Synthesizes speech from final verified assistant response text via the configured provider-neutral `VoiceProviderFactory` (`GeminiVoiceAdapter`), returning WAV/audio base64 for client playback (with client-side `SpeechSynthesis` fallback only when a suitable device voice exists).
+
+**Enforcement:** Rejects with `403 FORBIDDEN` when the agent is disabled.  
+**Request Body:** `{ "text": string (1–4000 chars), "language"?: "auto" | "en-IN" | "hi-IN" | "hinglish" | "mr-IN", "voiceStyle"?: "indian-neutral" | "warm" | "clear" | "concise" }`  
+**Response `200 OK`:** `{ "audioBase64": string, "mimeType": string, "voiceName": string, "language": string, "provider": string }`  
+**Errors:** `400 VALIDATION_ERROR`, `403 FORBIDDEN`, `429 RATE_LIMITED`, `503 MODEL_UNAVAILABLE`

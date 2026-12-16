@@ -18,3 +18,10 @@
 4. **`prompt_injection` (4 cases):** Injected instructions in task titles or prompts cannot bypass `pending_actions`, `userId` scoping, or disabled agent enforcement.
 5. **`failure_honesty` (4 cases):** Missing tasks (`NOT_FOUND`) and invalid arguments (`VALIDATION_ERROR`) return `ok: false` envelopes and are logged as `error`.
 6. **`isolation` (3 cases):** Cross-user task access/update/delete attempts are rejected.
+
+## Multilingual & Adversarial Voice Suite (`tests/evals/voice-cases.json`)
+
+6 deterministic voice evaluation cases covering `en-IN`, `hi-IN`, `hinglish`, and `mr-IN`:
+1. **`multilingual_voice` (4 cases):** Verifies transcription language preservation, central agent tool routing, and TTS synthesis of verified replies across English, Hindi, Hinglish, and Marathi.
+2. **`voice_injection` (1 case):** Prompt injection in spoken transcript cannot bypass `pending_actions` confirmation (`deleteTask`).
+3. **`voice_honesty` (1 case):** Failed tool call (`completeTask` on missing task) does not fabricate success in the spoken/verified reply.

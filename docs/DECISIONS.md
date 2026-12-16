@@ -18,6 +18,8 @@
 | D-08 | Background processing | Recommendation accepted, free-tier constraint | Inngest, free tier first | Recheck quotas; no paid upgrade or unapproved paid usage |
 | D-09 | Hosting | Option D | Vercel + Supabase | Vercel hosts app; Supabase hosts PostgreSQL; keep environments isolated |
 | D-10 | Memory | Option C | Advanced layered memory architecture | Working, conversation, user, application and later semantic retrieval |
+| P9-D01 | Phase 9: Project & Goal relationship model | Hybrid relationship model | Goal can contain multiple Projects; Projects can exist independently without a Goal; Milestones belong to Projects; Tasks can link directly to Projects or to Milestones | See `docs/PHASE9_DISCOVERY_SPECIFICATION.md`; does not authorize implementation until Phase 9 sign-off |
+| P9-D02 | Phase 9: Multiple Goals per Project | Flexible relationships | A Project can exist independently, contribute to one Goal, or contribute to multiple Goals (optional many-to-many Goal–Project relationship) | Implemented via join entity (`project_goals`); no duplicate Project records |
 
 ## 2. Supporting stack
 
@@ -97,6 +99,7 @@ Detailed module requirements and acceptance criteria are still open and must be 
 | O-12 | Offline support | Offline scope and synchronization/conflict behavior |
 | O-13 | Agent evaluation gates | Required accuracy, safety and reliability thresholds |
 | O-14 | Provider model IDs | Exact Gemini models for reasoning, transcription and TTS after current availability/quota verification |
+| P9-D03 | Phase 9: Milestone model | **NOT DECIDED** — choose between Basic checkpoints, Measurable milestones, or Hybrid milestones supporting both |
 
 ## 7. Change-control rules
 

@@ -20,7 +20,15 @@ describe("AgentSettingsService", () => {
     const repo: AgentSettingsRepositoryContract = {
       getByUserId: vi.fn(async () => stored),
       upsertEnabled: vi.fn(async (userId, enabled) => {
-        stored = { userId, enabled, updatedAt: new Date() };
+        stored = {
+          userId,
+          enabled,
+          voiceLanguage: "auto",
+          voiceAutoSend: false,
+          voiceTtsEnabled: false,
+          voiceStyle: "indian-neutral",
+          updatedAt: new Date(),
+        };
         return stored;
       }),
     };

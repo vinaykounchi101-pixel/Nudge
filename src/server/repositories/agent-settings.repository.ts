@@ -6,9 +6,21 @@ import {
   type DbSchemaTarget,
 } from "@/lib/db/schema";
 
+export interface UpsertAgentSettingsInput {
+  enabled?: boolean;
+  voiceLanguage?: string;
+  voiceAutoSend?: boolean;
+  voiceTtsEnabled?: boolean;
+  voiceStyle?: string;
+}
+
 export interface AgentSettingsRepositoryContract {
   getByUserId(userId: string): Promise<AgentSettingsRow | null>;
   upsertEnabled(userId: string, enabled: boolean): Promise<AgentSettingsRow>;
+  upsertSettings?(
+    userId: string,
+    input: UpsertAgentSettingsInput,
+  ): Promise<AgentSettingsRow>;
 }
 
 export class AgentSettingsRepository implements AgentSettingsRepositoryContract {
@@ -51,21 +63,39 @@ export class AgentSettingsRepository implements AgentSettingsRepositoryContract 
     userId: string,
     enabled: boolean,
   ): Promise<AgentSettingsRow> {
+    return this.upsertSettings(userId, { enabled });
+  }
+
+  async upsertSettings(
+    userId: string,
+    input: UpsertAgentSettingsInput,
+  ): Promise<AgentSettingsRow> {
     const { db, table } = this.resolveDbAndTable();
     const now = new Date();
+    const updateSet: Record<string, unknown> = { updatedAt: now };
+    if (input.enabled !== undefined) updateSet.enabled = input.enabled;
+    if (input.voiceLanguage !== undefined)
+      updateSet.voiceLanguage = input.voiceLanguage;
+    if (input.voiceAutoSend !== undefined)
+      updateSet.voiceAutoSend = input.voiceAutoSend;
+    if (input.voiceTtsEnabled !== undefined)
+      updateSet.voiceTtsEnabled = input.voiceTtsEnabled;
+    if (input.voiceStyle !== undefined) updateSet.voiceStyle = input.voiceStyle;
+
     const [row] = await db
       .insert(table)
       .values({
         userId,
-        enabled,
+        enabled: input.enabled ?? true,
+        voiceLanguage: input.voiceLanguage ?? "auto",
+        voiceAutoSend: input.voiceAutoSend ?? false,
+        voiceTtsEnabled: input.voiceTtsEnabled ?? false,
+        voiceStyle: input.voiceStyle ?? "indian-neutral",
         updatedAt: now,
       })
       .onConflictDoUpdate({
         target: table.userId,
-        set: {
-          enabled,
-          updatedAt: now,
-        },
+        set: updateSet,
       })
       .returning();
 

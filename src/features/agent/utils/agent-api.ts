@@ -1,9 +1,14 @@
 import type {
   AgentSettingsDto,
+  AgentSettingsPatchInput,
   ConfirmationActionResult,
   ConversationDto,
   StoredMessageDto,
   ToolCallLogDto,
+  VoiceLanguage,
+  VoiceStyle,
+  VoiceSynthesizeResponse,
+  VoiceTranscribeResponse,
 } from "@/features/agent/types/agent";
 
 export class AgentApiError extends Error {
@@ -42,14 +47,43 @@ export async function fetchAgentSettings(): Promise<AgentSettingsDto> {
 }
 
 export async function updateAgentSettings(
-  enabled: boolean,
+  input: boolean | AgentSettingsPatchInput,
 ): Promise<AgentSettingsDto> {
+  const payload = typeof input === "boolean" ? { enabled: input } : input;
   const res = await fetch("/api/agent/settings", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ enabled }),
+    body: JSON.stringify(payload),
   });
   return parseJsonOrThrow<AgentSettingsDto>(res);
+}
+
+export async function transcribeVoiceAudio(input: {
+  audioBlob: Blob;
+  languageHint: VoiceLanguage;
+}): Promise<VoiceTranscribeResponse> {
+  const formData = new FormData();
+  formData.append("audio", input.audioBlob, "recording.webm");
+  formData.append("languageHint", input.languageHint);
+
+  const res = await fetch("/api/voice/transcribe", {
+    method: "POST",
+    body: formData,
+  });
+  return parseJsonOrThrow<VoiceTranscribeResponse>(res);
+}
+
+export async function synthesizeVoiceSpeech(input: {
+  text: string;
+  language: VoiceLanguage;
+  voiceStyle: VoiceStyle;
+}): Promise<VoiceSynthesizeResponse> {
+  const res = await fetch("/api/voice/synthesize", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return parseJsonOrThrow<VoiceSynthesizeResponse>(res);
 }
 
 export async function fetchConversations(): Promise<ConversationDto[]> {

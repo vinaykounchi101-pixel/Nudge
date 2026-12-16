@@ -16,6 +16,7 @@
     "test:evals": "vitest run tests/evals",
     "test:live": "vitest run tests/live",
     "test:e2e": "playwright test",
+    "agent:cli": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/agent-cli.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
     "db:migrate:test": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/database/migrate-test-schema.mjs",

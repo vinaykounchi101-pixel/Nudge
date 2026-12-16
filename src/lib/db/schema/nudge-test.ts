@@ -55,6 +55,10 @@ export const nudgeTestTasks = nudgeTestSchema.table(
 export const nudgeTestAgentSettings = nudgeTestSchema.table("agent_settings", {
   userId: text("user_id").primaryKey(),
   enabled: boolean("enabled").notNull().default(true),
+  voiceLanguage: text("voice_language").notNull().default("auto"),
+  voiceAutoSend: boolean("voice_auto_send").notNull().default(false),
+  voiceTtsEnabled: boolean("voice_tts_enabled").notNull().default(false),
+  voiceStyle: text("voice_style").notNull().default("indian-neutral"),
   updatedAt: timestamp("updated_at", { withTimezone: true, mode: "date" })
     .notNull()
     .defaultNow(),

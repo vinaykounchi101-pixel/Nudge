@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { AgentSettingsPatchInput } from "@/features/agent/types/agent";
 import {
   cancelPendingAction,
   confirmPendingAction,
@@ -31,7 +32,8 @@ export function useAgentSettingsQuery() {
 export function useUpdateAgentSettingsMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (enabled: boolean) => updateAgentSettings(enabled),
+    mutationFn: (input: boolean | AgentSettingsPatchInput) =>
+      updateAgentSettings(input),
     onSuccess: (data) => {
       queryClient.setQueryData(agentKeys.settings, data);
     },

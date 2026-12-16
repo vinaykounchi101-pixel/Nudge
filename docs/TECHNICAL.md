@@ -23,14 +23,21 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - **Agent UI (`src/features/agent/`):** `HybridWorkspace` (desktop split view + mobile tabs + "Focus Manual Tasks" toggle), `AgentToggleControl` (`role="switch"` backed by `/api/agent/settings`), `ChatPanel` (`useChat` + `DefaultChatTransport`), `ConversationSidebar`, `ToolCallCard`, `ConfirmationCard`, and `TracePanel`.
 
 ## Database & Schema Isolation (Supabase PostgreSQL 17.12, Port 6543)
-- **Tables (`public` & `nudge_test`):** `tasks`, `agent_settings`, `conversations`, `messages` (cascade delete), `pending_actions`, `tool_call_logs`.
-- **Migrations:** `0000_clumsy_prism.sql`, `0001_concerned_vin_gonzales.sql` applied to both `public` (`db:migrate`) and `nudge_test` (`db:migrate:test`).
+- **Tables (`public` & `nudge_test`):** `tasks`, `agent_settings` (includes `voice_language`, `voice_auto_send`, `voice_tts_enabled`, `voice_style`), `conversations`, `messages` (cascade delete), `pending_actions`, `tool_call_logs`.
+- **Migrations:** `0000_clumsy_prism.sql`, `0001_concerned_vin_gonzales.sql`, `0002_wild_puma.sql` applied to both `public` (`db:migrate`) and `nudge_test` (`db:migrate:test`).
+
+## Multilingual Voice Architecture (Phase 3)
+- **Voice Provider Boundary (`src/agent/providers/voice.types.ts`, `voice.ts`, `gemini-voice.adapter.ts`):** `VoiceProviderRegistryFactory` decouples `VoiceService` from Gemini SDK/REST details. `GeminiVoiceAdapter` handles audio transcription (via `generateText` multimodal input) and TTS synthesis (`generateContent` with `responseModalities: ["AUDIO"]` + `pcm16ToWav` 44-byte RIFF/WAVE wrapper). Optional env overrides: `AI_TRANSCRIPTION_MODEL`, `AI_TTS_MODEL`.
+- **Voice Service & APIs (`src/server/services/voice.service.ts`, `/api/voice/transcribe`, `/api/voice/synthesize`):** Enforces `agentSettingsService.assertEnabled(userId)`, validates MIME types and 10 MB size limits before `file.arrayBuffer()` buffering (`LOW-01`), logs redacted metadata only (no raw audio/transcripts), and never persists audio.
+- **Voice UI (`VoiceControls`, `useVoiceSession`, `voice-browser.ts`, `ChatPanel`):** Supports English (`en-IN`), Hindi (`hi-IN`), Hinglish (`hinglish`), and Marathi (`mr-IN`). Uses Web Speech API primary + `MediaRecorder` Gemini transcription fallback; puts transcript in input for review (`voiceAutoSend` off by default); speaks only final verified assistant text via Gemini TTS primary + `SpeechSynthesis` fallback (only when a matching device voice exists); provides Replay/Stop/Mute controls and graceful disabled state when speech APIs are unavailable.
+- **CLI Trace & ADR:** `scripts/agent-cli.ts` (`npm run agent:cli`) runs `runAgent()` and prints step count, tool trace, and final answer. `docs/adr/001-pending-actions-confirmation.md` documents the `pending_actions` decision.
+- **Phase 9 Discovery (Docs Only):** `docs/PHASE9_DISCOVERY_SPECIFICATION.md` & `docs/DECISIONS.md` (`P9-D01`, `P9-D02` approved; `P9-D03` open).
 
 ## Verified Quality Gates (2026-12-16)
 - `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run typecheck`: **PASS**
-- `npm.cmd run test`: **PASS** (16 files, 50 tests)
-- `npm.cmd run test:evals`: **PASS** (32 eval cases: >= 90% overall, 100% safety/isolation)
-- `npm.cmd run test:integration`: **PASS** (4 files, 6 tests against `nudge_test`)
-- `node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run tests/live`: **PASS** (1 file, 3 tests against `gemini:gemini-3.5-flash-lite` and `nudge_test`)
-- `npx.cmd playwright test`: **PASS** (2 Chromium E2E tests: `tasks.spec.ts` + `agent.spec.ts`)
+- `npm.cmd run test`: **PASS** (19 files, 64 tests)
+- `npm.cmd run test:evals`: **PASS** (2 files: 32 agent eval cases + 6 multilingual/adversarial voice eval cases)
+- `npm.cmd run test:integration`: **PASS** (5 files, 8 tests against `nudge_test`)
+- Live Gemini Voice Smoke (`gemini-2.5-flash-preview-tts` + `gemini-3.5-flash-lite`): **PASS** (`86,970` bytes WAV synthesized; transcribed `detectedLanguage: "en-IN"`, `confidence: "high"`)
+- `npx.cmd playwright test`: **PASS** (3 Chromium E2E tests: `agent.spec.ts`, `tasks.spec.ts`, `voice.spec.ts`)
 - `npm.cmd run build`: **PASS**
