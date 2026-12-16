@@ -9,6 +9,13 @@ export type TestDatabaseClient = ReturnType<
   typeof drizzle<{
     tasks: typeof schema.nudgeTestTasks;
     taskPriorityEnum: typeof schema.nudgeTestTaskPriorityEnum;
+    agentSettings: typeof schema.nudgeTestAgentSettings;
+    conversations: typeof schema.nudgeTestConversations;
+    messages: typeof schema.nudgeTestMessages;
+    pendingActions: typeof schema.nudgeTestPendingActions;
+    toolCallLogs: typeof schema.nudgeTestToolCallLogs;
+    messageRoleEnum: typeof schema.nudgeTestMessageRoleEnum;
+    pendingActionStatusEnum: typeof schema.nudgeTestPendingActionStatusEnum;
   }>
 >;
 
@@ -86,6 +93,13 @@ export function createTestDbClient(): {
   const testSchema = {
     tasks: schema.nudgeTestTasks,
     taskPriorityEnum: schema.nudgeTestTaskPriorityEnum,
+    agentSettings: schema.nudgeTestAgentSettings,
+    conversations: schema.nudgeTestConversations,
+    messages: schema.nudgeTestMessages,
+    pendingActions: schema.nudgeTestPendingActions,
+    toolCallLogs: schema.nudgeTestToolCallLogs,
+    messageRoleEnum: schema.nudgeTestMessageRoleEnum,
+    pendingActionStatusEnum: schema.nudgeTestPendingActionStatusEnum,
   };
   const db = drizzle(sql, { schema: testSchema });
   return { db, sql };

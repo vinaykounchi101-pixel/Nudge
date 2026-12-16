@@ -45,6 +45,18 @@ export class ConflictError extends AppError {
   }
 }
 
+export class ForbiddenError extends AppError {
+  constructor(message = "Operation is not permitted.") {
+    super("FORBIDDEN", message, 403);
+  }
+}
+
+export class RateLimitError extends AppError {
+  constructor(message = "Rate limit exceeded. Please try again shortly.") {
+    super("RATE_LIMITED", message, 429);
+  }
+}
+
 export class ModelUnavailableError extends AppError {
   constructor(message = "AI service is temporarily unavailable.") {
     super("MODEL_UNAVAILABLE", message, 503);

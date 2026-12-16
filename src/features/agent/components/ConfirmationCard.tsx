@@ -1,0 +1,122 @@
+"use client";
+
+import { AlertTriangle, Check, X } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  useCancelActionMutation,
+  useConfirmActionMutation,
+} from "@/features/agent/hooks/use-agent";
+
+interface ConfirmationCardProps {
+  confirmationId: string;
+  title: string;
+  summary: string;
+  agentEnabled: boolean;
+  onResolved?: (outcome: "confirmed" | "cancelled", title: string) => void;
+}
+
+export function ConfirmationCard({
+  confirmationId,
+  title,
+  summary,
+  agentEnabled,
+  onResolved,
+}: ConfirmationCardProps) {
+  const [resolution, setResolution] = useState<
+    "pending" | "confirmed" | "cancelled"
+  >("pending");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const confirmMutation = useConfirmActionMutation();
+  const cancelMutation = useCancelActionMutation();
+
+  const busy = confirmMutation.isPending || cancelMutation.isPending;
+
+  async function handleConfirm() {
+    setErrorMessage(null);
+    try {
+      await confirmMutation.mutateAsync(confirmationId);
+      setResolution("confirmed");
+      onResolved?.("confirmed", title);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Could not confirm deletion.",
+      );
+    }
+  }
+
+  async function handleCancel() {
+    setErrorMessage(null);
+    try {
+      await cancelMutation.mutateAsync(confirmationId);
+      setResolution("cancelled");
+      onResolved?.("cancelled", title);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error ? err.message : "Could not cancel deletion.",
+      );
+    }
+  }
+
+  return (
+    <div
+      className="my-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950"
+      role="region"
+      aria-label="Destructive action confirmation"
+    >
+      <div className="flex items-start gap-2">
+        <AlertTriangle
+          className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+          aria-hidden="true"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">Confirm Deletion</p>
+          <p className="mt-0.5 text-amber-900">{summary}</p>
+        </div>
+      </div>
+
+      {errorMessage && (
+        <p role="alert" className="mt-2 font-medium text-red-700">
+          {errorMessage}
+        </p>
+      )}
+
+      {resolution === "pending" ? (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant="danger"
+            disabled={busy || !agentEnabled}
+            onClick={handleConfirm}
+          >
+            <Check className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            Confirm Delete
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            onClick={handleCancel}
+          >
+            <X className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            Cancel
+          </Button>
+          {!agentEnabled && (
+            <span className="text-amber-800">
+              Enable agent to confirm deletion.
+            </span>
+          )}
+        </div>
+      ) : (
+        <p className="mt-2 font-medium text-amber-900">
+          {resolution === "confirmed"
+            ? `Deleted "${title}".`
+            : `Cancelled deletion of "${title}".`}
+        </p>
+      )}
+    </div>
+  );
+}

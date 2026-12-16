@@ -33,9 +33,9 @@ export function errorResponse(
   );
 }
 
-export async function handleRoute<T>(
-  handler: (requestId: string) => Promise<NextResponse<T>>,
-): Promise<NextResponse<T | ApiErrorBody>> {
+export async function handleRoute<T extends Response = NextResponse<unknown>>(
+  handler: (requestId: string) => Promise<T>,
+): Promise<T | NextResponse<ApiErrorBody>> {
   const requestId = crypto.randomUUID();
 
   try {

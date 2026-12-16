@@ -1,5 +1,5 @@
-import { TasksWorkspace } from "@/features/tasks";
+import { HybridWorkspace } from "@/features/agent";
 
 export default function HomePage() {
-  return <TasksWorkspace />;
+  return <HybridWorkspace />;
 }

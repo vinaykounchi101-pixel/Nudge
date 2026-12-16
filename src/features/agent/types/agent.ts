@@ -1,0 +1,44 @@
+export interface AgentSettingsDto {
+  enabled: boolean;
+  updatedAt: string | null;
+}
+
+export interface ConversationDto {
+  id: string;
+  userId: string;
+  title: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StoredMessageDto {
+  id: string;
+  conversationId: string;
+  role: "user" | "assistant";
+  parts: unknown[];
+  createdAt: string;
+}
+
+export interface ToolCallLogDto {
+  id: string;
+  userId: string;
+  conversationId: string | null;
+  messageId: string | null;
+  stepIndex: number;
+  toolName: string;
+  arguments: Record<string, unknown>;
+  result: Record<string, unknown>;
+  status: string;
+  durationMs: number;
+  createdAt: string;
+}
+
+export interface ConfirmationActionResult {
+  confirmation: {
+    id: string;
+    status: "PENDING" | "CONFIRMED" | "CANCELLED" | "EXPIRED";
+    resolvedAt: string | null;
+  };
+  deletedTaskId?: string;
+  title?: string;
+}

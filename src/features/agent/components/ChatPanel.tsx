@@ -1,0 +1,410 @@
+"use client";
+
+import { useChat } from "@ai-sdk/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { DefaultChatTransport, type UIMessage } from "ai";
+import { AlertCircle, BotOff, RotateCcw, Send, Square } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ConfirmationCard } from "@/features/agent/components/ConfirmationCard";
+import { ConversationSidebar } from "@/features/agent/components/ConversationSidebar";
+import { ToolCallCard } from "@/features/agent/components/ToolCallCard";
+import { TracePanel } from "@/features/agent/components/TracePanel";
+import {
+  agentKeys,
+  useConversationDetailQuery,
+  useConversationsQuery,
+  useDeleteConversationMutation,
+  useRenameConversationMutation,
+} from "@/features/agent/hooks/use-agent";
+import type { StoredMessageDto } from "@/features/agent/types/agent";
+
+interface ChatPanelProps {
+  agentEnabled: boolean;
+  onEnableAgent?: () => void;
+  onReturnToManual?: () => void;
+}
+
+const MUTATING_TOOLS = new Set(["createTask", "updateTask", "completeTask"]);
+
+function storedToUiMessages(rows: StoredMessageDto[]): UIMessage[] {
+  return rows.map((row) => ({
+    id: row.id,
+    role: row.role,
+    parts: row.parts as UIMessage["parts"],
+  }));
+}
+
+function extractToolInfo(part: unknown): {
+  toolName: string;
+  args?: Record<string, unknown>;
+  result?: Record<string, unknown>;
+  status: "running" | "success" | "error";
+} | null {
+  if (typeof part !== "object" || part === null) return null;
+  const record = part as Record<string, unknown>;
+
+  if (
+    record.type === "tool-invocation" &&
+    typeof record.toolName === "string"
+  ) {
+    const result = record.result as Record<string, unknown> | undefined;
+    const status =
+      record.status === "error" || result?.ok === false
+        ? "error"
+        : result
+          ? "success"
+          : "running";
+    return {
+      toolName: record.toolName,
+      args: record.args as Record<string, unknown> | undefined,
+      result,
+      status,
+    };
+  }
+
+  if (
+    typeof record.type === "string" &&
+    record.type.startsWith("tool-") &&
+    record.type !== "tool-invocation"
+  ) {
+    const toolName = record.type.slice("tool-".length);
+    const state = record.state as string | undefined;
+    const output = record.output as Record<string, unknown> | undefined;
+    const status =
+      state === "output-error" || output?.ok === false
+        ? "error"
+        : state === "output-available"
+          ? "success"
+          : "running";
+    return {
+      toolName,
+      args: record.input as Record<string, unknown> | undefined,
+      result: output,
+      status,
+    };
+  }
+
+  return null;
+}
+
+export function ChatPanel({
+  agentEnabled,
+  onEnableAgent,
+  onReturnToManual,
+}: ChatPanelProps) {
+  const queryClient = useQueryClient();
+  const [activeConversationId, setActiveConversationId] = useState<
+    string | null
+  >(null);
+  const activeConvRef = useRef<string | null>(null);
+  activeConvRef.current = activeConversationId;
+
+  const [input, setInput] = useState("");
+  const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
+
+  const conversationsQuery = useConversationsQuery();
+  const detailQuery = useConversationDetailQuery(activeConversationId);
+  const renameMutation = useRenameConversationMutation();
+  const deleteMutation = useDeleteConversationMutation();
+
+  const transport = useMemo(
+    () =>
+      new DefaultChatTransport({
+        api: "/api/chat",
+        fetch: async (url, init) => {
+          let nextInit = init;
+          if (init?.body && typeof init.body === "string") {
+            try {
+              const parsedBody = JSON.parse(init.body) as Record<
+                string,
+                unknown
+              >;
+              if (activeConvRef.current) {
+                parsedBody.conversationId = activeConvRef.current;
+              }
+              nextInit = { ...init, body: JSON.stringify(parsedBody) };
+            } catch {
+              // Keep original body if not JSON
+            }
+          }
+
+          const response = await fetch(url, nextInit);
+          const convHeader = response.headers.get("x-conversation-id");
+          if (convHeader && convHeader !== activeConvRef.current) {
+            activeConvRef.current = convHeader;
+            setActiveConversationId(convHeader);
+          }
+          return response;
+        },
+      }),
+    [],
+  );
+
+  const { messages, setMessages, sendMessage, status, stop, error } = useChat({
+    transport,
+    onFinish: ({ message }) => {
+      setLastFailedPrompt(null);
+      void queryClient.invalidateQueries({ queryKey: agentKeys.conversations });
+      if (activeConvRef.current) {
+        void queryClient.invalidateQueries({
+          queryKey: agentKeys.trace(activeConvRef.current),
+        });
+      }
+
+      const parts = message.parts ?? [];
+      const mutated = parts.some((part) => {
+        const info = extractToolInfo(part);
+        return (
+          info && MUTATING_TOOLS.has(info.toolName) && info.status === "success"
+        );
+      });
+      if (mutated) {
+        void queryClient.invalidateQueries({ queryKey: ["tasks"] });
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (activeConversationId === null) {
+      setMessages([]);
+      return;
+    }
+    if (detailQuery.data?.messages) {
+      setMessages(storedToUiMessages(detailQuery.data.messages));
+    }
+  }, [activeConversationId, detailQuery.data, setMessages]);
+
+  const isStreaming = status === "streaming" || status === "submitted";
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed || !agentEnabled || isStreaming) {
+      return;
+    }
+    setLastFailedPrompt(trimmed);
+    setInput("");
+    await sendMessage({ text: trimmed });
+  }
+
+  async function handleRetry() {
+    if (!lastFailedPrompt || !agentEnabled || isStreaming) {
+      return;
+    }
+    await sendMessage({ text: lastFailedPrompt });
+  }
+
+  return (
+    <section
+      aria-label="AI Agent Assistant"
+      className="flex h-[calc(100vh-8.5rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs"
+    >
+      <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+        <div>
+          <h2 className="text-sm font-semibold text-neutral-900">
+            Nudge Agent
+          </h2>
+          <p className="text-xs text-neutral-500">
+            English, Hindi, Hinglish, or Marathi
+          </p>
+        </div>
+        {onReturnToManual && (
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={onReturnToManual}
+          >
+            Manual Tasks
+          </Button>
+        )}
+      </div>
+
+      <ConversationSidebar
+        conversations={conversationsQuery.data ?? []}
+        activeConversationId={activeConversationId}
+        onSelect={(id) => {
+          setActiveConversationId(id);
+          if (id === null) {
+            setMessages([]);
+          }
+        }}
+        onRename={async (id, title) => {
+          await renameMutation.mutateAsync({ id, title });
+        }}
+        onDelete={async (id) => {
+          await deleteMutation.mutateAsync(id);
+        }}
+      />
+
+      {!agentEnabled && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-950"
+        >
+          <span className="inline-flex items-center gap-2 font-medium">
+            <BotOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+            AI Agent is disabled. Classic task management remains active.
+          </span>
+          {onEnableAgent && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={onEnableAgent}
+            >
+              Enable Agent
+            </Button>
+          )}
+        </div>
+      )}
+
+      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+        {messages.length === 0 && (
+          <div className="rounded-xl border border-dashed border-neutral-200 bg-neutral-50 p-4 text-xs text-neutral-600">
+            <p className="font-medium text-neutral-800">
+              Ask Nudge to manage your tasks
+            </p>
+            <p className="mt-1">
+              Try &ldquo;Add task buy milk tomorrow 5pm&rdquo;, &ldquo;Show my
+              pending tasks&rdquo;, or &ldquo;Kal 5 baje gym add kar&rdquo;.
+            </p>
+          </div>
+        )}
+
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex flex-col ${
+              msg.role === "user" ? "items-end" : "items-start"
+            }`}
+          >
+            <div
+              className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm ${
+                msg.role === "user"
+                  ? "bg-neutral-900 text-white"
+                  : "border border-neutral-200 bg-white text-neutral-900"
+              }`}
+            >
+              {(msg.parts ?? []).map((part, idx) => {
+                if (
+                  typeof part === "object" &&
+                  part !== null &&
+                  (part as Record<string, unknown>).type === "text"
+                ) {
+                  const text = (part as { text?: string }).text ?? "";
+                  return (
+                    <p key={idx} className="whitespace-pre-wrap">
+                      {text}
+                    </p>
+                  );
+                }
+
+                const toolInfo = extractToolInfo(part);
+                if (toolInfo) {
+                  const data = toolInfo.result?.data as
+                    Record<string, unknown> | undefined;
+                  const needsConfirm =
+                    toolInfo.toolName === "deleteTask" &&
+                    toolInfo.status === "success" &&
+                    data?.status === "confirmation_required" &&
+                    typeof data.confirmationId === "string";
+
+                  return (
+                    <div key={idx}>
+                      <ToolCallCard
+                        toolName={toolInfo.toolName}
+                        args={toolInfo.args}
+                        result={toolInfo.result}
+                        status={toolInfo.status}
+                      />
+                      {needsConfirm && (
+                        <ConfirmationCard
+                          confirmationId={data.confirmationId as string}
+                          title={
+                            typeof data.title === "string" ? data.title : "Task"
+                          }
+                          summary={
+                            typeof data.summary === "string"
+                              ? data.summary
+                              : "Confirm deleting this task."
+                          }
+                          agentEnabled={agentEnabled}
+                        />
+                      )}
+                    </div>
+                  );
+                }
+
+                return null;
+              })}
+            </div>
+          </div>
+        ))}
+
+        {error && (
+          <div
+            role="alert"
+            className="flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {error.message || "Something went wrong with the AI agent."}
+            </span>
+            {lastFailedPrompt && agentEnabled && (
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={handleRetry}
+              >
+                <RotateCcw className="mr-1 h-3 w-3" aria-hidden="true" />
+                Retry
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      <TracePanel conversationId={activeConversationId} />
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 border-t border-neutral-200 bg-white px-3 py-3"
+      >
+        <Input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder={
+            agentEnabled
+              ? "Ask Nudge to add, update, or list tasks..."
+              : "Agent is disabled"
+          }
+          aria-label="Agent message input"
+          disabled={!agentEnabled || isStreaming}
+        />
+        {isStreaming ? (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => stop()}
+            aria-label="Stop response"
+          >
+            <Square className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+            Stop
+          </Button>
+        ) : (
+          <Button
+            type="submit"
+            disabled={!agentEnabled || !input.trim()}
+            aria-label="Send message"
+          >
+            <Send className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        )}
+      </form>
+    </section>
+  );
+}

@@ -29,7 +29,11 @@ const DEFAULT_FILTERS: ListTasksFilters = {
   sortOrder: "desc",
 };
 
-export function TasksWorkspace() {
+interface TasksWorkspaceProps {
+  embedded?: boolean;
+}
+
+export function TasksWorkspace({ embedded = false }: TasksWorkspaceProps) {
   const [filters, setFilters] = useState<ListTasksFilters>(DEFAULT_FILTERS);
   const [formOpen, setFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<TaskDto | null>(null);
@@ -105,8 +109,13 @@ export function TasksWorkspace() {
   const formServerError =
     createMutation.error?.message ?? updateMutation.error?.message ?? null;
 
+  const Container = embedded ? "section" : "main";
+  const containerClass = embedded
+    ? "w-full"
+    : "mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12";
+
   return (
-    <main className="mx-auto min-h-screen w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <Container className={containerClass}>
       <header className="flex flex-col gap-4 border-b border-neutral-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium tracking-widest text-neutral-500 uppercase">
@@ -181,6 +190,6 @@ export function TasksWorkspace() {
         onCancel={() => setDeletingTask(null)}
         onConfirm={handleConfirmDelete}
       />
-    </main>
+    </Container>
   );
 }
