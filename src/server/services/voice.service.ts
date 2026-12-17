@@ -1,3 +1,4 @@
+import { formatTextForSpeech } from "@/lib/multilingual/speech-formatter";
 import { ValidationError } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 import {
@@ -122,11 +123,15 @@ export class VoiceService {
     await this.settingsService.assertEnabled(userId);
 
     const parsed = voiceSynthesizeSchema.parse(input);
+    const { spokenText, resolvedLanguage } = formatTextForSpeech(
+      parsed.text,
+      parsed.language,
+    );
     const startedAt = Date.now();
     const adapter = providerFactory.resolve();
     const result = await adapter.synthesize({
-      text: parsed.text,
-      language: parsed.language,
+      text: spokenText || parsed.text,
+      language: parsed.language === "auto" ? resolvedLanguage : parsed.language,
       voiceStyle: parsed.voiceStyle,
     });
 

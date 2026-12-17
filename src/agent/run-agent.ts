@@ -6,6 +6,7 @@ import {
 } from "ai";
 import type { AgentContext, ToolTraceEntry } from "@/agent/core/context";
 import { buildSystemPrompt } from "@/agent/prompts";
+import { recognizeMultilingualInput } from "@/agent/multilingual/recognition";
 import {
   modelProviderFactory,
   type ModelProviderFactory,
@@ -53,6 +54,7 @@ export interface RunAgentOutput {
   conversationId: string;
   provider: string;
   modelId: string;
+  resolvedLanguage: string;
   toUIMessageStreamResponse: () => Response;
   waitForCompletion: () => Promise<{
     text: string;
@@ -109,6 +111,11 @@ export async function runAgent(
 
   // 1. Server-side enforcement: reject when agent is disabled.
   await settings.assertEnabled(input.userId);
+  const statusSnapshot =
+    typeof settings.getStatus === "function"
+      ? await settings.getStatus(input.userId)
+      : null;
+  const recognition = recognizeMultilingualInput(trimmedMessage);
 
   // 2. Verify or create isolated conversation, then load bounded history.
   const conversation = await conversations.getOrCreateForChat(
@@ -149,6 +156,8 @@ export async function runAgent(
     conversationId: conversation.id,
     now,
     timezone: env.APP_TIMEZONE,
+    preferredVoiceLanguage: statusSnapshot?.voiceLanguage ?? "auto",
+    recognition,
     onToolTrace: (entry) => {
       traces.push(entry);
     },
@@ -272,14 +281,21 @@ export async function runAgent(
     },
   });
 
+  const resolvedLanguage =
+    ctx.preferredVoiceLanguage && ctx.preferredVoiceLanguage !== "auto"
+      ? ctx.preferredVoiceLanguage
+      : recognition.primaryLanguage;
+
   return {
     conversationId: conversation.id,
     provider: resolved.provider,
     modelId: resolved.modelId,
+    resolvedLanguage,
     toUIMessageStreamResponse: () =>
       streamResult.toUIMessageStreamResponse({
         headers: {
           "x-conversation-id": conversation.id,
+          "x-detected-language": resolvedLanguage,
           ...(input.requestId ? { "x-request-id": input.requestId } : {}),
         },
         onError: (err) => {

@@ -71,6 +71,7 @@ export function mapVoiceLanguageToBcp47(language: VoiceLanguage): string {
     case "hi-IN":
       return "hi-IN";
     case "mr-IN":
+    case "minglish":
       return "mr-IN";
     case "hinglish":
     case "en-IN":

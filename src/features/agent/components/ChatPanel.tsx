@@ -30,8 +30,19 @@ import {
   useRenameConversationMutation,
   useUpdateAgentSettingsMutation,
 } from "@/features/agent/hooks/use-agent";
-import { useVoiceSession } from "@/features/agent/hooks/use-voice-session";
-import type { StoredMessageDto } from "@/features/agent/types/agent";
+import {
+  useVoiceSession,
+  type SpeakTextOptions,
+} from "@/features/agent/hooks/use-voice-session";
+import type {
+  StoredMessageDto,
+  VoiceLanguage,
+} from "@/features/agent/types/agent";
+import {
+  buildCanonicalVoiceResponse,
+  type CanonicalVoiceResponse,
+} from "@/lib/multilingual/canonical-response";
+import { type DetectedLanguage } from "@/lib/multilingual/recognition";
 
 interface ChatPanelProps {
   agentEnabled: boolean;
@@ -119,6 +130,10 @@ export function ChatPanel({
   const [lastVerifiedReply, setLastVerifiedReply] = useState<string | null>(
     null,
   );
+  const [lastCanonicalReply, setLastCanonicalReply] =
+    useState<CanonicalVoiceResponse | null>(null);
+  const lastQueryLanguageRef = useRef<DetectedLanguage | null>(null);
+  const lastServerLanguageRef = useRef<DetectedLanguage | null>(null);
 
   const settingsQuery = useAgentSettingsQuery();
   const updateSettingsMutation = useUpdateAgentSettingsMutation();
@@ -134,7 +149,14 @@ export function ChatPanel({
 
   const voiceTtsEnabledRef = useRef(voiceTtsEnabled);
   voiceTtsEnabledRef.current = voiceTtsEnabled;
-  const speakTextRef = useRef<(text: string) => Promise<void>>(async () => {});
+  const voiceLanguageRef = useRef(voiceLanguage);
+  voiceLanguageRef.current = voiceLanguage;
+  const voiceStyleRef = useRef(voiceStyle);
+  voiceStyleRef.current = voiceStyle;
+  const speakTextRef = useRef<
+    (text: string, options?: SpeakTextOptions) => Promise<void>
+  >(async () => {});
+  const stopAudioRef = useRef<() => void>(() => {});
   const sendMessageRef = useRef<(msg: { text: string }) => Promise<void>>(
     async () => {},
   );
@@ -166,6 +188,16 @@ export function ChatPanel({
             activeConvRef.current = convHeader;
             setActiveConversationId(convHeader);
           }
+          const langHeader = response.headers.get("x-detected-language");
+          if (
+            langHeader === "en-IN" ||
+            langHeader === "hi-IN" ||
+            langHeader === "mr-IN" ||
+            langHeader === "hinglish" ||
+            langHeader === "minglish"
+          ) {
+            lastServerLanguageRef.current = langHeader;
+          }
           return response;
         },
       }),
@@ -174,7 +206,10 @@ export function ChatPanel({
 
   const { messages, setMessages, sendMessage, status, stop, error } = useChat({
     transport,
-    onFinish: ({ message }) => {
+    onFinish: ({ message, isAbort, isDisconnect, isError }) => {
+      if (isAbort || isDisconnect || isError) {
+        return;
+      }
       setLastFailedPrompt(null);
       void queryClient.invalidateQueries({ queryKey: agentKeys.conversations });
       if (activeConvRef.current) {
@@ -208,9 +243,24 @@ export function ChatPanel({
         .join(" ");
 
       if (verifiedText) {
-        setLastVerifiedReply(verifiedText);
+        const canonical = buildCanonicalVoiceResponse({
+          responseId: message.id,
+          conversationId: activeConvRef.current,
+          writtenText: verifiedText,
+          explicitLanguage: voiceLanguageRef.current,
+          queryLanguage:
+            lastServerLanguageRef.current ?? lastQueryLanguageRef.current,
+          voiceStyle: voiceStyleRef.current,
+          voiceAccent: "en-IN",
+        });
+        setLastVerifiedReply(canonical.writtenText);
+        setLastCanonicalReply(canonical);
         if (voiceTtsEnabledRef.current) {
-          void speakTextRef.current(verifiedText);
+          void speakTextRef.current(canonical.spokenText, {
+            languageOverride: canonical.resolvedLanguage,
+            responseId: canonical.responseId,
+            conversationId: canonical.conversationId,
+          });
         }
       }
     },
@@ -219,8 +269,16 @@ export function ChatPanel({
   sendMessageRef.current = sendMessage;
 
   const handleTranscriptReady = useCallback(
-    (transcript: string, shouldAutoSend: boolean) => {
+    (
+      transcript: string,
+      shouldAutoSend: boolean,
+      detectedLanguage?: VoiceLanguage,
+    ) => {
+      if (detectedLanguage && detectedLanguage !== "auto") {
+        lastQueryLanguageRef.current = detectedLanguage;
+      }
       if (shouldAutoSend && agentEnabled) {
+        stopAudioRef.current();
         setLastFailedPrompt(transcript);
         setInput("");
         void sendMessageRef.current({ text: transcript });
@@ -239,6 +297,7 @@ export function ChatPanel({
     onTranscriptReady: handleTranscriptReady,
   });
   speakTextRef.current = voice.speakText;
+  stopAudioRef.current = voice.stopAudio;
 
   useEffect(() => {
     if (activeConversationId === null) {
@@ -258,6 +317,7 @@ export function ChatPanel({
     if (!trimmed || !agentEnabled || isStreaming) {
       return;
     }
+    voice.stopAudio();
     setLastFailedPrompt(trimmed);
     setInput("");
     await sendMessage({ text: trimmed });
@@ -267,6 +327,7 @@ export function ChatPanel({
     if (!lastFailedPrompt || !agentEnabled || isStreaming) {
       return;
     }
+    voice.stopAudio();
     await sendMessage({ text: lastFailedPrompt });
   }
 
@@ -325,6 +386,9 @@ export function ChatPanel({
         }
         onRetry={() => void conversationsQuery.refetch()}
         onSelect={(id) => {
+          voice.stopAudio();
+          setLastVerifiedReply(null);
+          setLastCanonicalReply(null);
           setActiveConversationId(id);
           if (id === null) {
             setMessages([]);
@@ -344,17 +408,35 @@ export function ChatPanel({
         voiceAutoSend={voiceAutoSend}
         voiceTtsEnabled={voiceTtsEnabled}
         voiceStyle={voiceStyle}
+        voiceAccent={voice.voiceAccent}
         isPlaying={voice.isPlaying}
+        isPaused={voice.isPaused}
         isMuted={voice.isMuted}
+        volume={voice.volume}
         hasReplayableText={Boolean(lastVerifiedReply)}
         voiceStatusMessage={voice.voiceStatusMessage}
         onUpdateSettings={(patch) => updateSettingsMutation.mutate(patch)}
         onReplay={() => {
-          if (lastVerifiedReply) {
+          if (lastCanonicalReply) {
+            void voice.speakText(lastCanonicalReply.spokenText, {
+              languageOverride:
+                voiceLanguage === "auto"
+                  ? lastCanonicalReply.resolvedLanguage
+                  : voiceLanguage,
+              responseId: lastCanonicalReply.responseId,
+              conversationId: lastCanonicalReply.conversationId,
+            });
+          } else if (lastVerifiedReply) {
             void voice.speakText(lastVerifiedReply);
           }
         }}
+        onPauseAudio={voice.pauseAudio}
+        onResumeAudio={() => {
+          void voice.resumeAudio();
+        }}
         onStopAudio={voice.stopAudio}
+        onVolumeChange={voice.setVolume}
+        onAccentChange={voice.setVoiceAccent}
         onToggleMute={voice.toggleMute}
       />
 

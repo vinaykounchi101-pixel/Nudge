@@ -6,9 +6,19 @@ export const VOICE_LANGUAGES = [
   "hi-IN",
   "hinglish",
   "mr-IN",
+  "minglish",
 ] as const;
 
 export type VoiceLanguage = (typeof VOICE_LANGUAGES)[number];
+
+export const VOICE_ACCENTS = [
+  "en-IN",
+  "en-US",
+  "en-GB",
+  "en-AU",
+] as const;
+
+export type VoiceAccent = (typeof VOICE_ACCENTS)[number];
 
 export const VOICE_STYLES = [
   "indian-neutral",

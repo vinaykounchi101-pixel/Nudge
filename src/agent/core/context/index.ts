@@ -1,3 +1,6 @@
+import type { RecognitionResult } from "@/agent/multilingual/recognition";
+import type { VoiceLanguage } from "@/validation/voice.schema";
+
 export interface ToolTraceEntry {
   toolName: string;
   arguments: Record<string, unknown>;
@@ -11,5 +14,7 @@ export interface AgentContext {
   conversationId?: string;
   now: Date;
   timezone: string;
+  preferredVoiceLanguage?: VoiceLanguage;
+  recognition?: RecognitionResult;
   onToolTrace?: (entry: ToolTraceEntry) => void;
 }

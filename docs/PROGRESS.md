@@ -54,6 +54,13 @@
   - Added `scripts/database/preflight-test-db.mjs` (`npm run db:preflight:test`), `NUDGE_DB_TARGET=nudge_test` E2E server isolation (`src/lib/env/index.ts`, `src/lib/db/index.ts`), `tests/integration/agent-tools-db.test.ts`, and Playwright E2E suite (`classic-workflows`, `agentic-sync`, `theme-and-failure`, `responsive`, plus remediated `agent.spec.ts` and `tasks.spec.ts`) in `Nudge_Test_Automation_Report/`.
   - Verified all `105` checks passing (`format:check`, `lint`, `typecheck`, `test` 19 files/70 tests, `test:evals` 2/2, `db:preflight:test`, `test:integration` 6 files/10 tests, `test:e2e` 23/23 on `nudge_test`, `build`).
 
+- **2026-12-17:** Completed **Live Browser & Voice Audit, Multilingual Intelligence & End-to-End Voice Conversation Remediation**:
+  - Built deterministic multilingual recognition (`src/lib/multilingual/recognition.ts`) separating language (`en-IN`, `hi-IN`, `mr-IN`, `hinglish`, `minglish`) from script (`latin`, `devanagari`, `mixed`) and preserving proper nouns (`Valorant`, `YouTube`, `Google`, `iPhone`).
+  - Built speech formatting (`src/lib/multilingual/speech-formatter.ts`) and single canonical response coordination (`src/lib/multilingual/canonical-response.ts`, `x-detected-language` header in `runAgent`, `VoiceService.synthesize()`), keeping written responses rich while localizing spoken numbers/times/currency and stripping UUIDs/markdown/status metadata.
+  - Added `minglish` to `VOICE_LANGUAGES`, honest `VoiceAccent` capability controls (`en-IN` enabled; `en-US`/`en-GB`/`en-AU` disabled as `Unsupported on Gemini`), and full playback controls (`Play/Replay`, `Pause`, `Resume`, `Stop` with `AbortController` + `playbackGenRef`, `Volume 0–100%`, and bounded 20-entry cache keyed by `${language}::${voiceStyle}::${accent}::${text}`).
+  - Fixed `ChatPanel` / `useVoiceSession` conversation-switch audio cancellation, `MediaRecorder` fallback on `no-speech`/`aborted`, and `NotAllowedError`/invalid-payload error reporting.
+  - Verified `lint`, `typecheck`, `test` (23 files / 86 tests), `test:evals` (2/2), `test:integration` (6 files / 10 tests on `nudge_test`), `build`, and visible Chrome checks (`Nudge_Live_Browser_Voice_Audit/`, `Nudge_Multilingual_Voice_Implementation_Report/`, `Nudge_Voice_Conversation_Remediation_Report/`). Live Gemini TTS speaker audition remains blocked by `HTTP 429 RATE_LIMITED` on `gemini-2.5-flash-preview-tts`.
+
 ## Remaining / Next
-1. Product Owner sign-off to close **Phase 3**.
+1. Product Owner sign-off to close **Phase 3** and live Gemini speaker audition once `gemini-2.5-flash-preview-tts` quota resets.
 2. Product Owner review of `docs/PHASE9_DISCOVERY_SPECIFICATION.md` and resolution of `P9-D03` (Milestone model) before any Phase 9 implementation.

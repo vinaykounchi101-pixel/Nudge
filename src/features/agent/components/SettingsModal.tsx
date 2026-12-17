@@ -131,6 +131,7 @@ export function SettingsModal({
                 <option value="hi-IN">Hindi (हिन्दी)</option>
                 <option value="hinglish">Hinglish</option>
                 <option value="mr-IN">Marathi (मराठी)</option>
+                <option value="minglish">Minglish (MR+EN)</option>
               </select>
             </label>
 
@@ -147,10 +148,10 @@ export function SettingsModal({
                 }
                 className="flex h-9 w-full rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-2.5 text-xs text-[var(--nudge-text)]"
               >
-                <option value="indian-neutral">Indian Neutral</option>
-                <option value="warm">Warm</option>
-                <option value="clear">Clear</option>
-                <option value="concise">Concise</option>
+                <option value="indian-neutral">Indian Neutral (Kore)</option>
+                <option value="warm">Warm (Aoede)</option>
+                <option value="clear">Clear (Puck)</option>
+                <option value="concise">Concise (Charon)</option>
               </select>
             </label>
           </div>

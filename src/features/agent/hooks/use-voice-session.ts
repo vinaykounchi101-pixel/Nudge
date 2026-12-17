@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { VoiceLanguage, VoiceStyle } from "@/features/agent/types/agent";
+import type {
+  VoiceLanguage,
+  VoiceStyle,
+  VoiceSynthesizeResponse,
+} from "@/features/agent/types/agent";
+import type { VoiceAccent } from "@/validation/voice.schema";
 import {
   synthesizeVoiceSpeech,
   transcribeVoiceAudio,
@@ -20,7 +25,17 @@ interface UseVoiceSessionOptions {
   voiceLanguage: VoiceLanguage;
   voiceStyle: VoiceStyle;
   voiceAutoSend: boolean;
-  onTranscriptReady: (transcript: string, shouldAutoSend: boolean) => void;
+  onTranscriptReady: (
+    transcript: string,
+    shouldAutoSend: boolean,
+    detectedLanguage?: VoiceLanguage,
+  ) => void;
+}
+
+export interface SpeakTextOptions {
+  languageOverride?: VoiceLanguage;
+  responseId?: string;
+  conversationId?: string | null;
 }
 
 export function useVoiceSession({
@@ -33,7 +48,15 @@ export function useVoiceSession({
   const [isListening, setIsListening] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolumeState] = useState<number>(() => {
+    if (typeof window === "undefined") return 1;
+    const saved = window.localStorage.getItem("nudge.voice.volume");
+    const parsed = saved ? Number.parseFloat(saved) : 1;
+    return Number.isFinite(parsed) ? Math.min(1, Math.max(0, parsed)) : 1;
+  });
+  const [voiceAccent, setVoiceAccent] = useState<VoiceAccent>("en-IN");
   const [voiceStatusMessage, setVoiceStatusMessage] = useState<string | null>(
     null,
   );
@@ -57,10 +80,20 @@ export function useVoiceSession({
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<BlobPart[]>([]);
   const audioElementRef = useRef<HTMLAudioElement | null>(null);
+  const synthAbortRef = useRef<AbortController | null>(null);
+  const synthCacheRef = useRef<Map<string, VoiceSynthesizeResponse>>(new Map());
+  const playbackGenRef = useRef(0);
   const isMutedRef = useRef(isMuted);
   isMutedRef.current = isMuted;
+  const volumeRef = useRef(volume);
+  volumeRef.current = volume;
 
   const stopAudio = useCallback(() => {
+    playbackGenRef.current += 1;
+    if (synthAbortRef.current) {
+      synthAbortRef.current.abort();
+      synthAbortRef.current = null;
+    }
     if (audioElementRef.current) {
       audioElementRef.current.pause();
       audioElementRef.current.currentTime = 0;
@@ -70,6 +103,64 @@ export function useVoiceSession({
       window.speechSynthesis.cancel();
     }
     setIsPlaying(false);
+    setIsPaused(false);
+  }, []);
+
+  const pauseAudio = useCallback(() => {
+    if (audioElementRef.current && !audioElementRef.current.paused) {
+      audioElementRef.current.pause();
+      setIsPlaying(false);
+      setIsPaused(true);
+      return;
+    }
+    if (
+      typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      window.speechSynthesis.speaking &&
+      !window.speechSynthesis.paused
+    ) {
+      window.speechSynthesis.pause();
+      setIsPlaying(false);
+      setIsPaused(true);
+    }
+  }, []);
+
+  const resumeAudio = useCallback(async () => {
+    if (audioElementRef.current && audioElementRef.current.paused) {
+      try {
+        audioElementRef.current.volume = isMutedRef.current
+          ? 0
+          : volumeRef.current;
+        await audioElementRef.current.play();
+        setIsPlaying(true);
+        setIsPaused(false);
+      } catch {
+        setIsPlaying(false);
+        setIsPaused(false);
+      }
+      return;
+    }
+    if (
+      typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      window.speechSynthesis.paused
+    ) {
+      window.speechSynthesis.resume();
+      setIsPlaying(true);
+      setIsPaused(false);
+    }
+  }, []);
+
+  const setVolume = useCallback((nextVolume: number) => {
+    const clamped = Math.min(1, Math.max(0, nextVolume));
+    setVolumeState(clamped);
+    volumeRef.current = clamped;
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("nudge.voice.volume", String(clamped));
+    }
+    if (audioElementRef.current) {
+      audioElementRef.current.volume = isMutedRef.current ? 0 : clamped;
+    }
   }, []);
 
   const stopListening = useCallback(() => {
@@ -150,7 +241,11 @@ export function useVoiceSession({
               ? `Transcribed (${result.detectedLanguage}) and sent.`
               : `Transcribed (${result.detectedLanguage}). Review before sending.`,
           );
-          onTranscriptReady(result.transcript, voiceAutoSend);
+          onTranscriptReady(
+            result.transcript,
+            voiceAutoSend,
+            result.detectedLanguage,
+          );
         } catch (err) {
           const message =
             err instanceof Error
@@ -213,7 +308,9 @@ export function useVoiceSession({
         setIsListening(false);
         if (
           (event.error === "service-not-allowed" ||
-            event.error === "network") &&
+            event.error === "network" ||
+            event.error === "no-speech" ||
+            event.error === "aborted") &&
           isMediaRecorderSupported()
         ) {
           void startRecorderFallback();
@@ -272,46 +369,100 @@ export function useVoiceSession({
   );
 
   const speakText = useCallback(
-    async (text: string) => {
+    async (text: string, options?: SpeakTextOptions) => {
       const trimmed = text.trim();
       if (!trimmed || !agentEnabled || isMutedRef.current) {
         return;
       }
 
       stopAudio();
+      const generation = playbackGenRef.current;
+      const effectiveLanguage = options?.languageOverride ?? voiceLanguage;
+      const cacheKey = `${effectiveLanguage}::${voiceStyle}::${voiceAccent}::${trimmed}`;
+      const controller = new AbortController();
+      synthAbortRef.current = controller;
 
       try {
-        const result = await synthesizeVoiceSpeech({
-          text: trimmed,
-          language: voiceLanguage,
-          voiceStyle,
-        });
+        let result = synthCacheRef.current.get(cacheKey);
+        if (!result) {
+          result = await synthesizeVoiceSpeech(
+            {
+              text: trimmed,
+              language: effectiveLanguage,
+              voiceStyle,
+            },
+            controller.signal,
+          );
+          if (!result.audioBase64 || !result.mimeType) {
+            throw new Error("Invalid audio payload received from synthesis.");
+          }
+          if (synthCacheRef.current.size >= 20) {
+            const oldestKey = synthCacheRef.current.keys().next().value;
+            if (oldestKey !== undefined) {
+              synthCacheRef.current.delete(oldestKey);
+            }
+          }
+          synthCacheRef.current.set(cacheKey, result);
+        }
 
-        if (isMutedRef.current) {
+        if (isMutedRef.current || playbackGenRef.current !== generation) {
           return;
         }
 
         const audio = new Audio(
           `data:${result.mimeType};base64,${result.audioBase64}`,
         );
+        audio.volume = isMutedRef.current ? 0 : volumeRef.current;
         audioElementRef.current = audio;
         audio.onended = () => {
-          audioElementRef.current = null;
+          if (audioElementRef.current === audio) {
+            audioElementRef.current = null;
+          }
           setIsPlaying(false);
+          setIsPaused(false);
         };
         audio.onerror = () => {
-          audioElementRef.current = null;
+          if (audioElementRef.current === audio) {
+            audioElementRef.current = null;
+          }
           setIsPlaying(false);
+          setIsPaused(false);
+          setVoiceStatusMessage(
+            "Audio decoding failed; showing verified text response.",
+          );
         };
         setIsPlaying(true);
+        setIsPaused(false);
+        setVoiceStatusMessage(null);
         await audio.play();
-      } catch {
+      } catch (err) {
+        if (
+          (err instanceof DOMException && err.name === "AbortError") ||
+          playbackGenRef.current !== generation
+        ) {
+          return;
+        }
+        if (err instanceof DOMException && err.name === "NotAllowedError") {
+          setIsPlaying(false);
+          setIsPaused(false);
+          setVoiceStatusMessage(
+            "Autoplay blocked by browser. Click Replay to hear response.",
+          );
+          return;
+        }
         const usedFallback = speakWithBrowserFallback(trimmed);
         if (!usedFallback) {
           setIsPlaying(false);
-          setVoiceStatusMessage(
-            "Voice playback unavailable; showing verified text response.",
-          );
+          setIsPaused(false);
+          const msg =
+            err instanceof Error && err.message
+              ? err.message
+              : "Voice playback unavailable; showing verified text response.";
+          setVoiceStatusMessage(msg);
+        }
+      } finally {
+        if (synthAbortRef.current === controller) {
+          synthAbortRef.current = null;
         }
       }
     },
@@ -319,6 +470,7 @@ export function useVoiceSession({
       agentEnabled,
       speakWithBrowserFallback,
       stopAudio,
+      voiceAccent,
       voiceLanguage,
       voiceStyle,
     ],
@@ -340,12 +492,19 @@ export function useVoiceSession({
     isListening,
     isTranscribing,
     isPlaying,
+    isPaused,
     isMuted,
+    volume,
+    voiceAccent,
     voiceStatusMessage,
     startListening,
     stopListening,
     speakText,
+    pauseAudio,
+    resumeAudio,
     stopAudio,
+    setVolume,
+    setVoiceAccent,
     toggleMute,
   };
 }

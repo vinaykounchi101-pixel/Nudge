@@ -1,0 +1,61 @@
+import {
+  recognizeMultilingualInput,
+  type DetectedLanguage,
+} from "./recognition";
+import { formatTextForSpeech } from "./speech-formatter";
+import type { VoiceAccent, VoiceLanguage, VoiceStyle } from "@/validation/voice.schema";
+
+export interface CanonicalVoiceResponse {
+  responseId: string;
+  conversationId: string | null;
+  writtenText: string;
+  spokenText: string;
+  resolvedLanguage: DetectedLanguage;
+  voiceStyle: VoiceStyle;
+  voiceAccent: VoiceAccent;
+}
+
+export function resolveResponseLanguage(params: {
+  explicitLanguage: VoiceLanguage;
+  queryLanguage?: DetectedLanguage | null;
+  writtenText: string;
+}): DetectedLanguage {
+  if (params.explicitLanguage !== "auto") {
+    return params.explicitLanguage;
+  }
+  if (params.queryLanguage) {
+    return params.queryLanguage;
+  }
+  return recognizeMultilingualInput(params.writtenText).primaryLanguage;
+}
+
+export function buildCanonicalVoiceResponse(params: {
+  responseId: string;
+  conversationId: string | null;
+  writtenText: string;
+  explicitLanguage: VoiceLanguage;
+  queryLanguage?: DetectedLanguage | null;
+  voiceStyle: VoiceStyle;
+  voiceAccent: VoiceAccent;
+}): CanonicalVoiceResponse {
+  const resolvedLanguage = resolveResponseLanguage({
+    explicitLanguage: params.explicitLanguage,
+    queryLanguage: params.queryLanguage,
+    writtenText: params.writtenText,
+  });
+
+  const { spokenText } = formatTextForSpeech(
+    params.writtenText,
+    resolvedLanguage,
+  );
+
+  return {
+    responseId: params.responseId,
+    conversationId: params.conversationId,
+    writtenText: params.writtenText,
+    spokenText: spokenText || params.writtenText.trim(),
+    resolvedLanguage,
+    voiceStyle: params.voiceStyle,
+    voiceAccent: params.voiceAccent,
+  };
+}

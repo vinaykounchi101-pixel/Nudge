@@ -95,14 +95,14 @@ function extractJsonObject(raw: string): string {
 function buildTranscriptionPrompt(languageHint: VoiceLanguage): string {
   const hintLine =
     languageHint === "auto"
-      ? "Detect whether the speaker is using English (en-IN), Hindi (hi-IN), Hinglish (hinglish — Hindi mixed with English in Latin script), or Marathi (mr-IN)."
-      : `Language hint from user: ${languageHint}. Prefer this language unless the audio is clearly in another supported language (en-IN, hi-IN, hinglish, mr-IN).`;
+      ? "Detect whether the speaker is using English (en-IN), Hindi (hi-IN), Hinglish (hinglish — Hindi mixed with English in Latin script), Marathi (mr-IN), or Minglish (minglish — Marathi mixed with English in Latin script)."
+      : `Language hint from user: ${languageHint}. Prefer this language unless the audio is clearly in another supported language (en-IN, hi-IN, hinglish, mr-IN, minglish).`;
 
   return [
     "Transcribe the user's spoken audio accurately for a task-management assistant.",
     hintLine,
-    "Preserve task names, numbers, dates, and times faithfully. Do not translate unless the user spoke in that script; for Hinglish, transcribe naturally in Latin script.",
-    'Respond ONLY with a valid JSON object: {"transcript": string, "detectedLanguage": "en-IN" | "hi-IN" | "hinglish" | "mr-IN" | "auto", "confidence": "high" | "medium" | "low"}.',
+    "Preserve task names, proper nouns (e.g., Valorant, YouTube, Google, iPhone), numbers, dates, and times faithfully. Do not translate unless the user spoke in that script; for Hinglish or Minglish, transcribe naturally in Latin script.",
+    'Respond ONLY with a valid JSON object: {"transcript": string, "detectedLanguage": "en-IN" | "hi-IN" | "hinglish" | "mr-IN" | "minglish" | "auto", "confidence": "high" | "medium" | "low"}.',
   ].join("\n");
 }
 

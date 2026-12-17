@@ -74,15 +74,19 @@ export async function transcribeVoiceAudio(input: {
   return parseJsonOrThrow<VoiceTranscribeResponse>(res);
 }
 
-export async function synthesizeVoiceSpeech(input: {
-  text: string;
-  language: VoiceLanguage;
-  voiceStyle: VoiceStyle;
-}): Promise<VoiceSynthesizeResponse> {
+export async function synthesizeVoiceSpeech(
+  input: {
+    text: string;
+    language: VoiceLanguage;
+    voiceStyle: VoiceStyle;
+  },
+  signal?: AbortSignal,
+): Promise<VoiceSynthesizeResponse> {
   const res = await fetch("/api/voice/synthesize", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
+    signal,
   });
   return parseJsonOrThrow<VoiceSynthesizeResponse>(res);
 }
