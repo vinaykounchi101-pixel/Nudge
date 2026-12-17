@@ -37,11 +37,11 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - **CLI Trace & ADR:** `scripts/agent-cli.ts` (`npm run agent:cli`) runs `runAgent()` and prints step count, tool trace, and final answer. `docs/adr/001-pending-actions-confirmation.md` documents the `pending_actions` decision.
 - **Phase 9 Discovery (Docs Only):** `docs/PHASE9_DISCOVERY_SPECIFICATION.md` & `docs/DECISIONS.md` (`P9-D01`, `P9-D02` approved; `P9-D03` open).
 
-## Verified Quality Gates (2026-12-16)
+## Verified Quality Gates (2026-12-17)
 - `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run typecheck`: **PASS**
-- `npm.cmd run test`: **PASS** (19 files, 64 tests)
+- `npm.cmd run test`: **PASS** (19 files, 70 tests)
 - `npm.cmd run test:evals`: **PASS** (2 files: 32 agent eval cases + 6 multilingual/adversarial voice eval cases)
-- `npm.cmd run test:integration`: **PASS** (5 files, 8 tests against `nudge_test`)
-- Live Gemini Voice Smoke (`gemini-2.5-flash-preview-tts` + `gemini-3.5-flash-lite`): **PASS** (`86,970` bytes WAV synthesized; transcribed `detectedLanguage: "en-IN"`, `confidence: "high"`)
-- `npx.cmd playwright test`: **PASS** (3 Chromium E2E tests: `agent.spec.ts`, `tasks.spec.ts`, `voice.spec.ts`)
+- `npm.cmd run db:preflight:test`: **PASS** (DNS, DB identity, `nudge_test` schema, 7/7 tables, `public` isolation)
+- `npm.cmd run test:integration`: **PASS** (6 files, 10 tests against `nudge_test`, including `agent-tools-db.test.ts`)
+- `npm.cmd run test:e2e`: **PASS** (23 Chromium E2E tests against `NUDGE_DB_TARGET=nudge_test` server on port 3100: `agent`, `agentic-sync`, `classic-workflows`, `responsive` 10 viewports, `tasks`, `theme-and-failure`, `voice`)
 - `npm.cmd run build`: **PASS**

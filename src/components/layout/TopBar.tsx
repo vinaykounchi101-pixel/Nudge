@@ -153,7 +153,7 @@ export function TopBar({
                 ? "Switch to dark theme"
                 : "Switch to light theme"
             }
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] text-[var(--nudge-text-secondary)] transition-colors hover:bg-[var(--nudge-surface-soft)] hover:text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] text-[var(--nudge-text-secondary)] transition-colors hover:bg-[var(--nudge-surface-soft)] hover:text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] lg:hidden"
           >
             {theme === "light" ? (
               <Moon className="h-4 w-4" aria-hidden="true" />
@@ -166,7 +166,7 @@ export function TopBar({
             type="button"
             onClick={onOpenSettings}
             aria-label="Open settings"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] text-[var(--nudge-text-secondary)] transition-colors hover:bg-[var(--nudge-surface-soft)] hover:text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] text-[var(--nudge-text-secondary)] transition-colors hover:bg-[var(--nudge-surface-soft)] hover:text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] lg:h-9 lg:w-9"
           >
             <Settings className="h-4 w-4" aria-hidden="true" />
           </button>

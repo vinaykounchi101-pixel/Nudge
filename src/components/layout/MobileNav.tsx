@@ -20,7 +20,7 @@ export function MobileNav({
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-2 py-1.5 backdrop-blur-sm md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-2 py-1.5 backdrop-blur-sm lg:hidden"
     >
       <button
         type="button"

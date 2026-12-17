@@ -1,0 +1,1752 @@
+{
+  "responsiveMatrix": [
+    {
+      "viewport": "320x720",
+      "name": "Small mobile",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 30,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 288,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 288,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 196,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 288,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 196,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "360x800",
+      "name": "Mobile",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 30,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 328,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 328,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 236,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 328,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 236,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "390x844",
+      "name": "Standard mobile",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 30,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 358,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 358,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 266,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 358,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 266,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "430x932",
+      "name": "Large mobile",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 430,
+        "innerWidth": 430,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 30,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 398,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 430,
+        "innerWidth": 430,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 398,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 306,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 430,
+        "innerWidth": 430,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 398,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 306,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "640x800",
+      "name": "Intermediate 640",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 640,
+        "innerWidth": 640,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 23,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 224,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 640,
+        "innerWidth": 640,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 224,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 492,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 640,
+        "innerWidth": 640,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 224,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 492,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "name": "Small tablet",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 23,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 620,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 620,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "820x1180",
+      "name": "Tablet",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 23,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 672,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 672,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "900x900",
+      "name": "Intermediate 900",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 900,
+        "innerWidth": 900,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 23,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Filters",
+            "w": 81,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New task",
+            "w": 112,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Previous week",
+            "w": 32,
+            "h": 36
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 900,
+        "innerWidth": 900,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 752,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 900,
+        "innerWidth": 900,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 17,
+        "smallTargetsSample": [
+          {
+            "tag": "INPUT",
+            "label": "Search tasks",
+            "w": 256,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Classic",
+            "w": 60,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Agentic",
+            "w": 82,
+            "h": 28
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Switch to dark theme",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Open settings",
+            "w": 36,
+            "h": 36
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Manual Tasks",
+            "w": 96,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "New Chat",
+            "w": 105,
+            "h": 32
+          },
+          {
+            "tag": "BUTTON",
+            "label": "Daily planning",
+            "w": 752,
+            "h": 16
+          }
+        ],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "1024x768",
+      "name": "Laptop 1024",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1024,
+        "innerWidth": 1024,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "1200x800",
+      "name": "Intermediate 1200",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1200,
+        "innerWidth": 1200,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "name": "Laptop 1366",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "name": "Desktop",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      }
+    },
+    {
+      "viewport": "1920x1080",
+      "name": "Large desktop",
+      "classicLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticLight": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      },
+      "agenticDark": {
+        "horizontalOverflow": false,
+        "overflowDelta": 0,
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "clippedCount": 0,
+        "clipped": [],
+        "smallTargetsCount": 0,
+        "smallTargetsSample": [],
+        "mobileNavOverlap": null
+      }
+    }
+  ],
+  "accessibility": {
+    "a11yLight": {
+      "landmarks": {
+        "main": 1,
+        "aside": 1,
+        "header": 2,
+        "nav": 2
+      },
+      "headings": [
+        {
+          "tag": "H1",
+          "text": "Good afternoon 👋"
+        },
+        {
+          "tag": "H2",
+          "text": "Today"
+        },
+        {
+          "tag": "H3",
+          "text": "Review Q4 product roadmap"
+        },
+        {
+          "tag": "H3",
+          "text": "Overdue tax document upload"
+        },
+        {
+          "tag": "H3",
+          "text": "Prepare sprint demo slides"
+        },
+        {
+          "tag": "H3",
+          "text": "Send weekly status update"
+        }
+      ],
+      "unlabeledButtons": [],
+      "unlabeledInputs": [],
+      "bodyBg": "rgb(248, 250, 255)",
+      "bodyColor": "rgb(17, 24, 39)"
+    },
+    "darkColors": {
+      "bodyBg": "rgb(17, 18, 21)",
+      "bodyColor": "rgb(243, 244, 246)",
+      "sidebarBg": "rgb(23, 25, 30)"
+    },
+    "keyboardTabActiveTag": "BUTTON"
+  },
+  "performance": {
+    "domContentLoadedMs": 28,
+    "loadEventMs": 132,
+    "ttfbMs": 9,
+    "fcpMs": 128,
+    "domNodes": 451
+  },
+  "failureSimulations": [
+    {
+      "scenario": "HTTP 500 on GET /api/tasks",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    },
+    {
+      "scenario": "HTTP 401 on GET /api/tasks",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    },
+    {
+      "scenario": "HTTP 429 on GET /api/tasks",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    },
+    {
+      "scenario": "Empty tasks list",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    },
+    {
+      "scenario": "Malformed JSON on GET /api/tasks",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    },
+    {
+      "scenario": "Network disconnection",
+      "crashed": false,
+      "hasErrorOrEmptyUi": true,
+      "snippet": "Nudge Today Upcoming Completed All Tasks Dark theme Settings N Personal Workspace Local Session Thursday, December 17 Good afternoon 👋 Capture, clarify, and organize your tasks ca"
+    }
+  ]
+}

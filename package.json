@@ -15,11 +15,13 @@
     "test:integration": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run tests/integration",
     "test:evals": "vitest run tests/evals",
     "test:live": "vitest run tests/live",
-    "test:e2e": "playwright test",
+    "test:e2e": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/database/preflight-test-db.mjs && playwright test",
+    "test:e2e:ui": "playwright test --ui",
     "agent:cli": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/agent-cli.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
     "db:migrate:test": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/database/migrate-test-schema.mjs",
+    "db:preflight:test": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/database/preflight-test-db.mjs",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

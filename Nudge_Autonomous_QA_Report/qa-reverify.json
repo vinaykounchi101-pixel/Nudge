@@ -1,0 +1,15 @@
+{
+  "confirmationCard": {
+    "confirmVisible": false,
+    "confirmedBadge": false
+  },
+  "tablet768": {
+    "mobileNavVisible768": true,
+    "overflow768": false
+  },
+  "mobile390": {
+    "editBtnSize": "44x44",
+    "settingsBtnSize": "44x44",
+    "convBtnHeight": 44
+  }
+}

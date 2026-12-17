@@ -47,6 +47,13 @@
   - Verified mobile scrolling/touch targets (`40×40` task actions, `pb-20` bottom clearance, `h-[calc(100dvh-16.5rem)]` mobile `ChatPanel` above `MobileNav`, zero horizontal overflow) and delivered 8 comparable screenshots in `Nudge_UI_Review/`.
   - Verified with `format:check`, `lint`, `typecheck`, `test` (19 files, 70 tests), `test:evals` (2 files, 2 tests), `test:integration` (5 files, 8 tests on `nudge_test`), and `build`.
 
+- **2026-12-17:** Completed **Autonomous Browser QA, Responsive Matrix & Legacy E2E Closure**:
+  - Executed full browser QA across 13 viewports × 4 mode/theme combinations (`Classic Light`, `Classic Dark`, `Agentic Light`, `Agentic Dark`), Agent confirmation/cancellation E2E, failure simulations, and accessibility/perf audits (`Nudge_Autonomous_QA_Report/`).
+  - Remediated `DEF-01` (`MobileNav` `lg:hidden` + `HybridWorkspace` `pb-20 lg:pb-0` for `768px–1023px` tablets) and `DEF-02` (`44×44` mobile touch targets in `TopBar`, `TaskItem`, `ConversationSidebar`).
+  - Diagnosed `ENOTFOUND aws-0-ap-south-1.pooler.supabase.com` as offline terminal sandbox DNS/network blocking (`BypassSandbox: false`).
+  - Added `scripts/database/preflight-test-db.mjs` (`npm run db:preflight:test`), `NUDGE_DB_TARGET=nudge_test` E2E server isolation (`src/lib/env/index.ts`, `src/lib/db/index.ts`), `tests/integration/agent-tools-db.test.ts`, and Playwright E2E suite (`classic-workflows`, `agentic-sync`, `theme-and-failure`, `responsive`, plus remediated `agent.spec.ts` and `tasks.spec.ts`) in `Nudge_Test_Automation_Report/`.
+  - Verified all `105` checks passing (`format:check`, `lint`, `typecheck`, `test` 19 files/70 tests, `test:evals` 2/2, `db:preflight:test`, `test:integration` 6 files/10 tests, `test:e2e` 23/23 on `nudge_test`, `build`).
+
 ## Remaining / Next
 1. Product Owner sign-off to close **Phase 3**.
 2. Product Owner review of `docs/PHASE9_DISCOVERY_SPECIFICATION.md` and resolution of `P9-D03` (Milestone model) before any Phase 9 implementation.

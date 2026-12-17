@@ -130,7 +130,7 @@ export function TaskItem({
             aria-label={`Edit "${task.title}"`}
             disabled={isBusy}
             onClick={() => onEdit(task)}
-            className="h-10 w-10 sm:h-8 sm:w-8"
+            className="h-11 w-11 sm:h-8 sm:w-8"
           >
             <Pencil className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           </Button>
@@ -141,7 +141,7 @@ export function TaskItem({
             aria-label={`Delete "${task.title}"`}
             disabled={isBusy}
             onClick={() => onDelete(task)}
-            className="h-10 w-10 text-[var(--nudge-text-muted)] hover:bg-[var(--nudge-danger)] hover:text-[var(--nudge-danger-text)] sm:h-8 sm:w-8"
+            className="h-11 w-11 text-[var(--nudge-text-muted)] hover:bg-[var(--nudge-danger)] hover:text-[var(--nudge-danger-text)] sm:h-8 sm:w-8"
           >
             <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           </Button>

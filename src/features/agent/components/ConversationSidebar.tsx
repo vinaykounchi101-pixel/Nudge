@@ -120,7 +120,7 @@ export function ConversationSidebar({
                 <button
                   type="button"
                   onClick={() => onSelect(conv.id)}
-                  className="min-w-0 flex-1 truncate text-left font-medium"
+                  className="min-h-11 min-w-0 flex-1 truncate text-left font-medium lg:min-h-8"
                 >
                   {conv.title || "Untitled conversation"}
                 </button>
@@ -132,17 +132,23 @@ export function ConversationSidebar({
                       setRenaming(conv);
                       setRenameTitle(conv.title || "");
                     }}
-                    className="rounded p-1 hover:bg-[var(--nudge-surface-muted)]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded hover:bg-[var(--nudge-surface-muted)] lg:h-7 lg:w-7"
                   >
-                    <Pencil className="h-3 w-3" aria-hidden="true" />
+                    <Pencil
+                      className="h-3.5 w-3.5 lg:h-3 lg:w-3"
+                      aria-hidden="true"
+                    />
                   </button>
                   <button
                     type="button"
                     aria-label={`Delete ${conv.title || "conversation"}`}
                     onClick={() => setDeleting(conv)}
-                    className="rounded p-1 text-[var(--nudge-danger-text)] hover:bg-[var(--nudge-danger)]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded text-[var(--nudge-danger-text)] hover:bg-[var(--nudge-danger)] lg:h-7 lg:w-7"
                   >
-                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                    <Trash2
+                      className="h-3.5 w-3.5 lg:h-3 lg:w-3"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               </li>

@@ -12,6 +12,7 @@ const serverEnvSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
     .default("development"),
+  NUDGE_DB_TARGET: z.enum(["public", "nudge_test"]).optional(),
   DATABASE_URL: z.string().min(1).optional(),
   DATABASE_URL_TEST: z.string().min(1).optional(),
   AI_PROVIDER: z.string().min(1).default("gemini"),

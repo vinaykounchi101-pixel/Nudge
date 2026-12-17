@@ -48,7 +48,11 @@ export function createPostgresClient(url: string): ReturnType<typeof postgres> {
 }
 
 export function getActiveDbSchemaTarget(): DbSchemaTarget {
-  return getServerEnv().NODE_ENV === "test" ? "nudge_test" : "public";
+  const env = getServerEnv();
+  if (env.NUDGE_DB_TARGET === "nudge_test" || env.NODE_ENV === "test") {
+    return "nudge_test";
+  }
+  return "public";
 }
 
 export function isDatabaseConfigured(): boolean {

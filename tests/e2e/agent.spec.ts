@@ -9,8 +9,12 @@ test.describe("Nudge Phase 2 Hybrid Classic + Agentic Workspace", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
 
-    // Ensure toggle is visible, loaded, and starts enabled
-    const toggle = page.getByRole("switch", { name: "Toggle AI Agent" });
+    // Open SettingsModal where Toggle AI Agent lives in the current UI
+    await page.getByRole("button", { name: "Open settings" }).first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    const toggle = dialog.getByRole("switch", { name: "Toggle AI Agent" });
     await expect(toggle).toBeVisible();
     await expect(toggle).toBeEnabled();
 
@@ -24,26 +28,35 @@ test.describe("Nudge Phase 2 Hybrid Classic + Agentic Workspace", () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await expect(toggle).toBeEnabled();
-    await expect(page.getByText("Agent Disabled")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    await expect(page.getByText(/AI Agent is disabled/i)).toBeVisible();
     await expect(
       page.getByRole("textbox", { name: "Agent message input" }),
     ).toBeDisabled();
 
     // Reload page and verify disabled state persisted server-side
     await page.reload();
-    const toggleAfterReload = page.getByRole("switch", {
-      name: "Toggle AI Agent",
-    });
-    await expect(toggleAfterReload).toBeEnabled();
-    await expect(toggleAfterReload).toHaveAttribute("aria-checked", "false");
     await expect(
       page.getByRole("textbox", { name: "Agent message input" }),
     ).toBeDisabled();
 
+    await page.getByRole("button", { name: "Open settings" }).first().click();
+    const toggleAfterReload = page
+      .getByRole("dialog")
+      .getByRole("switch", { name: "Toggle AI Agent" });
+    await expect(toggleAfterReload).toBeEnabled();
+    await expect(toggleAfterReload).toHaveAttribute("aria-checked", "false");
+    await page.keyboard.press("Escape");
+
     // Classic task creation still works while agent is disabled
     await page.getByRole("button", { name: "New task" }).click();
-    await page.getByLabel("Title").fill(uniqueTitle);
-    await page.getByRole("button", { name: "Create task" }).click();
+    await page.getByRole("dialog").getByLabel(/Title/i).fill(uniqueTitle);
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Create task" })
+      .click();
     await expect(page.getByText(uniqueTitle)).toBeVisible();
 
     // Clean up created task via Classic delete
@@ -56,8 +69,13 @@ test.describe("Nudge Phase 2 Hybrid Classic + Agentic Workspace", () => {
     await expect(page.getByText(uniqueTitle)).toHaveCount(0);
 
     // Re-enable agent so environment is left clean
-    await toggleAfterReload.click();
-    await expect(toggleAfterReload).toHaveAttribute("aria-checked", "true");
+    await page.getByRole("button", { name: "Open settings" }).first().click();
+    const restoreToggle = page
+      .getByRole("dialog")
+      .getByRole("switch", { name: "Toggle AI Agent" });
+    await restoreToggle.click();
+    await expect(restoreToggle).toHaveAttribute("aria-checked", "true");
+    await page.keyboard.press("Escape");
     await expect(
       page.getByRole("textbox", { name: "Agent message input" }),
     ).toBeEnabled();

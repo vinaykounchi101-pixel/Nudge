@@ -1,0 +1,140 @@
+{
+  "discovery": {
+    "title": "Nudge",
+    "url": "http://127.0.0.1:3199/",
+    "navItems": [
+      "Today",
+      "Upcoming",
+      "Completed",
+      "All Tasks",
+      "Dark theme",
+      "Settings",
+      "Classic",
+      "Agentic",
+      "Filters",
+      "Add task"
+    ],
+    "headings": [
+      "Good afternoon 👋",
+      "Today",
+      "Review Q4 product roadmap",
+      "Overdue tax document upload",
+      "Prepare sprint demo slides",
+      "Read architecture RFC (no due date)",
+      "Send weekly status update",
+      "Nudge Assistant"
+    ],
+    "notFoundStatus": 404,
+    "notFoundBody": "Page not found\n\nThe requested page could not be found."
+  },
+  "functional": [
+    {
+      "name": "QuickAddTask creation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "QuickAddTask ignores whitespace",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Modal Task creation (long title)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Edit task",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Complete task",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidebar navigation: Upcoming",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidebar navigation: Completed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidebar navigation: All Tasks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sidebar navigation: Today",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reopen completed task",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Search tasks (debounced)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Delete task (cancel + confirm)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Switch to Agentic mode",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Pending action confirmation in chat",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "Agentic NL task creation & streaming",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Create new conversation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Open SettingsModal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Dark theme activation",
+      "pass": true,
+      "detail": "data-theme=dark"
+    },
+    {
+      "name": "Theme persists across refresh",
+      "pass": true,
+      "detail": "afterReload=dark"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "networkLogCount": 32
+}
