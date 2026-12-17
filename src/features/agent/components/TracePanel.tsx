@@ -18,11 +18,11 @@ export function TracePanel({ conversationId }: TracePanelProps) {
   }
 
   return (
-    <div className="border-t border-neutral-200 bg-neutral-50/70 px-3 py-2 text-xs">
+    <div className="border-t border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] px-3 py-2 text-xs">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between text-left font-medium text-neutral-700 hover:text-neutral-900"
+        className="flex w-full items-center justify-between text-left font-medium text-[var(--nudge-text-secondary)] hover:text-[var(--nudge-text)]"
         aria-expanded={open}
       >
         <span className="inline-flex items-center gap-1.5">
@@ -39,34 +39,38 @@ export function TracePanel({ conversationId }: TracePanelProps) {
       {open && (
         <div className="mt-2 max-h-40 space-y-1.5 overflow-y-auto">
           {traceQuery.isLoading && (
-            <p className="text-neutral-500">Loading trace...</p>
+            <p className="text-[var(--nudge-text-muted)]">Loading trace...</p>
           )}
           {traceQuery.isError && (
-            <p className="text-red-600">Could not load execution trace.</p>
+            <p className="text-[var(--nudge-danger-text)]">
+              Could not load execution trace.
+            </p>
           )}
           {!traceQuery.isLoading && logs.length === 0 && (
-            <p className="text-neutral-500">No tool calls recorded yet.</p>
+            <p className="text-[var(--nudge-text-muted)]">
+              No tool calls recorded yet.
+            </p>
           )}
           {logs.map((log) => (
             <div
               key={log.id}
-              className="rounded border border-neutral-200 bg-white px-2 py-1.5"
+              className="rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-2.5 py-1.5"
             >
-              <div className="flex items-center justify-between font-medium text-neutral-800">
+              <div className="flex items-center justify-between font-medium text-[var(--nudge-text)]">
                 <span>
                   #{log.stepIndex + 1} {log.toolName}
                 </span>
                 <span
                   className={
                     log.status === "success"
-                      ? "text-emerald-700"
-                      : "text-red-600"
+                      ? "text-[var(--nudge-success-text)]"
+                      : "text-[var(--nudge-danger-text)]"
                   }
                 >
                   {log.status} · {log.durationMs}ms
                 </span>
               </div>
-              <p className="mt-0.5 truncate text-neutral-500">
+              <p className="mt-0.5 truncate text-[var(--nudge-text-muted)]">
                 {JSON.stringify(log.arguments)}
               </p>
             </div>

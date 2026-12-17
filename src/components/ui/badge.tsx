@@ -3,15 +3,18 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
+  "inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium",
   {
     variants: {
       variant: {
-        neutral: "border-neutral-200 bg-neutral-100 text-neutral-700",
-        low: "border-slate-200 bg-slate-50 text-slate-700",
-        medium: "border-amber-200 bg-amber-50 text-amber-800",
-        high: "border-rose-200 bg-rose-50 text-rose-700",
-        overdue: "border-red-200 bg-red-50 text-red-700",
+        neutral:
+          "border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] text-[var(--nudge-text-secondary)]",
+        low: "bg-[var(--nudge-warning)] text-[var(--nudge-warning-text)]",
+        medium: "bg-[var(--nudge-primary-soft)] text-[var(--nudge-info-text)]",
+        high: "bg-[var(--nudge-danger)] text-[var(--nudge-danger-text)]",
+        overdue: "bg-[var(--nudge-danger)] text-[var(--nudge-danger-text)]",
+        lavender:
+          "bg-[var(--nudge-lavender)] text-[var(--nudge-lavender-text)]",
       },
     },
     defaultVariants: {

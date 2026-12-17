@@ -35,12 +35,15 @@ export function ToolCallCard({
 
   return (
     <div
-      className="my-1.5 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs"
+      className="my-1.5 rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] px-3 py-2 text-xs"
       data-testid={`tool-card-${toolName}`}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-medium text-neutral-800">
-          <Wrench className="h-3.5 w-3.5 text-neutral-500" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 font-medium text-[var(--nudge-text)]">
+          <Wrench
+            className="h-3.5 w-3.5 text-[var(--nudge-primary)]"
+            aria-hidden="true"
+          />
           <span>{toolName}</span>
         </div>
         <Badge
@@ -73,11 +76,13 @@ export function ToolCallCard({
         </Badge>
       </div>
       {args && Object.keys(args).length > 0 && (
-        <p className="mt-1 truncate text-neutral-500">
+        <p className="mt-1 truncate text-[var(--nudge-text-muted)]">
           Args: {JSON.stringify(args)}
         </p>
       )}
-      {summary && <p className="mt-1 text-neutral-700">{summary}</p>}
+      {summary && (
+        <p className="mt-1 text-[var(--nudge-text-secondary)]">{summary}</p>
+      )}
     </div>
   );
 }

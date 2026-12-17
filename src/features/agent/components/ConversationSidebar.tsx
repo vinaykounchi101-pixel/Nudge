@@ -60,9 +60,9 @@ export function ConversationSidebar({
   }
 
   return (
-    <div className="border-b border-neutral-200 bg-neutral-50/70 px-3 py-2.5">
+    <div className="border-b border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] px-3 py-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+        <span className="text-[11px] font-semibold tracking-wider text-[var(--nudge-text-muted)] uppercase">
           Conversations
         </span>
         <Button
@@ -77,7 +77,7 @@ export function ConversationSidebar({
       </div>
 
       {isLoading && (
-        <p className="mt-2 text-xs text-neutral-500">
+        <p className="mt-2 text-xs text-[var(--nudge-text-muted)]">
           Loading conversations...
         </p>
       )}
@@ -85,7 +85,7 @@ export function ConversationSidebar({
       {errorMessage && (
         <div
           role="alert"
-          className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-800"
+          className="mt-2 flex items-center justify-between gap-2 rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-danger-text)]/30 bg-[var(--nudge-danger)]/40 px-2.5 py-1.5 text-xs text-[var(--nudge-danger-text)]"
         >
           <span>{errorMessage}</span>
           {onRetry && (
@@ -111,10 +111,10 @@ export function ConversationSidebar({
             return (
               <li
                 key={conv.id}
-                className={`flex items-center justify-between gap-1 rounded-lg px-2 py-1 text-xs ${
+                className={`flex items-center justify-between gap-1 rounded-[var(--nudge-radius-sm)] px-2.5 py-1.5 text-xs transition-colors ${
                   isActive
-                    ? "bg-neutral-900 text-white"
-                    : "bg-white text-neutral-800 hover:bg-neutral-100"
+                    ? "bg-[var(--nudge-primary-soft)] font-medium text-[var(--nudge-primary)]"
+                    : "bg-[var(--nudge-surface)] text-[var(--nudge-text-secondary)] hover:bg-[var(--nudge-surface-muted)] hover:text-[var(--nudge-text)]"
                 }`}
               >
                 <button
@@ -132,9 +132,7 @@ export function ConversationSidebar({
                       setRenaming(conv);
                       setRenameTitle(conv.title || "");
                     }}
-                    className={`rounded p-1 ${
-                      isActive ? "hover:bg-neutral-700" : "hover:bg-neutral-200"
-                    }`}
+                    className="rounded p-1 hover:bg-[var(--nudge-surface-muted)]"
                   >
                     <Pencil className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -142,11 +140,7 @@ export function ConversationSidebar({
                     type="button"
                     aria-label={`Delete ${conv.title || "conversation"}`}
                     onClick={() => setDeleting(conv)}
-                    className={`rounded p-1 ${
-                      isActive
-                        ? "hover:bg-red-700"
-                        : "text-red-600 hover:bg-red-50"
-                    }`}
+                    className="rounded p-1 text-[var(--nudge-danger-text)] hover:bg-[var(--nudge-danger)]"
                   >
                     <Trash2 className="h-3 w-3" aria-hidden="true" />
                   </button>

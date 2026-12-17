@@ -31,7 +31,10 @@ export function DeleteTaskDialog({
       }
     >
       {errorMessage ? (
-        <p role="alert" className="mb-3 text-xs font-medium text-red-600">
+        <p
+          role="alert"
+          className="mb-3 text-xs font-medium text-[var(--nudge-danger-text)]"
+        >
           {errorMessage}
         </p>
       ) : null}

@@ -1,0 +1,62 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --nudge-bg: #f8faff;
+  --nudge-surface: #ffffff;
+  --nudge-surface-soft: #f2f6ff;
+  --nudge-surface-muted: #edf3ff;
+  --nudge-text: #111827;
+  --nudge-text-secondary: #596579;
+  --nudge-text-muted: #8792a5;
+  --nudge-border: #e1e9f7;
+  --nudge-border-strong: #cbdaf2;
+  --nudge-primary: #3882f6;
+  --nudge-primary-hover: #246fe5;
+  --nudge-primary-soft: #dceaff;
+  --nudge-info: #d9eaff;
+  --nudge-success: #dff5ed;
+  --nudge-warning: #fff0c9;
+  --nudge-danger: #ffe3e5;
+  --nudge-lavender: #e8e4ef;
+  --nudge-pink: #ffe6f0;
+  --nudge-shadow: 0 8px 28px rgba(39, 78, 135, 0.06);
+  --nudge-focus: #2f80ed;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nudge-bg: #0b1220;
+  --nudge-surface: #111b2b;
+  --nudge-surface-soft: #172438;
+  --nudge-surface-muted: #1d2c43;
+  --nudge-text: #f3f6fc;
+  --nudge-text-secondary: #c0cadb;
+  --nudge-text-muted: #8b9ab2;
+  --nudge-border: #26364f;
+  --nudge-border-strong: #344966;
+  --nudge-primary: #60a5fa;
+  --nudge-primary-hover: #80b7ff;
+  --nudge-primary-soft: #203d64;
+  --nudge-info: #1c3858;
+  --nudge-success: #193b35;
+  --nudge-warning: #493a22;
+  --nudge-danger: #4a2932;
+  --nudge-lavender: #34313f;
+  --nudge-pink: #492d40;
+  --nudge-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+  --nudge-focus: #80b7ff;
+}
+
+/* Suggested semantic mapping; integrate with the repository's existing Tailwind theme setup. */
+:root {
+  --nudge-radius-sm: 10px;
+  --nudge-radius-md: 14px;
+  --nudge-radius-lg: 20px;
+  --nudge-radius-xl: 26px;
+  --nudge-space-page: 28px;
+  --nudge-sidebar-width: 260px;
+  --nudge-assistant-width: 400px;
+  --nudge-motion-fast: 160ms;
+  --nudge-motion-normal: 210ms;
+  --nudge-font-sans: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+}

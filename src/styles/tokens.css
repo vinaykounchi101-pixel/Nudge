@@ -1,6 +1,15 @@
-/* Design tokens for Nudge (expanded during approved UI phases) */
+/* Design tokens for Nudge */
 :root {
-  --nudge-radius-sm: 0.375rem;
-  --nudge-radius-md: 0.5rem;
-  --nudge-radius-lg: 0.75rem;
+  --nudge-radius-sm: 10px;
+  --nudge-radius-md: 14px;
+  --nudge-radius-lg: 20px;
+  --nudge-radius-xl: 26px;
+  --nudge-space-page: 28px;
+  --nudge-sidebar-width: 260px;
+  --nudge-assistant-width: 400px;
+  --nudge-motion-fast: 160ms;
+  --nudge-motion-normal: 210ms;
+  --nudge-font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
 }

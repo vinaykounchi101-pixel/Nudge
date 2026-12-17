@@ -125,9 +125,9 @@ export function TaskForm({
         <div>
           <label
             htmlFor={titleId}
-            className="block text-xs font-medium text-neutral-700"
+            className="block text-xs font-medium text-[var(--nudge-text-secondary)]"
           >
-            Title <span className="text-red-600">*</span>
+            Title <span className="text-[var(--nudge-danger-text)]">*</span>
           </label>
           <Input
             id={titleId}
@@ -144,7 +144,7 @@ export function TaskForm({
         <div>
           <label
             htmlFor={descId}
-            className="block text-xs font-medium text-neutral-700"
+            className="block text-xs font-medium text-[var(--nudge-text-secondary)]"
           >
             Description
           </label>
@@ -156,7 +156,7 @@ export function TaskForm({
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Optional notes..."
             maxLength={2000}
-            className="mt-1.5 flex w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1"
+            className="mt-1.5 flex w-full rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-3 py-2 text-sm text-[var(--nudge-text)] placeholder:text-[var(--nudge-text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--nudge-ring-offset)]"
           />
         </div>
 
@@ -164,7 +164,7 @@ export function TaskForm({
           <div>
             <label
               htmlFor={priorityId}
-              className="block text-xs font-medium text-neutral-700"
+              className="block text-xs font-medium text-[var(--nudge-text-secondary)]"
             >
               Priority
             </label>
@@ -173,7 +173,7 @@ export function TaskForm({
               name="priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="mt-1.5 flex h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1"
+              className="mt-1.5 flex h-9 w-full rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-3 text-sm text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--nudge-ring-offset)]"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -185,7 +185,7 @@ export function TaskForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor={dueDateId}
-                className="block text-xs font-medium text-neutral-700"
+                className="block text-xs font-medium text-[var(--nudge-text-secondary)]"
               >
                 Due date
               </label>
@@ -193,7 +193,7 @@ export function TaskForm({
                 <button
                   type="button"
                   onClick={() => setDueDateLocal("")}
-                  className="text-xs text-neutral-500 underline hover:text-neutral-900"
+                  className="text-xs text-[var(--nudge-text-muted)] underline hover:text-[var(--nudge-text)]"
                 >
                   Clear
                 </button>
@@ -211,7 +211,10 @@ export function TaskForm({
         </div>
 
         {displayedError ? (
-          <p role="alert" className="text-xs font-medium text-red-600">
+          <p
+            role="alert"
+            className="text-xs font-medium text-[var(--nudge-danger-text)]"
+          >
             {displayedError}
           </p>
         ) : null}

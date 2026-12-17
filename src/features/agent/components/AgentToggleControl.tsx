@@ -20,7 +20,7 @@ export function AgentToggleControl({
 
   return (
     <div className="flex items-center gap-2.5">
-      <Badge variant={enabled ? "low" : "neutral"}>
+      <Badge variant={enabled ? "medium" : "neutral"}>
         {enabled ? (
           <span className="inline-flex items-center gap-1">
             <Bot className="h-3 w-3" aria-hidden="true" />
@@ -41,10 +41,10 @@ export function AgentToggleControl({
         aria-label="Toggle AI Agent"
         disabled={disabled}
         onClick={() => onToggle(!enabled)}
-        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)] focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
           enabled
-            ? "border-neutral-900 bg-neutral-900"
-            : "border-neutral-300 bg-neutral-200"
+            ? "border-[var(--nudge-primary)] bg-[var(--nudge-primary)]"
+            : "border-[var(--nudge-border-strong)] bg-[var(--nudge-surface-muted)]"
         }`}
       >
         <span

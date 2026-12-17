@@ -1,6 +1,6 @@
 # Nudge — Technical Reference
 
-**Last Updated:** 2026-12-16  
+**Last Updated:** 2026-12-17  
 **Framework:** Next.js `15.5.29` (App Router) + React `19.3.1` + TypeScript `5.9.3` (strict, `noUncheckedIndexedAccess`)  
 **Styling:** Tailwind CSS `4.3.5` + shadcn/ui (`components.json`)  
 **AI SDK:** `ai` `7.1.7` + `@ai-sdk/google` `4.0.141` + `@ai-sdk/react` `4.0.203`
@@ -11,8 +11,10 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - `src/agent/tools/*` → `src/server/services/*` only (never repositories or `db`).
 - `src/components/*` & `src/features/*` → `/api/*` only.
 
-## Classic TODO (Phase 1)
-- **Classic TODO (Phase 1):** `TaskService` + `TaskRepository` (`tasks`), `TasksWorkspace` (250ms debounced `q` search), `TaskForm` (safe `try/catch` submit & pending guard), `Dialog` (focus trap + focus restoration).
+## Classic TODO & UI Shell (Phase 1 + Handoff Redesign)
+- **Theme & Tokens (`src/styles/tokens.css`, `src/styles/themes.css`, `src/providers/theme-provider.tsx`):** Light default (`#F8FAFF` bg, `#FFFFFF` surface, `#3882F6` primary, `#E8E4EF` lavender) + Dark Graphite (`#101114` bg, `#17191E` sidebar, `#1E2026` surface, `#262930` elevated, `#60A5FA` primary, `#34313F` lavender) switched via `data-theme` + `localStorage` (`ThemeProvider`). System sans-serif stack retained; `prefers-reduced-motion` honored in `src/app/globals.css`.
+- **App Shell (`src/components/layout/`):** `Sidebar` (collapsible `260px`/`76px` desktop rail with `Today`, `Upcoming`, `Completed`, `All Tasks`, theme toggle, `Settings`), `TopBar` (dynamic greeting/date, `⌘K` search, `Classic | Agentic` segmented switch), `MobileNav` (fixed `<768px` bottom nav).
+- **Classic TODO (`src/features/tasks/`):** `TaskService` + `TaskRepository` (`tasks`), `TasksWorkspace` (view filtering + `dueAfter`/`dueBefore` date filtering + 250ms debounced `q` search), `TaskProgressCard`, `DateStrip`, `QuickAddTask`, `TaskFilters`, `TaskList`, `TaskItem` (`40×40` mobile touch targets), `TaskForm`, `DeleteTaskDialog`, `Dialog` (focus trap + focus restoration).
 - **API Helpers (`src/server/api/response.ts`):** `parseJsonBody(request)` maps malformed JSON to `400 VALIDATION_ERROR` across all JSON routes.
 - **Confirmed Actions Hydration:** `GET /api/conversations/[id]` returns `confirmations` (`PENDING`, `CONFIRMED`, `CANCELLED`, `EXPIRED`) via `ConfirmationService.listForConversation()` so `ConfirmationCard` renders accurate persisted status on reload.
 - **Service & Repo:** `TaskService` + `TaskRepository` scoped by `userId` and targeting `nudge_test` in `NODE_ENV === "test"`.
@@ -22,7 +24,7 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - **Provider Abstraction (`src/agent/providers/`):** `ModelProviderFactory` (`ProviderRegistryFactory`) decouples orchestration from provider SDKs. `GeminiProviderAdapter` reads `GOOGLE_GENERATIVE_AI_API_KEY ?? GEMINI_API_KEY` and `AI_MODEL` (default `gemini-2.5-flash`; live-verified with `gemini-3.5-flash-lite`) via `getServerEnv()` (which normalizes empty-string optional AI env vars to `undefined`) and classifies 429/timeout/auth/provider errors safely.
 - **Tools (`src/agent/tools/`):** 7 approved tools (`createTask`, `getAllTasks`, `getTaskById`, `updateTask`, `deleteTask`, `completeTask`, `getPendingTasks`) built via `buildTaskTools(ctx)` with `userId` bound in closure, Zod input validation, and `{ ok: true, data } | { ok: false, error }` envelopes. `createTask` and `updateTask` use string-typed tool input schemas (`createTaskToolSchema`, `updateTaskToolSchema`) at the AI SDK boundary and parse `createTaskSchema`/`updateTaskSchema` once inside the execution handler to avoid double-transforming `dueDate`. `deleteTask` creates a `pending_actions` row via `ConfirmationService` and never deletes directly.
 - **Orchestrator (`src/agent/run-agent.ts`):** Enforces `agentSettingsService.assertEnabled(userId)`, manages isolated conversation history (`MAX_HISTORY_MESSAGES`), runs `streamText` with `stepCountIs(MAX_AGENT_STEPS)`, `maxOutputTokens`, `maxRetries`, and `AbortSignal.timeout(AI_REQUEST_TIMEOUT_MS)`, streams AI SDK UI message stream, and persists assistant parts + `tool_call_logs`.
-- **Agent UI (`src/features/agent/`):** `HybridWorkspace` (desktop split view + mobile tabs + "Focus Manual Tasks" toggle), `AgentToggleControl` (`role="switch"` backed by `/api/agent/settings`), `ChatPanel` (`useChat` + `DefaultChatTransport`), `ConversationSidebar`, `ToolCallCard`, `ConfirmationCard`, and `TracePanel`.
+- **Agent UI (`src/features/agent/`):** `HybridWorkspace` (desktop split view + mobile tabs + `pb-20` bottom clearance), `SettingsModal` (Light/Dark theme + `/api/agent/settings` agent & voice preferences), `AgentToggleControl` (`role="switch"` backed by `/api/agent/settings`), `ChatPanel` (`useChat` + `DefaultChatTransport`, `h-[calc(100dvh-16.5rem)]` mobile height above `MobileNav`), `ConversationSidebar`, `ToolCallCard`, `ConfirmationCard`, and `TracePanel`.
 
 ## Database & Schema Isolation (Supabase PostgreSQL 17.12, Port 6543)
 - **Tables (`public` & `nudge_test`):** `tasks`, `agent_settings` (includes `voice_language`, `voice_auto_send`, `voice_tts_enabled`, `voice_style`), `conversations`, `messages` (cascade delete), `pending_actions`, `tool_call_logs`.

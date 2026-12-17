@@ -1,0 +1,30 @@
+{
+  "project": "Nudge",
+  "handoff": "Antigravity Frontend Design Handoff",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "default_theme": "light",
+  "stack": [
+    "Next.js App Router",
+    "React",
+    "TypeScript strict",
+    "Tailwind CSS",
+    "shadcn/ui"
+  ],
+  "reference_assets": [
+    "assets/nudge-dashboard-light-reference.png",
+    "assets/nudge-dashboard-dark-reference.png",
+    "assets/nudge-design-overview-board.png",
+    "assets/nudge-design-package-preview.png"
+  ],
+  "authoritative_instructions": "ANTIGRAVITY_BUILD_INSTRUCTIONS.md",
+  "backend_contract": "docs/BACKEND_INTEGRATION_CONTRACT.md",
+  "design_spec": "docs/FRONTEND_DESIGN_SPEC.md",
+  "accent_colors": {
+    "primary_blue": "#3882F6",
+    "muted_lavender_light": "#E8E4EF",
+    "muted_lavender_dark": "#34313F"
+  }
+}

@@ -1,6 +1,6 @@
 # Nudge — Repository Session Memory
 
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 
 ## Environment & Tooling Notes (Windows)
 - PowerShell execution policy blocks `npm.ps1` / `npx.ps1`; always invoke `npm.cmd` and `npx.cmd`.
@@ -24,4 +24,5 @@
 - **Core Readiness Audit & `AUD-AGENT-04` Live Gemini Remediation (2026-12-16):** `docs/audits/NUDGE_CORE_PRODUCT_READINESS_AUDIT.md` and `docs/audits/NUDGE_LIVE_GEMINI_AGENT_ACCURACY_REPORT.md` completed. Fixed `createTask` `dueDate` double-parsing (`src/agent/tools/create-task.ts`) and prompt partial-omission honesty (`src/agent/prompts.ts`); live Gemini retest on `nudge_test` achieved `9/9 (100%)` across all accuracy & safety metrics (**PASS**).
 - **Final Core TODO + Agent P1–P3 Remediation & Acceptance (2026-12-16):** Completed `AUD-AGENT-03`, `AUD-HYBRID-03`, `AUD-HYBRID-04`, `AUD-VOICE-02`, `AUD-HYBRID-02`, `AUD-UI-01`, and `AUD-CLASSIC-02`. Verified `format:check`, `lint`, `typecheck`, `test` (19 files / 70 tests), `test:evals`, `test:integration` (5 files / 8 tests on `nudge_test`), and `build`. Playwright E2E `NOT RUN` because `localhost:3000` writes to `public`. Report: `docs/audits/NUDGE_CORE_PRODUCT_FINAL_ACCEPTANCE_REPORT.md`.
 - **Phase 9 (Projects, Goals & Milestones — Discovery Only):** `docs/PHASE9_DISCOVERY_SPECIFICATION.md` created; `P9-D01` & `P9-D02` recorded in `docs/DECISIONS.md`; `P9-D03` (Milestone model) remains **NOT DECIDED**. No code or migrations started.
-- **Next:** Awaiting Product Owner acceptance for Phase 3 and discovery sign-off (`P9-D03`) for Phase 9.
+- **Frontend Design Handoff & Dark Graphite Verification (2026-12-17):** Extracted `docs/Nudge_Antigravity_Frontend_Handoff.zip` into `docs/Nudge_Antigravity_Frontend_Handoff/`. Implemented Light default + Dark Graphite (`#101114`/`#17191E`/`#1E2026`/`#262930`) semantic tokens (`ThemeProvider` + `data-theme`), App Shell (`Sidebar`, `TopBar`, `MobileNav`), `TaskProgressCard`, `DateStrip`, `QuickAddTask`, and `SettingsModal` while omitting discovery-gated modules (`Projects`, `Goals`, `Habits`, `Notes`, `Inbox`). Fixed mobile `ChatPanel` height (`h-[calc(100dvh-16.5rem)]`), `TaskItem` mobile touch targets (`40×40`), and `pb-20` bottom clearance. Verified `format:check`, `lint`, `typecheck`, `test` (19 files / 70 tests), `test:evals` (2 files / 2 tests), `test:integration` (5 files / 8 tests on `nudge_test`), `build`, and 8 Playwright screenshots in `Nudge_UI_Review/` (mocked `/api/*`, zero DB writes).
+- **Next:** Awaiting Product Owner acceptance for Phase 3, visual review of `Nudge_UI_Review/`, and discovery sign-off (`P9-D03`) for Phase 9.

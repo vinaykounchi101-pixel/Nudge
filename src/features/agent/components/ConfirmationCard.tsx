@@ -85,23 +85,26 @@ export function ConfirmationCard({
 
   return (
     <div
-      className="my-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950"
+      className="my-2 rounded-[var(--nudge-radius-md)] border border-[var(--nudge-warning-text)]/30 bg-[var(--nudge-warning)]/60 p-3 text-xs text-[var(--nudge-warning-text)]"
       role="region"
       aria-label="Destructive action confirmation"
     >
       <div className="flex items-start gap-2">
         <AlertTriangle
-          className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nudge-warning-text)]"
           aria-hidden="true"
         />
         <div className="min-w-0 flex-1">
           <p className="font-semibold">Confirm Deletion</p>
-          <p className="mt-0.5 text-amber-900">{summary}</p>
+          <p className="mt-0.5 opacity-90">{summary}</p>
         </div>
       </div>
 
       {errorMessage && (
-        <p role="alert" className="mt-2 font-medium text-red-700">
+        <p
+          role="alert"
+          className="mt-2 font-medium text-[var(--nudge-danger-text)]"
+        >
           {errorMessage}
         </p>
       )}
@@ -129,13 +132,13 @@ export function ConfirmationCard({
             Cancel
           </Button>
           {!agentEnabled && (
-            <span className="text-amber-800">
+            <span className="opacity-90">
               Enable agent to confirm deletion.
             </span>
           )}
         </div>
       ) : (
-        <p className="mt-2 font-medium text-amber-900">
+        <p className="mt-2 font-medium">
           {resolution === "confirmed"
             ? `Deleted "${title}".`
             : resolution === "expired"

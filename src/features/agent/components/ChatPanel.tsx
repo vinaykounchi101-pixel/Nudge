@@ -10,6 +10,7 @@ import {
   MicOff,
   RotateCcw,
   Send,
+  Sparkles,
   Square,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -272,16 +273,32 @@ export function ChatPanel({
   return (
     <section
       aria-label="AI Agent Assistant"
-      className="flex h-[calc(100vh-8.5rem)] min-h-[480px] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs"
+      className="flex h-[calc(100dvh-16.5rem)] min-h-[380px] flex-col overflow-hidden rounded-[var(--nudge-radius-lg)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] shadow-[var(--nudge-shadow)] lg:h-[calc(100vh-8.5rem)] lg:min-h-[500px]"
     >
-      <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
-        <div>
-          <h2 className="text-sm font-semibold text-neutral-900">
-            Nudge Agent
-          </h2>
-          <p className="text-xs text-neutral-500">
-            English, Hindi, Hinglish, or Marathi
-          </p>
+      <div className="flex items-center justify-between border-b border-[var(--nudge-border)] px-4 py-3.5">
+        <div className="flex items-center gap-2.5">
+          <span
+            className="flex h-8 w-8 items-center justify-center rounded-[var(--nudge-radius-sm)] bg-[var(--nudge-primary-soft)] text-[var(--nudge-primary)]"
+            aria-hidden="true"
+          >
+            <Sparkles className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold text-[var(--nudge-text)]">
+              Nudge Assistant
+            </h2>
+            <p className="flex items-center gap-1.5 text-[11px] text-[var(--nudge-text-secondary)]">
+              <span
+                className={`inline-block h-1.5 w-1.5 rounded-full ${
+                  agentEnabled
+                    ? "bg-[var(--nudge-success-text)]"
+                    : "bg-[var(--nudge-text-muted)]"
+                }`}
+                aria-hidden="true"
+              />
+              <span>{agentEnabled ? "Online" : "Disabled"}</span>
+            </p>
+          </div>
         </div>
         {onReturnToManual && (
           <Button
@@ -344,7 +361,7 @@ export function ChatPanel({
       {!agentEnabled && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-950"
+          className="flex items-center justify-between gap-3 border-b border-[var(--nudge-warning-text)]/25 bg-[var(--nudge-warning)]/60 px-4 py-2.5 text-xs text-[var(--nudge-warning-text)]"
         >
           <span className="inline-flex items-center gap-2 font-medium">
             <BotOff className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -365,7 +382,7 @@ export function ChatPanel({
 
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
         {activeConversationId && detailQuery.isLoading && (
-          <p role="status" className="text-xs text-neutral-500">
+          <p role="status" className="text-xs text-[var(--nudge-text-muted)]">
             Loading conversation...
           </p>
         )}
@@ -373,7 +390,7 @@ export function ChatPanel({
         {activeConversationId && detailQuery.isError && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"
+            className="flex items-center justify-between gap-2 rounded-[var(--nudge-radius-md)] border border-[var(--nudge-danger-text)]/30 bg-[var(--nudge-danger)]/40 px-3 py-2 text-xs text-[var(--nudge-danger-text)]"
           >
             <span className="inline-flex items-center gap-1.5">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -393,8 +410,8 @@ export function ChatPanel({
         )}
 
         {messages.length === 0 && !detailQuery.isLoading && (
-          <div className="rounded-xl border border-dashed border-neutral-200 bg-neutral-50 p-4 text-xs text-neutral-600">
-            <p className="font-medium text-neutral-800">
+          <div className="rounded-[var(--nudge-radius-md)] border border-dashed border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] p-4 text-xs text-[var(--nudge-text-secondary)]">
+            <p className="font-medium text-[var(--nudge-text)]">
               Ask Nudge to manage your tasks
             </p>
             <p className="mt-1">
@@ -407,15 +424,23 @@ export function ChatPanel({
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex flex-col ${
-              msg.role === "user" ? "items-end" : "items-start"
+            className={`flex items-start gap-2 ${
+              msg.role === "user" ? "justify-end" : "justify-start"
             }`}
           >
+            {msg.role !== "user" ? (
+              <span
+                className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--nudge-lavender)] text-[var(--nudge-lavender-text)]"
+                aria-hidden="true"
+              >
+                <Sparkles className="h-3 w-3" />
+              </span>
+            ) : null}
             <div
-              className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-sm ${
+              className={`max-w-[85%] rounded-[var(--nudge-radius-md)] px-3.5 py-2.5 text-sm ${
                 msg.role === "user"
-                  ? "bg-neutral-900 text-white"
-                  : "border border-neutral-200 bg-white text-neutral-900"
+                  ? "bg-[var(--nudge-primary-soft)] text-[var(--nudge-text)]"
+                  : "border border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)] text-[var(--nudge-text)]"
               }`}
             >
               {(msg.parts ?? []).map((part, idx) => {
@@ -491,7 +516,7 @@ export function ChatPanel({
         {error && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"
+            className="flex items-center justify-between gap-2 rounded-[var(--nudge-radius-md)] border border-[var(--nudge-danger-text)]/30 bg-[var(--nudge-danger)]/40 px-3 py-2 text-xs text-[var(--nudge-danger-text)]"
           >
             <span className="inline-flex items-center gap-1.5">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -516,7 +541,7 @@ export function ChatPanel({
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-neutral-200 bg-white px-3 py-3"
+        className="flex items-center gap-2 border-t border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-3 py-3"
       >
         <Button
           type="button"

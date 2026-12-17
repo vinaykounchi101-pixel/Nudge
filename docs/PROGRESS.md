@@ -1,6 +1,6 @@
 # Nudge — Project Progress
 
-**Last Updated:** 2026-12-16  
+**Last Updated:** 2026-12-17  
 **Current Phase:** Phase 3 — Multilingual Voice & Remaining v1 Traceability (**100% Complete — Ready for PO Review**)  
 **Next Phase:** Phase 4 / Auth & Deployment or Discovery-Gated Modules *(awaiting explicit Product Owner approval)*
 
@@ -40,6 +40,12 @@
 - **2026-12-16:** Completed **Final Core TODO + Agent P1–P3 Remediation & Acceptance** (`docs/audits/NUDGE_CORE_PRODUCT_FINAL_ACCEPTANCE_REPORT.md`):
   - Remediated `AUD-AGENT-03` (`parseJsonBody` shared helper), `AUD-HYBRID-03` (conversation list & detail error/retry UI), `AUD-HYBRID-04` (persisted `confirmations` status hydration on reload), `AUD-VOICE-02` (always-available Mute button), `AUD-HYBRID-02` (`lg:hidden` on desktop "Manual Tasks" button), `AUD-UI-01` (`Dialog` focus trap & focus restoration), and `AUD-CLASSIC-02` (`TaskForm` error catch/dedup + 250ms search debounce).
   - Verified with `format:check`, `lint`, `typecheck`, `test` (19 files, 70 tests), `test:evals` (2 files, 2 tests), `test:integration` (5 files, 8 tests on `nudge_test`), and `build`. Playwright E2E (`test:e2e`) documented as `NOT RUN` pending isolated E2E DB target approval.
+- **2026-12-17:** Completed **Frontend Design Handoff Implementation & Dark-Theme Graphite Visual Verification**:
+  - Extracted `docs/Nudge_Antigravity_Frontend_Handoff.zip` into `docs/Nudge_Antigravity_Frontend_Handoff/`.
+  - Implemented Light (default) + Dark Graphite (`#101114` bg, `#17191E` sidebar, `#1E2026` cards, `#262930` elevated surfaces, `#60A5FA` primary blue, `#34313F` muted lavender) semantic tokens (`src/styles/tokens.css`, `src/styles/themes.css`) and client-side `ThemeProvider` (`src/providers/theme-provider.tsx`) without adding font or theme dependencies.
+  - Built responsive App Shell (`Sidebar`, `TopBar` with `⌘K` search & Classic/Agentic switch, `MobileNav`), `TaskProgressCard`, `DateStrip` (backed by `dueAfter`/`dueBefore`), `QuickAddTask`, and `SettingsModal`, while omitting discovery-gated modules (`Projects`, `Goals`, `Habits`, `Notes`, `Inbox`).
+  - Verified mobile scrolling/touch targets (`40×40` task actions, `pb-20` bottom clearance, `h-[calc(100dvh-16.5rem)]` mobile `ChatPanel` above `MobileNav`, zero horizontal overflow) and delivered 8 comparable screenshots in `Nudge_UI_Review/`.
+  - Verified with `format:check`, `lint`, `typecheck`, `test` (19 files, 70 tests), `test:evals` (2 files, 2 tests), `test:integration` (5 files, 8 tests on `nudge_test`), and `build`.
 
 ## Remaining / Next
 1. Product Owner sign-off to close **Phase 3**.

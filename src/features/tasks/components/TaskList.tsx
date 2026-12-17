@@ -32,11 +32,11 @@ export function TaskList({
 }: TaskListProps) {
   if (isLoading) {
     return (
-      <div role="status" aria-label="Loading tasks" className="space-y-3">
+      <div role="status" aria-label="Loading tasks" className="space-y-2.5">
         {[0, 1, 2].map((index) => (
           <div
             key={index}
-            className="h-20 animate-pulse rounded-2xl border border-neutral-200 bg-neutral-100/70"
+            className="h-16 animate-pulse rounded-[var(--nudge-radius-md)] border border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)]"
           />
         ))}
       </div>
@@ -47,18 +47,20 @@ export function TaskList({
     return (
       <div
         role="alert"
-        className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 sm:flex-row sm:items-center"
+        className="flex flex-col items-start justify-between gap-3 rounded-[var(--nudge-radius-md)] border border-[var(--nudge-danger-text)]/30 bg-[var(--nudge-danger)]/40 p-4 sm:flex-row sm:items-center"
       >
         <div className="flex items-start gap-2.5">
           <AlertCircle
-            className="mt-0.5 h-5 w-5 shrink-0 text-red-600"
+            className="mt-0.5 h-5 w-5 shrink-0 text-[var(--nudge-danger-text)]"
             aria-hidden="true"
           />
           <div>
-            <p className="text-sm font-medium text-red-900">
+            <p className="text-sm font-medium text-[var(--nudge-danger-text)]">
               Could not load tasks
             </p>
-            <p className="mt-0.5 text-xs text-red-700">{errorMessage}</p>
+            <p className="mt-0.5 text-xs text-[var(--nudge-text-secondary)]">
+              {errorMessage}
+            </p>
           </div>
         </div>
         <Button type="button" variant="secondary" size="sm" onClick={onRetry}>
@@ -70,12 +72,15 @@ export function TaskList({
 
   if (tasks.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-200 bg-neutral-50/50 px-6 py-12 text-center">
-        <CheckCircle2 className="h-8 w-8 text-neutral-400" aria-hidden="true" />
-        <h3 className="mt-3 text-sm font-medium text-neutral-900">
+      <div className="flex flex-col items-center justify-center rounded-[var(--nudge-radius-lg)] border border-dashed border-[var(--nudge-border)] bg-[var(--nudge-surface-soft)]/50 px-6 py-12 text-center">
+        <CheckCircle2
+          className="h-8 w-8 text-[var(--nudge-text-muted)]"
+          aria-hidden="true"
+        />
+        <h3 className="mt-3 text-sm font-medium text-[var(--nudge-text)]">
           {hasActiveFilters ? "No matching tasks" : "No tasks yet"}
         </h3>
-        <p className="mt-1 max-w-sm text-xs text-neutral-500">
+        <p className="mt-1 max-w-sm text-xs text-[var(--nudge-text-secondary)]">
           {hasActiveFilters
             ? "Try adjusting your filters or search query."
             : "Create your first task to start organizing your day."}

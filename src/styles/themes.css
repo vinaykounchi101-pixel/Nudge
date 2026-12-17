@@ -1,7 +1,69 @@
-/* Theme variables for Nudge */
-:root {
-  --nudge-bg: #ffffff;
+/* Theme variables for Nudge (Light default + Dark first-class theme) */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --nudge-bg: #f8faff;
+  --nudge-sidebar: #ffffff;
+  --nudge-surface: #ffffff;
+  --nudge-surface-soft: #f2f6ff;
+  --nudge-surface-muted: #edf3ff;
+  --nudge-text: #111827;
   --nudge-fg: #111827;
-  --nudge-muted: #6b7280;
-  --nudge-border: #e5e7eb;
+  --nudge-text-secondary: #596579;
+  --nudge-text-muted: #8792a5;
+  --nudge-muted: #8792a5;
+  --nudge-border: #e1e9f7;
+  --nudge-border-strong: #cbdaf2;
+  --nudge-primary: #3882f6;
+  --nudge-primary-hover: #246fe5;
+  --nudge-primary-fg: #ffffff;
+  --nudge-primary-soft: #dceaff;
+  --nudge-info: #d9eaff;
+  --nudge-info-text: #1d4ed8;
+  --nudge-success: #dff5ed;
+  --nudge-success-text: #15803d;
+  --nudge-warning: #fff0c9;
+  --nudge-warning-text: #92400e;
+  --nudge-danger: #ffe3e5;
+  --nudge-danger-text: #b91c1c;
+  --nudge-lavender: #e8e4ef;
+  --nudge-lavender-text: #5b5170;
+  --nudge-pink: #ffe6f0;
+  --nudge-shadow: 0 8px 28px rgba(39, 78, 135, 0.06);
+  --nudge-focus: #2f80ed;
+  --nudge-ring-offset: #f8faff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nudge-bg: #101114;
+  --nudge-sidebar: #17191e;
+  --nudge-surface: #1e2026;
+  --nudge-surface-soft: #262930;
+  --nudge-surface-muted: #2e323b;
+  --nudge-text: #f3f4f6;
+  --nudge-fg: #f3f4f6;
+  --nudge-text-secondary: #b6bcc8;
+  --nudge-text-muted: #848b98;
+  --nudge-muted: #848b98;
+  --nudge-border: #2c2f38;
+  --nudge-border-strong: #3b3f4b;
+  --nudge-primary: #60a5fa;
+  --nudge-primary-hover: #80b7ff;
+  --nudge-primary-fg: #0f1115;
+  --nudge-primary-soft: rgba(96, 165, 250, 0.16);
+  --nudge-info: rgba(96, 165, 250, 0.16);
+  --nudge-info-text: #93c5fd;
+  --nudge-success: rgba(110, 231, 183, 0.14);
+  --nudge-success-text: #6ee7b7;
+  --nudge-warning: rgba(252, 211, 77, 0.14);
+  --nudge-warning-text: #fcd34d;
+  --nudge-danger: rgba(252, 165, 165, 0.14);
+  --nudge-danger-text: #fca5a5;
+  --nudge-lavender: #34313f;
+  --nudge-lavender-text: #d4cde6;
+  --nudge-pink: #3f2d38;
+  --nudge-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  --nudge-focus: #80b7ff;
+  --nudge-ring-offset: #101114;
 }

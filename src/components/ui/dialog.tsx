@@ -105,16 +105,19 @@ export function Dialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
-        className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-xl outline-none"
+        className="w-full max-w-md rounded-[var(--nudge-radius-lg)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] p-6 shadow-[var(--nudge-shadow)] outline-none"
       >
         <h2
           id={titleId}
-          className="text-base font-semibold tracking-tight text-neutral-900"
+          className="text-base font-semibold tracking-tight text-[var(--nudge-text)]"
         >
           {title}
         </h2>
         {description ? (
-          <p id={descriptionId} className="mt-1.5 text-sm text-neutral-600">
+          <p
+            id={descriptionId}
+            className="mt-1.5 text-sm text-[var(--nudge-text-secondary)]"
+          >
             {description}
           </p>
         ) : null}

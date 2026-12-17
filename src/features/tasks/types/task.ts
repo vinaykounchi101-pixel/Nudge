@@ -34,6 +34,8 @@ export interface ListTasksFilters {
   status: TaskStatusFilter;
   priority?: TaskPriority | "ALL";
   q?: string;
+  dueAfter?: string;
+  dueBefore?: string;
   sortBy: TaskSortField;
   sortOrder: SortOrder;
 }

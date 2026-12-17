@@ -70,6 +70,12 @@ export async function fetchTasks(
   if (filters.q && filters.q.trim().length > 0) {
     params.set("q", filters.q.trim());
   }
+  if (filters.dueAfter) {
+    params.set("dueAfter", filters.dueAfter);
+  }
+  if (filters.dueBefore) {
+    params.set("dueBefore", filters.dueBefore);
+  }
 
   const response = await fetch(`/api/tasks?${params.toString()}`, {
     method: "GET",
