@@ -61,6 +61,13 @@
   - Fixed `ChatPanel` / `useVoiceSession` conversation-switch audio cancellation, `MediaRecorder` fallback on `no-speech`/`aborted`, and `NotAllowedError`/invalid-payload error reporting.
   - Verified `lint`, `typecheck`, `test` (23 files / 86 tests), `test:evals` (2/2), `test:integration` (6 files / 10 tests on `nudge_test`), `build`, and visible Chrome checks (`Nudge_Live_Browser_Voice_Audit/`, `Nudge_Multilingual_Voice_Implementation_Report/`, `Nudge_Voice_Conversation_Remediation_Report/`). Live Gemini TTS speaker audition remains blocked by `HTTP 429 RATE_LIMITED` on `gemini-2.5-flash-preview-tts`.
 
+- **2026-12-18:** Completed **Auto Language-Aware Voice & Marathi Remediation (Stages 1–7)**:
+  - Fixed `resolveResponseLanguage()` (`src/lib/multilingual/canonical-response.ts`) so Auto mode resolves from the completed Agent response (`writtenText`) rather than short-circuiting on `queryLanguage`, and reset `lastServerLanguageRef` per turn in `ChatPanel.tsx`.
+  - Fixed false-positive Marathi inflection match on English `"have"` in `src/lib/multilingual/recognition.ts` (`ENGLISH_MARKERS` checked first; regex tightened to `/^[a-z]{3,}(aych[aei]|ayla)$/`), and added Marathi neuter `-आयचं` and Romanized markers (`aanayche`, `daha`, `akra`, `gyarah`).
+  - Updated `speakWithBrowserFallback()` (`src/features/agent/hooks/use-voice-session.ts`) to use `effectiveLanguage` instead of `"auto"`.
+  - Added `tests/unit/auto-language-voice.test.ts` (6 tests covering all 10 Stage 7 assertions). Verified `test` (24 files, 92 tests), `test:evals` (2/2), `lint`, `typecheck`, `test:integration` (6 files, 10 tests on `nudge_test`), and `build`.
+  - Documented root cause, `gemini-2.5-flash-preview-tts` `HTTP 429` (10 req/day Free Tier limit) blocker, and Marathi TTS provider comparison in `Nudge_Auto_Language_Marathi_Voice_Report/`.
+
 ## Remaining / Next
-1. Product Owner sign-off to close **Phase 3** and live Gemini speaker audition once `gemini-2.5-flash-preview-tts` quota resets.
+1. Product Owner sign-off to close **Phase 3** and live Gemini speaker audition once `gemini-2.5-flash-preview-tts` quota resets (or approve an alternative Marathi TTS provider such as Sarvam AI / Google Cloud TTS / Azure Speech).
 2. Product Owner review of `docs/PHASE9_DISCOVERY_SPECIFICATION.md` and resolution of `P9-D03` (Milestone model) before any Phase 9 implementation.

@@ -1,9 +1,5 @@
 export type DetectedLanguage =
-  | "en-IN"
-  | "hi-IN"
-  | "mr-IN"
-  | "hinglish"
-  | "minglish";
+  "en-IN" | "hi-IN" | "mr-IN" | "hinglish" | "minglish";
 
 export type ScriptType = "latin" | "devanagari" | "mixed";
 
@@ -80,9 +76,19 @@ const MARATHI_DEVANAGARI_MARKERS = [
   "खेळायची",
   "खेळायचा",
   "खेळायचे",
+  "खेळायचं",
   "करायची",
   "करायचा",
   "करायचे",
+  "करायचं",
+  "आणायची",
+  "आणायचा",
+  "आणायचे",
+  "आणायचं",
+  "जायची",
+  "जायचा",
+  "जायचे",
+  "जायचं",
   "वाजता",
   "वेळापत्रक",
   "कामं",
@@ -153,6 +159,11 @@ const MARATHI_ROMAN_STRONG = new Set([
   "jaychi",
   "ghyaycha",
   "ghyaychi",
+  "aanayche",
+  "aanaycha",
+  "aanaychi",
+  "daha",
+  "akra",
   "udya",
   "ratri",
   "sakali",
@@ -187,6 +198,7 @@ const HINDI_ROMAN_STRONG = new Set([
   "kaise",
   "kaisa",
   "baje",
+  "gyarah",
   "lana",
   "lena",
   "dena",
@@ -210,9 +222,23 @@ const HINDI_ROMAN_STRONG = new Set([
   "kab",
 ]);
 
-const SHARED_INDIC_ROMAN = new Set(["aaj", "kal", "nahi", "aur", "par", "se", "ko"]);
+const SHARED_INDIC_ROMAN = new Set([
+  "aaj",
+  "kal",
+  "nahi",
+  "aur",
+  "par",
+  "se",
+  "ko",
+]);
 
 const ENGLISH_MARKERS = new Set([
+  "you",
+  "have",
+  "has",
+  "had",
+  "can",
+  "will",
   "what",
   "is",
   "are",
@@ -334,8 +360,7 @@ export function extractTimesAndNumbers(text: string): {
   const dates: string[] = [];
 
   // Clock times: 10pm, 10 PM, 11:30 AM, 5 pm, 10 vajta, 11 baje
-  const timeRegex =
-    /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|vajta|vajata|baje)\b/gi;
+  const timeRegex = /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|vajta|vajata|baje)\b/gi;
   const matchedTimeSpans: string[] = [];
   let match: RegExpExecArray | null;
   while ((match = timeRegex.exec(text)) !== null) {
@@ -471,13 +496,13 @@ export function recognizeMultilingualInput(input: string): RecognitionResult {
   for (const token of latinTokens) {
     if (MARATHI_ROMAN_STRONG.has(token)) {
       marathiScore += 3;
-    } else if (/^[a-z]+(aych[aei]|ayla|av[aei])$/.test(token)) {
-      // Marathi verb inflections like khelaychi, karaycha, bolaychi
-      marathiScore += 3;
     } else if (HINDI_ROMAN_STRONG.has(token)) {
       hindiScore += 3;
     } else if (ENGLISH_MARKERS.has(token)) {
       englishScore += 1.5;
+    } else if (/^[a-z]{3,}(aych[aei]|ayla)$/.test(token)) {
+      // Marathi verb inflections like khelaychi, karaycha, bolayla
+      marathiScore += 3;
     } else if (SHARED_INDIC_ROMAN.has(token)) {
       marathiScore += 0.5;
       hindiScore += 0.5;
@@ -518,7 +543,8 @@ export function recognizeMultilingualInput(input: string): RecognitionResult {
     }
     confidence = hindiScore >= 5 ? "high" : "medium";
   } else if (script === "devanagari") {
-    primaryLanguage = marathiScore >= hindiScore && marathiScore > 0 ? "mr-IN" : "hi-IN";
+    primaryLanguage =
+      marathiScore >= hindiScore && marathiScore > 0 ? "mr-IN" : "hi-IN";
     confidence = "medium";
   } else {
     primaryLanguage = "en-IN";

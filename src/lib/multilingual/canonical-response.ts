@@ -3,7 +3,11 @@ import {
   type DetectedLanguage,
 } from "./recognition";
 import { formatTextForSpeech } from "./speech-formatter";
-import type { VoiceAccent, VoiceLanguage, VoiceStyle } from "@/validation/voice.schema";
+import type {
+  VoiceAccent,
+  VoiceLanguage,
+  VoiceStyle,
+} from "@/validation/voice.schema";
 
 export interface CanonicalVoiceResponse {
   responseId: string;
@@ -23,10 +27,32 @@ export function resolveResponseLanguage(params: {
   if (params.explicitLanguage !== "auto") {
     return params.explicitLanguage;
   }
-  if (params.queryLanguage) {
-    return params.queryLanguage;
+
+  const trimmed = params.writtenText.trim();
+  const hasLetters = /[A-Za-z\u0900-\u097F]/.test(trimmed);
+  if (!hasLetters) {
+    return params.queryLanguage ?? "en-IN";
   }
-  return recognizeMultilingualInput(params.writtenText).primaryLanguage;
+
+  const recognized = recognizeMultilingualInput(trimmed);
+
+  // Disambiguate Latin-script Hindi/Marathi when the query context already established Hinglish/Minglish.
+  if (
+    recognized.primaryLanguage === "hi-IN" &&
+    recognized.script === "latin" &&
+    params.queryLanguage === "hinglish"
+  ) {
+    return "hinglish";
+  }
+  if (
+    recognized.primaryLanguage === "mr-IN" &&
+    recognized.script === "latin" &&
+    params.queryLanguage === "minglish"
+  ) {
+    return "minglish";
+  }
+
+  return recognized.primaryLanguage;
 }
 
 export function buildCanonicalVoiceResponse(params: {

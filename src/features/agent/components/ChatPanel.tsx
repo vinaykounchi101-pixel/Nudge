@@ -279,6 +279,7 @@ export function ChatPanel({
       }
       if (shouldAutoSend && agentEnabled) {
         stopAudioRef.current();
+        lastServerLanguageRef.current = null;
         setLastFailedPrompt(transcript);
         setInput("");
         void sendMessageRef.current({ text: transcript });
@@ -318,6 +319,7 @@ export function ChatPanel({
       return;
     }
     voice.stopAudio();
+    lastServerLanguageRef.current = null;
     setLastFailedPrompt(trimmed);
     setInput("");
     await sendMessage({ text: trimmed });
@@ -328,6 +330,7 @@ export function ChatPanel({
       return;
     }
     voice.stopAudio();
+    lastServerLanguageRef.current = null;
     await sendMessage({ text: lastFailedPrompt });
   }
 

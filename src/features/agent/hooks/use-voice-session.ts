@@ -345,12 +345,12 @@ export function useVoiceSession({
   ]);
 
   const speakWithBrowserFallback = useCallback(
-    (text: string): boolean => {
+    (text: string, targetLanguage: VoiceLanguage = voiceLanguage): boolean => {
       if (!isSpeechSynthesisSupported()) {
         return false;
       }
       const voices = window.speechSynthesis.getVoices();
-      const suitableVoice = findSuitableDeviceVoice(voices, voiceLanguage);
+      const suitableVoice = findSuitableDeviceVoice(voices, targetLanguage);
       if (!suitableVoice) {
         return false;
       }
@@ -450,7 +450,10 @@ export function useVoiceSession({
           );
           return;
         }
-        const usedFallback = speakWithBrowserFallback(trimmed);
+        const usedFallback = speakWithBrowserFallback(
+          trimmed,
+          effectiveLanguage,
+        );
         if (!usedFallback) {
           setIsPlaying(false);
           setIsPaused(false);

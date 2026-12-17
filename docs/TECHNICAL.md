@@ -37,13 +37,13 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - **CLI Trace & ADR:** `scripts/agent-cli.ts` (`npm run agent:cli`) runs `runAgent()` and prints step count, tool trace, and final answer. `docs/adr/001-pending-actions-confirmation.md` documents the `pending_actions` decision.
 - **Phase 9 Discovery (Docs Only):** `docs/PHASE9_DISCOVERY_SPECIFICATION.md` & `docs/DECISIONS.md` (`P9-D01`, `P9-D02` approved; `P9-D03` open).
 
-## Multilingual Intelligence & Voice Playback (2026-12-17)
-- **Multilingual Recognition (`src/lib/multilingual/recognition.ts`, re-exported via `src/agent/multilingual/`):** Separates language (`en-IN`, `hi-IN`, `mr-IN`, `hinglish`, `minglish`) from script (`latin`, `devanagari`, `mixed`), extracts proper nouns (`valo` → `Valorant`), numbers, currency, clock times, dates, and intents.
-- **Speech Formatting & Canonical Response (`src/lib/multilingual/speech-formatter.ts`, `canonical-response.ts`):** `VoiceService.synthesize()` formats spoken output (stripping UUIDs/markdown/status labels, protecting ISO dates, localizing numbers/times/currency). `runAgent()` emits `x-detected-language`, and `ChatPanel` builds one `CanonicalVoiceResponse` so written and spoken output share the same resolved language and meaning.
-- **Voice UI & Playback (`useVoiceSession`, `VoiceControls`, `SettingsModal`, `ChatPanel`):** Supports `Play/Replay`, `Pause`, `Resume`, `Stop` (`AbortController` + `playbackGenRef`), `Volume 0–100%` (`localStorage`), `minglish` language option, honest `VoiceAccent` (`en-IN` active; `en-US`/`en-GB`/`en-AU` disabled on Gemini), `MediaRecorder` fallback on `no-speech`/`aborted`, conversation-switch `stopAudio()`, and a 20-entry synthesis cache keyed by `${language}::${voiceStyle}::${accent}::${text}`.
+## Multilingual Intelligence & Voice Playback (2026-12-17 – 2026-12-18)
+- **Multilingual Recognition (`src/lib/multilingual/recognition.ts`, re-exported via `src/agent/multilingual/`):** Separates language (`en-IN`, `hi-IN`, `mr-IN`, `hinglish`, `minglish`) from script (`latin`, `devanagari`, `mixed`), extracts proper nouns (`valo` → `Valorant`), numbers, currency, clock times, dates, and intents. Checks `ENGLISH_MARKERS` and `HINDI_ROMAN_STRONG` before Marathi inflection regex (`/^[a-z]{3,}(aych[aei]|ayla)$/`) and includes Marathi neuter `-आयचं` forms.
+- **Speech Formatting & Canonical Response (`src/lib/multilingual/speech-formatter.ts`, `canonical-response.ts`):** `VoiceService.synthesize()` formats spoken output (stripping UUIDs/markdown/status labels, protecting ISO dates, localizing numbers/times/currency). `resolveResponseLanguage()` prioritizes explicit user selection (`!== "auto"`) and in `auto` mode resolves from the completed Agent response (`writtenText`), using `queryLanguage` only for non-alphabetic replies or same-family Latin-script disambiguation (`hi-IN` ↔ `hinglish`, `mr-IN` ↔ `minglish`).
+- **Voice UI & Playback (`useVoiceSession`, `VoiceControls`, `SettingsModal`, `ChatPanel`):** Supports `Play/Replay`, `Pause`, `Resume`, `Stop` (`AbortController` + `playbackGenRef`), `Volume 0–100%` (`localStorage`), `minglish` language option, honest `VoiceAccent` (`en-IN` active; `en-US`/`en-GB`/`en-AU` disabled on Gemini), `MediaRecorder` fallback on `no-speech`/`aborted`, `effectiveLanguage` in `speakWithBrowserFallback()`, conversation-switch `stopAudio()`, `lastServerLanguageRef` per-turn reset, and a 20-entry synthesis cache keyed by `${language}::${voiceStyle}::${accent}::${text}`.
 
-## Verified Quality Gates (2026-12-17)
+## Verified Quality Gates (2026-12-18)
 - `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`: **PASS**
-- `npm.cmd run test`: **PASS** (23 files, 86 tests)
+- `npm.cmd run test`: **PASS** (24 files, 92 tests)
 - `npm.cmd run test:evals`: **PASS** (2 files / 2 suites)
 - `npm.cmd run test:integration`: **PASS** (6 files, 10 tests against `nudge_test`)

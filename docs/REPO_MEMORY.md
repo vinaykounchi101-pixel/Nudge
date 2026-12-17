@@ -1,6 +1,6 @@
 # Nudge — Repository Session Memory
 
-**Last Updated:** 2026-12-17
+**Last Updated:** 2026-12-18
 
 ## Environment & Tooling Notes (Windows)
 - PowerShell execution policy blocks `npm.ps1` / `npx.ps1`; always invoke `npm.cmd` and `npx.cmd`.
@@ -35,4 +35,10 @@
   - Added `minglish` to `VOICE_LANGUAGES` (no DB migration needed since `voice_language` is `text`), `x-detected-language` header in `runAgent()`, `AbortController` + `playbackGenRef` + `Pause`/`Resume`/`Volume` in `useVoiceSession`, honest `VoiceAccent` disabled options (`en-US`/`en-GB`/`en-AU`), and `MediaRecorder` fallback on `no-speech`/`aborted`.
   - Verified `lint`, `typecheck`, `test` (23 files / 86 tests), `test:evals` (2/2), `test:integration` (6 files / 10 tests on `nudge_test`), `build`, and visible Chrome UI checks. Live Gemini TTS speaker audition hit `HTTP 429 RATE_LIMITED` on `gemini-2.5-flash-preview-tts` (reports in `Nudge_Live_Browser_Voice_Audit/`, `Nudge_Multilingual_Voice_Implementation_Report/`, `Nudge_Voice_Conversation_Remediation_Report/`).
   - Note: Running `npm run build` while `next dev` is running invalidates dev `.next` CSS/JS chunks; always clear `.next` and restart dev servers after `next build`.
-- **Next:** Awaiting `gemini-2.5-flash-preview-tts` quota reset for live Chrome speaker audition, PO acceptance for Phase 3, and discovery sign-off (`P9-D03`) for Phase 9.
+- **Auto Language-Aware Voice & Marathi Remediation (2026-12-18):**
+  - Fixed `resolveResponseLanguage()` (`src/lib/multilingual/canonical-response.ts`) so `auto` mode resolves from `writtenText` (completed Agent response) rather than short-circuiting on `queryLanguage`.
+  - Fixed `recognition.ts` Marathi inflection regex (`/^[a-z]+(aych[aei]|ayla|av[aei])$/` was matching English `"have"`); tightened to `/^[a-z]{3,}(aych[aei]|ayla)$/` and checked `ENGLISH_MARKERS` first.
+  - Updated `speakWithBrowserFallback()` (`use-voice-session.ts`) to use `effectiveLanguage` and `ChatPanel.tsx` to reset `lastServerLanguageRef` per turn.
+  - Verified `test` (24 files / 92 tests including `tests/unit/auto-language-voice.test.ts`), `test:evals` (2/2), `lint`, `typecheck`, `test:integration` (6 files / 10 tests on `nudge_test`), and `build`.
+  - Live `gemini-2.5-flash-preview-tts` probe hit `HTTP 429` (`generate_content_free_tier_requests` limit: 10 req/day, retry ~12h21m). Report & alternative Marathi TTS comparison in `Nudge_Auto_Language_Marathi_Voice_Report/`.
+- **Next:** Awaiting `gemini-2.5-flash-preview-tts` quota reset (or PO approval for Sarvam AI / Google Cloud TTS / Azure Speech) for live Chrome speaker audition, PO acceptance for Phase 3, and discovery sign-off (`P9-D03`) for Phase 9.
