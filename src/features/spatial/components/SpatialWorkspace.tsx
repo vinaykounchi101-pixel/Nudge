@@ -63,9 +63,15 @@ export function SpatialWorkspace() {
         />
       </div>
 
-      <main className="mx-auto flex min-h-dvh w-full max-w-[1180px] flex-col justify-center px-3 pt-16 pb-4 sm:px-6 sm:pt-16 sm:pb-6">
+      <main
+        className={
+          isSpatial
+            ? "mx-auto flex min-h-dvh w-full max-w-[1340px] flex-col justify-center px-4 pt-16 pb-5 sm:px-6"
+            : "mx-auto flex h-dvh w-full max-w-[760px] flex-col px-3 pt-16 pb-4 sm:px-6 sm:pt-18 sm:pb-6"
+        }
+      >
         {isSpatial ? (
-          <div className="grid h-[min(640px,calc(100dvh-7.5rem))] grid-cols-[52px_minmax(0,0.94fr)_minmax(380px,1.06fr)] items-stretch gap-6">
+          <div className="grid h-[min(700px,calc(100dvh-6rem))] grid-cols-[54px_minmax(0,0.96fr)_minmax(400px,1.04fr)] items-stretch gap-6">
             <DepthPlane
               layer="leftRail"
               depthScale={settings.depthScale}
@@ -85,7 +91,7 @@ export function SpatialWorkspace() {
               depthScale={settings.depthScale}
               tier={tier}
               reducedMotion={reducedMotion}
-              className="min-h-0"
+              className="flex min-h-0 flex-col"
             >
               <SpatialTaskPanel activeView={activeView} />
             </DepthPlane>
@@ -96,7 +102,7 @@ export function SpatialWorkspace() {
               tier={tier}
               reducedMotion={reducedMotion}
               rotateYDeg={-8}
-              className="min-h-0 pb-3"
+              className="flex min-h-0 flex-col pb-3"
             >
               <SpatialChatWindow
                 tier={tier}
@@ -106,8 +112,8 @@ export function SpatialWorkspace() {
             </DepthPlane>
           </div>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col gap-3 pb-20">
-            <div className="flex justify-center">
+          <div className="flex min-h-0 flex-1 flex-col gap-3 pb-20 sm:gap-4 sm:pb-24">
+            <div className="flex shrink-0 justify-center">
               <GlassSegmented
                 options={MOBILE_PANE_OPTIONS}
                 value={mobilePane}

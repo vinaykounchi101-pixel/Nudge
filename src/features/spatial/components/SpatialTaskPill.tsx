@@ -177,7 +177,7 @@ export function SpatialTaskPill({
   return (
     <div
       className={cn(
-        "group flex items-center gap-3 rounded-2xl border border-white/16 bg-white/[0.07] px-3.5 py-2.5 transition-colors duration-150 hover:border-white/26 hover:bg-white/[0.11]",
+        "group flex items-center gap-3 rounded-[22px] border border-white/18 bg-white/[0.08] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors duration-150 hover:border-white/28 hover:bg-white/[0.13]",
         task.completed && "opacity-60",
       )}
     >

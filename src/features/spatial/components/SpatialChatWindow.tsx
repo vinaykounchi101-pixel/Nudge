@@ -316,7 +316,7 @@ export function SpatialChatWindow({
   };
 
   return (
-    <div className="relative flex h-full min-h-[420px] flex-col">
+    <div className="relative flex h-full min-h-0 flex-1 flex-col">
       <GlassSurface
         variant="deep"
         className="flex min-h-0 flex-1 flex-col rounded-[28px] p-4 pb-10 sm:p-5 sm:pb-11"

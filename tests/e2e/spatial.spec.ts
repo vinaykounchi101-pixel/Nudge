@@ -38,6 +38,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
     await expect(
       page.getByRole("heading", { name: "Nudge Spatial" }),
     ).toBeVisible();
+    await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
 
     const uniqueTitle = `Spatial Sync ${Date.now()}`;
     await page.getByRole("button", { name: /add task/i }).click();
@@ -69,10 +70,27 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
 
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto("/spatial");
+      if (vp.name === "desktop-1440x900") {
+        // Capture explicit loading-state screenshot while /api/tasks is held briefly
+        await page.route("**/api/tasks*", async (route) => {
+          await new Promise((r) => setTimeout(r, 400));
+          await route.continue();
+        });
+        await page.goto("/spatial");
+        await expect(page.getByText("Syncing...")).toBeVisible();
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "spatial-loading-1440x900.png"),
+          fullPage: false,
+        });
+        await page.unroute("**/api/tasks*");
+      } else {
+        await page.goto("/spatial");
+      }
+
       await expect(
         page.getByRole("heading", { name: "Nudge Spatial" }),
       ).toBeVisible();
+      await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
@@ -105,6 +123,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/spatial");
     await expect(page.locator("[data-reduced-motion='true']")).toBeVisible();
+    await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "spatial-reduced-motion-1280x800.png"),
       fullPage: false,
