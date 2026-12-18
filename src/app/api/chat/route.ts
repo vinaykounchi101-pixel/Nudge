@@ -7,6 +7,8 @@ import {
   extractUserMessageText,
 } from "@/validation/chat.schema";
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   return handleRoute(async (requestId) => {
     const userId = getCurrentUserId();
