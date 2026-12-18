@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Search, Settings, Sparkles, Sun, X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { NudgeTheme } from "@/providers/theme-provider";
 import { cn } from "@/lib/utils";
@@ -143,6 +144,14 @@ export function TopBar({
               <Sparkles className="h-3 w-3" aria-hidden="true" />
             </button>
           </div>
+
+          <Link
+            href="/spatial"
+            aria-label="Open Spatial Liquid Glass experience"
+            className="inline-flex h-9 items-center gap-1 rounded-[var(--nudge-radius-sm)] border border-[var(--nudge-border)] bg-[var(--nudge-surface)] px-3 text-xs font-medium text-[var(--nudge-text-secondary)] transition-colors hover:bg-[var(--nudge-surface-soft)] hover:text-[var(--nudge-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nudge-focus)]"
+          >
+            <span>Spatial</span>
+          </Link>
 
           {/* Mobile/Tablet Theme & Settings quick buttons */}
           <button

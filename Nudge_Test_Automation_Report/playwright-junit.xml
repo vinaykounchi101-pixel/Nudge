@@ -1,62 +1,8 @@
-<testsuites id="" name="" tests="23" failures="0" skipped="0" errors="0" time="29.310191">
-<testsuite name="agent.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.683" errors="0">
-<testcase name="Nudge Phase 2 Hybrid Classic + Agentic Workspace › persists agent enable/disable toggle across reloads while keeping Classic tasks functional" classname="agent.spec.ts" time="1.683">
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="12.786289">
+<testsuite name="spatial.spec.ts" timestamp="2026-12-18T10:33:20.578Z" hostname="chromium" tests="2" failures="0" skipped="0" time="8.864" errors="0">
+<testcase name="Spatial Nudge E2E &amp; Responsive Verification › preserves Classic /, supports /classic, and syncs tasks between /spatial and /" classname="spatial.spec.ts" time="3.556">
 </testcase>
-</testsuite>
-<testsuite name="agentic-sync.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.735" errors="0">
-<testcase name="Agentic Mode, Confirmation Safety &amp; Classic Synchronization (nudge_test) › synchronizes Classic and Agentic modes against nudge_test and enforces confirmation/cancellation" classname="agentic-sync.spec.ts" time="1.735">
-</testcase>
-</testsuite>
-<testsuite name="classic-workflows.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.97" errors="0">
-<testcase name="Classic Mode Full Lifecycle (nudge_test) › creates, persists across reload, edits, completes, filters, searches, and deletes tasks" classname="classic-workflows.spec.ts" time="1.97">
-</testcase>
-</testsuite>
-<testsuite name="responsive.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="10" failures="0" skipped="0" time="6.633" errors="0">
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Small mobile (320x720) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.696">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Mobile (360x800) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.449">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Standard mobile (390x844) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.448">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Large mobile (430x932) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.714">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Small tablet (768x1024) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.736">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Tablet (820x1180) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.716">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Laptop 1024 (1024x768) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.681">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Laptop 1366 (1366x768) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.707">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Desktop (1440x900) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.731">
-</testcase>
-<testcase name="Responsive E2E Matrix (10 Viewports × Classic/Agentic × Light/Dark) › Large desktop (1920x1080) renders with zero horizontal overflow and proper navigation" classname="responsive.spec.ts" time="0.755">
-</testcase>
-</testsuite>
-<testsuite name="tasks.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.859" errors="0">
-<testcase name="Nudge Classic TODO UI (Phase 1B) › creates, edits, filters, completes, reopens, and deletes a task with responsive 360px support" classname="tasks.spec.ts" time="1.859">
-</testcase>
-</testsuite>
-<testsuite name="theme-and-failure.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="8" failures="0" skipped="0" time="12.351" errors="0">
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › switches between Light and Graphite Dark themes without navy-blue backgrounds and persists across reload" classname="theme-and-failure.spec.ts" time="1.13">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 400 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="2.062">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 401 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="2.054">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 403 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="1.532">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 404 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="2.055">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 429 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="1.543">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles HTTP 500 on /api/tasks gracefully without crashing" classname="theme-and-failure.spec.ts" time="1.629">
-</testcase>
-<testcase name="Theme, Settings &amp; Failure Recovery E2E (nudge_test) › handles network disconnection and preserves input on failed task creation" classname="theme-and-failure.spec.ts" time="0.346">
-</testcase>
-</testsuite>
-<testsuite name="voice.spec.ts" timestamp="2026-12-17T10:26:48.113Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.679" errors="0">
-<testcase name="Phase 3 voice controls render, persist language preference, and keep Classic mode independent" classname="voice.spec.ts" time="0.679">
+<testcase name="Spatial Nudge E2E &amp; Responsive Verification › renders /spatial with zero horizontal overflow across all 6 viewports + reduced-motion" classname="spatial.spec.ts" time="5.308">
 </testcase>
 </testsuite>
 </testsuites>

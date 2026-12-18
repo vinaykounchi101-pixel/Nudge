@@ -17,6 +17,7 @@ const eslintConfig = [
       "node_modules/**",
       "drizzle/**",
       "docs/todo-agent/**",
+      "docs/Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2/**",
       "playwright-report/**",
       "test-results/**",
       "next-env.d.ts",

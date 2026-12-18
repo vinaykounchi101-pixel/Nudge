@@ -1,0 +1,99 @@
+import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+const SCREENSHOT_DIR = path.join(process.cwd(), "docs", "spatial", "screenshots");
+
+const VIEWPORTS = [
+  { name: "desktop-1440x900", width: 1440, height: 900 },
+  { name: "laptop-1280x800", width: 1280, height: 800 },
+  { name: "compact-1024x768", width: 1024, height: 768 },
+  { name: "tablet-820x1180", width: 820, height: 1180 },
+  { name: "mobile-390x844", width: 390, height: 844 },
+  { name: "small-mobile-360x800", width: 360, height: 800 },
+] as const;
+
+test.describe("Spatial Nudge E2E & Responsive Verification", () => {
+  test.beforeAll(() => {
+    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  });
+
+  test("preserves Classic /, supports /classic, and syncs tasks between /spatial and /", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    await page.goto("/");
+    await expect(
+      page.getByRole("link", { name: /open spatial liquid glass/i }),
+    ).toBeVisible();
+
+    await page.goto("/classic");
+    await expect(
+      page.getByRole("link", { name: /open spatial liquid glass/i }),
+    ).toBeVisible();
+
+    await page.goto("/spatial");
+    await expect(
+      page.getByRole("heading", { name: "Nudge Spatial" }),
+    ).toBeVisible();
+
+    const uniqueTitle = `Spatial Sync ${Date.now()}`;
+    await page.getByRole("button", { name: /add task/i }).click();
+    await page.getByLabel("New task title").fill(uniqueTitle);
+    await page.getByRole("button", { name: "Create" }).click();
+
+    await expect(page.getByText(uniqueTitle)).toBeVisible();
+
+    // Switch to Classic / and verify the exact same task is persisted in shared DB
+    await page.getByRole("link", { name: /classic/i }).click();
+    await page.waitForURL("**/");
+    await expect(page.getByText(uniqueTitle)).toBeVisible();
+
+    // Clean up via Classic delete dialog so nudge_test remains tidy
+    await page
+      .getByRole("button", { name: new RegExp(`delete.*${uniqueTitle}`, "i") })
+      .click();
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(page.getByText(uniqueTitle)).toHaveCount(0);
+
+    expect(errors).toEqual([]);
+  });
+
+  test("renders /spatial with zero horizontal overflow across all 6 viewports + reduced-motion", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto("/spatial");
+      await expect(
+        page.getByRole("heading", { name: "Nudge Spatial" }),
+      ).toBeVisible();
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow, `Overflow detected on ${vp.name}`).toBe(false);
+
+      await page.screenshot({
+        path: path.join(SCREENSHOT_DIR, `spatial-${vp.name}.png`),
+        fullPage: false,
+      });
+    }
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/spatial");
+    await expect(page.locator("[data-reduced-motion='true']")).toBeVisible();
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, "spatial-reduced-motion-1280x800.png"),
+      fullPage: false,
+    });
+
+    expect(errors).toEqual([]);
+  });
+});
