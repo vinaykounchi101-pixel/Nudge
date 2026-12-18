@@ -1,55 +1,59 @@
-# Nudge Spatial — Implementation Report (Stage E)
+# Nudge Spatial — Implementation & UI/UX Refinement Report
 
 **Date:** 2026-12-18  
-**Route Added:** `/spatial` (plus `/classic` alias)  
-**Status:** Complete & Verified
+**Route:** `/spatial` (plus `/classic` alias; `/` preserved as Classic Nudge)  
+**Status:** Refined & Verified (Uncommitted for Review)
 
 ---
 
-## 1. Summary
+## 1. Files Inspected
 
-**Spatial Nudge** has been implemented as an isolated second frontend experience at `/spatial` inside the existing Nudge Next.js `15.5.29` application. Both **Classic Nudge** (`/`, `/classic`) and **Spatial Nudge** (`/spatial`) share the exact same server/API layer, `getCurrentUserId()` scoping, task services, Gemini AI agent (`/api/chat`, `/api/conversations*`, `/api/confirmations/*`), voice endpoints, and PostgreSQL database.
-
----
-
-## 2. Files Created & Modified
-
-### Created
-- `docs/spatial/INTEGRATION_AUDIT.md` (Stage A read-only audit)
-- `docs/spatial/IMPLEMENTATION_PLAN.md` (Stage B work packages)
-- `docs/spatial/IMPLEMENTATION_REPORT.md` (this report)
-- `public/spatial/backgrounds/{quiet-studio,luxury-salon,concrete-loft}.{avif,webp}`
-- `src/app/spatial/layout.tsx` & `src/app/spatial/page.tsx`
-- `src/app/classic/page.tsx`
-- `src/features/spatial/index.ts`
-- `src/features/spatial/styles/spatial.css` (strictly scoped under `.nudge-spatial`)
-- `src/features/spatial/lib/spatial-math.ts`
-- `src/features/spatial/hooks/use-layout-tier.ts`
-- `src/features/spatial/hooks/use-spatial-settings.ts`
+- `docs/spatial/INTEGRATION_AUDIT.md`, `docs/spatial/IMPLEMENTATION_PLAN.md`, `docs/spatial/IMPLEMENTATION_REPORT.md`
+- `src/app/spatial/layout.tsx`, `src/app/spatial/page.tsx`
+- `src/features/spatial/styles/spatial.css`
 - `src/features/spatial/components/{LiquidGlass,DepthPlane,EnvironmentLayer,SpatialStage,SpatialHudBar,MenuRail,SpatialTaskPill,SpatialTaskPanel,SpatialChatWindow,SpatialWorkspace}.tsx`
-- `tests/unit/spatial.test.ts`, `tests/unit/components/spatial-ui.test.tsx`, `tests/e2e/spatial.spec.ts`
-
-### Modified
-- `eslint.config.mjs` — ignored `docs/Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2/**`
-- `tsconfig.json` — excluded `docs/Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2`
-- `src/components/layout/TopBar.tsx` — added restrained `<Link href="/spatial">Spatial</Link>` switcher
+- Captured screenshots in `docs/spatial/screenshots/` (`1440×900`, `820×1180`, `390×844`, `360×800`)
 
 ---
 
-## 3. Integrated vs. Reference-Only
+## 2. Problems Identified
 
-- **Integrated (Live Backend):**
-  - Scoped `.nudge-spatial` Liquid Glass primitives (`clear`, `frosted`, `deep`, `tinted`) with `prefers-reduced-transparency` and `@supports not (backdrop-filter)` fallbacks.
-  - 3D CSS `SpatialStage` + `DepthPlane` + `EnvironmentLayer` (`quiet-studio`, `luxury-salon`, `concrete-loft`) using zero-re-render `requestAnimationFrame` pointer parallax and `prefers-reduced-motion` disablement.
-  - `MenuRail` + `SpatialTaskPanel` + `SpatialTaskPill` wired to Nudge's real `/api/tasks*` TanStack Query hooks (search, filters, create, inline edit, complete/reopen, confirmed delete).
-  - `SpatialChatWindow` wired to Nudge's real `/api/chat` (`useChat` + `DefaultChatTransport`), `/api/agent/settings`, `/api/conversations*`, `/api/confirmations/[id]/{confirm,cancel}`, and `useVoiceSession`.
-- **Omitted / Deferred (Reference-Only):**
-  - `MediaShowcaseView`, `SocialSpatialView`, and `reference-content.ts` (outside Nudge To-Do scope).
-  - `open-bot-avatar@0.5.2` 3D WebGL2 bots and `motion@15` / `@phosphor-icons/react` (deferred to keep zero dependency churn and full Next 15 compatibility; `/spatial` works with zero WebGL/3D avatar requirement).
+1. **Task Checkbox Oval Distortion:** `.glass-hit-target` (`min-height: 36px`) stretched the `h-6 w-6` completion button into a vertical oval across all viewports.
+2. **Mobile Task Title Wrapping:** On `390×844` and `360×800`, `flex-wrap` caused the priority dot to sit on its own line above the task title.
+3. **Mobile Header & Rail Clipping:** The subtitle wrapped awkwardly on small screens and the horizontal `MenuRail` lacked `max-w-full` containment.
+4. **Muted Background & Heavy Glass Opacity:** `EnvironmentLayer` (`opacity-55` + `0.78` dark vignette) and `.liquid-glass-frosted` / `.liquid-glass-deep` (`0.68–0.88` alpha) masked the `quiet-studio` room depth.
+5. **HUD Environment Selector:** `SpatialHudBar` exposed a 3-room selector prematurely despite the requirement not to implement a background/environment selector yet.
 
 ---
 
-## 4. Verification Results (All Executed After Final Edit)
+## 3. Improvements Implemented
+
+- **Liquid Glass & Background Presentation (`spatial.css`, `EnvironmentLayer.tsx`, `SpatialHudBar.tsx`):**
+  - Raised `EnvironmentLayer` image opacity to `0.75` with a softer radial vignette (`0.12` center → `0.58` edge) so the existing `quiet-studio` room complements the glass workspace.
+  - Tuned `.liquid-glass-frosted` (`0.48–0.62` alpha) and `.liquid-glass-deep` (`0.58–0.72` alpha) with brighter `1px` top specular rims (`rgba(255,255,255,0.34)`), preserving `prefers-reduced-transparency` and `@supports not (backdrop-filter)` fallbacks.
+  - Removed the premature room selector from `SpatialHudBar.tsx`, keeping Depth Scale, Pointer Parallax, and the `Classic` link.
+- **Task, Assistant & Responsive UX (`SpatialTaskPill.tsx`, `MenuRail.tsx`, `SpatialWorkspace.tsx`, `SpatialChatWindow.tsx`):**
+  - Separated the `36×36` (44×44 coarse pointer) hit target from a crisp `20×20` (`h-5 w-5 rounded-full`) visual checkbox circle.
+  - Kept the priority dot inline with the task title (`flex items-center gap-2` + `break-words`).
+  - Contained horizontal `MenuRail` inside `w-full max-w-full` with tighter mobile padding, hid the long header subtitle below `sm`, and gave the tablet/mobile main container `flex-1` sizing.
+  - Refined `SpatialChatWindow` empty-state card and suggestion chips.
+
+---
+
+## 4. Files Modified
+
+- `src/features/spatial/styles/spatial.css`
+- `src/features/spatial/components/EnvironmentLayer.tsx`
+- `src/features/spatial/components/SpatialHudBar.tsx`
+- `src/features/spatial/components/SpatialTaskPill.tsx`
+- `src/features/spatial/components/MenuRail.tsx`
+- `src/features/spatial/components/SpatialWorkspace.tsx`
+- `src/features/spatial/components/SpatialChatWindow.tsx`
+- `docs/spatial/IMPLEMENTATION_REPORT.md`
+
+---
+
+## 5. Verification Commands & Actual Results
 
 | Check | Command | Result |
 | --- | --- | --- |
@@ -57,9 +61,12 @@
 | TypeScript | `npm.cmd run typecheck` | **PASS** (0 errors) |
 | Unit & Component Tests | `npm.cmd run test` | **PASS** (26 files, 96/96 tests) |
 | Production Build | `npm.cmd run build` | **PASS** (`/` 204 kB, `/classic` 204 kB, `/spatial` 195 kB) |
-| Playwright E2E (`nudge_test`) | `npx.cmd playwright test tests/e2e/spatial.spec.ts` | **PASS** (2/2 tests, 0 page errors, 0 overflow) |
+| Playwright E2E (`nudge_test`) | `npx.cmd playwright test tests/e2e/spatial.spec.ts` | **PASS** (2/2 tests, 0 page errors, 0 horizontal overflow) |
 
-### Screenshots Captured (`docs/spatial/screenshots/`)
+---
+
+## 6. Screenshots Captured (`docs/spatial/screenshots/`)
+
 - `spatial-desktop-1440x900.png`
 - `spatial-laptop-1280x800.png`
 - `spatial-compact-1024x768.png`
@@ -70,8 +77,14 @@
 
 ---
 
-## 5. Confirmation of Acceptance Gates
+## 7. Remaining Issues & Limitations
 
-- **Classic Unchanged:** `/` and `/classic` render `<HybridWorkspace />` with zero Classic CSS or behavior regressions.
-- **Shared Backend & Data:** Live Playwright test verified a task created in `/spatial` immediately appears in `/` (`nudge_test` PostgreSQL) and is deleted through Classic's confirmation dialog.
-- **No Secrets / Unapproved Git Actions:** No `.env*` files were accessed; changes remain uncommitted locally awaiting review.
+- `open-bot-avatar` 3D bots remain deferred to avoid unnecessary dependency churn on Next 15 and keep GPU/WebGL optional.
+- `spatial-desktop-1440x900.png` was captured right as initial `Syncing tasks...` skeleton rendered; task rows and sync were verified in `spatial-tablet-820x1180.png`, `spatial-mobile-390x844.png`, `spatial-small-mobile-360x800.png`, and the live `/spatial` ↔ `/` Playwright sync test.
+
+---
+
+## 8. Confirmation
+
+- **Classic Nudge Unaffected:** `/` and `/classic` remain untouched in layout, styles, and behavior; all shared APIs, services, agent conversations, confirmations, and voice hooks remain intact.
+- **Uncommitted:** All refinement changes remain local and uncommitted for review.

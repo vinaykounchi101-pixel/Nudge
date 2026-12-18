@@ -9,11 +9,7 @@ import {
   GlassSurface,
 } from "@/features/spatial/components/LiquidGlass";
 import type { SpatialSettings } from "@/features/spatial/hooks/use-spatial-settings";
-import {
-  ROOM_BACKGROUNDS,
-  type LayoutTier,
-  type RoomId,
-} from "@/features/spatial/lib/spatial-math";
+import { type LayoutTier } from "@/features/spatial/lib/spatial-math";
 
 interface SpatialHudBarProps {
   settings: SpatialSettings;
@@ -72,27 +68,6 @@ export function SpatialHudBar({
             <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/70">
               {tier}
             </span>
-          </div>
-
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-medium text-white/70">Room</p>
-            <div className="grid grid-cols-3 gap-1.5">
-              {ROOM_BACKGROUNDS.map((room) => (
-                <button
-                  key={room.id}
-                  type="button"
-                  aria-pressed={settings.room === room.id}
-                  onClick={() => onUpdateSettings({ room: room.id as RoomId })}
-                  className={`glass-hit-target rounded-xl border px-2 py-1.5 text-[11px] font-medium transition ${
-                    settings.room === room.id
-                      ? "border-sky-400/60 bg-sky-500/25 text-white"
-                      : "border-white/15 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {room.label}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="space-y-1">

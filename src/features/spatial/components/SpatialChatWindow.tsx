@@ -371,18 +371,23 @@ export function SpatialChatWindow() {
             className="min-h-0 flex-1 space-y-3 overflow-y-auto py-3 pr-1"
           >
             {messages.length === 0 ? (
-              <div className="space-y-3 py-4">
-                <p className="text-xs text-white/65">
-                  Ask Nudge Assistant to create, search, update, or complete
-                  tasks. Destructive actions always require your confirmation.
-                </p>
+              <div className="flex h-full flex-col justify-between gap-4 py-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p className="text-xs font-medium text-white/90">
+                    How can I help with your tasks?
+                  </p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-white/60">
+                    Create, search, update, or complete tasks naturally.
+                    Destructive actions always pause for your confirmation.
+                  </p>
+                </div>
                 <div className="flex flex-wrap gap-1.5">
                   {SUGGESTED_PROMPTS.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       onClick={() => handleSubmitText(prompt)}
-                      className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-left text-[11px] text-white/85 transition hover:bg-white/15"
+                      className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-left text-[11px] text-white/85 transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.14]"
                     >
                       {prompt}
                     </button>

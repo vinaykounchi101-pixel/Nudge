@@ -52,7 +52,7 @@ export function SpatialWorkspace() {
               <h1 className="text-sm font-semibold tracking-tight text-white sm:text-base">
                 Nudge Spatial
               </h1>
-              <p className="text-[11px] text-white/60">
+              <p className="hidden text-[11px] text-white/60 sm:block">
                 Capture · Clarify · Plan · Do · Review
               </p>
             </div>
@@ -82,7 +82,7 @@ export function SpatialWorkspace() {
           </div>
         )}
 
-        <main className="min-h-0 flex-1">
+        <main className="flex min-h-0 flex-1 flex-col">
           {isSpatial ? (
             <div className="grid h-[calc(100dvh-6.25rem)] grid-cols-[84px_minmax(0,1.25fr)_minmax(320px,0.95fr)] items-stretch gap-4">
               <DepthPlane
@@ -121,7 +121,7 @@ export function SpatialWorkspace() {
               </DepthPlane>
             </div>
           ) : (
-            <div className="min-h-[calc(100dvh-10rem)]">
+            <div className="flex min-h-0 flex-1 flex-col">
               {mobilePane === "tasks" ? (
                 <SpatialTaskPanel activeView={activeView} />
               ) : (

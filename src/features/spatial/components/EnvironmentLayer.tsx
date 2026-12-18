@@ -29,7 +29,7 @@ export function EnvironmentLayer({ room }: EnvironmentLayerProps) {
             alt=""
             fetchPriority="high"
             onError={() => setImageError(currentRoom.id)}
-            className="h-full w-full scale-105 object-cover opacity-55 transition-opacity duration-500"
+            className="h-full w-full scale-[1.03] object-cover object-center opacity-75 transition-opacity duration-500"
           />
         </picture>
       )}
@@ -41,7 +41,7 @@ export function EnvironmentLayer({ room }: EnvironmentLayerProps) {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 45%, rgba(11,12,14,0.18) 0%, rgba(11,12,14,0.78) 100%)",
+            "radial-gradient(circle at 50% 42%, rgba(11,12,14,0.12) 0%, rgba(11,12,14,0.58) 100%)",
         }}
       />
     </div>

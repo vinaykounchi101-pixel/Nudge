@@ -177,7 +177,7 @@ export function SpatialTaskPill({
   return (
     <div
       className={cn(
-        "group flex items-start gap-2.5 rounded-2xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 transition hover:border-white/25 hover:bg-white/[0.11]",
+        "group flex items-start gap-2 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 transition-all duration-150 hover:border-white/28 hover:bg-white/[0.11] sm:gap-2.5 sm:px-3.5",
         task.completed && "opacity-65",
       )}
     >
@@ -191,18 +191,22 @@ export function SpatialTaskPill({
             : `Complete task "${task.title}"`
         }
         aria-pressed={task.completed}
-        className={cn(
-          "glass-hit-target mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400",
-          task.completed
-            ? "border-sky-400 bg-sky-500 text-white"
-            : "border-white/35 bg-black/25 text-transparent hover:border-sky-400",
-        )}
+        className="glass-hit-target -m-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
       >
-        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+        <span
+          className={cn(
+            "flex h-5 w-5 items-center justify-center rounded-full border transition-colors duration-150",
+            task.completed
+              ? "border-sky-400 bg-sky-500 text-white shadow-[0_0_10px_rgba(56,189,248,0.45)]"
+              : "border-white/40 bg-black/25 text-transparent group-hover:border-sky-400/80",
+          )}
+        >
+          <Check className="h-3 w-3" aria-hidden="true" />
+        </span>
       </button>
 
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="min-w-0 flex-1 pt-0.5">
+        <div className="flex items-center gap-2">
           <span
             className={cn(
               "inline-block h-2 w-2 shrink-0 rounded-full",
@@ -212,7 +216,7 @@ export function SpatialTaskPill({
           />
           <p
             className={cn(
-              "text-sm font-medium text-white",
+              "min-w-0 flex-1 break-words text-[13.5px] leading-snug font-medium text-white",
               task.completed && "line-through text-white/60",
             )}
           >

@@ -8,9 +8,11 @@
   --spatial-text-primary: rgba(255, 255, 255, 0.96);
   --spatial-text-secondary: rgba(255, 255, 255, 0.72);
   --spatial-text-tertiary: rgba(255, 255, 255, 0.52);
-  --spatial-glass-blur: 24px;
-  --spatial-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --spatial-glass-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.58);
+  --spatial-glass-blur: 26px;
+  --spatial-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  --spatial-glass-shadow:
+    0 24px 60px -14px rgba(0, 0, 0, 0.55),
+    0 4px 16px -4px rgba(0, 0, 0, 0.3);
   --spatial-rx: 0deg;
   --spatial-ry: 0deg;
   --spatial-gx: 50%;
@@ -53,31 +55,31 @@
 .nudge-spatial .liquid-glass-clear {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.16) 0%,
     rgba(255, 255, 255, 0.06) 100%
   );
-  backdrop-filter: blur(calc(var(--spatial-glass-blur) * 0.5)) saturate(190%);
-  -webkit-backdrop-filter: blur(calc(var(--spatial-glass-blur) * 0.5))
-    saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: var(--spatial-glass-rim), 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(calc(var(--spatial-glass-blur) * 0.55)) saturate(195%);
+  -webkit-backdrop-filter: blur(calc(var(--spatial-glass-blur) * 0.55))
+    saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: var(--spatial-glass-rim), 0 12px 32px -10px rgba(0, 0, 0, 0.42);
 }
 
 .nudge-spatial .liquid-glass-frosted {
   background:
     radial-gradient(
       circle at var(--spatial-gx) var(--spatial-gy),
-      rgba(255, 255, 255, 0.16),
-      transparent 55%
+      rgba(255, 255, 255, 0.18),
+      transparent 52%
     ),
     linear-gradient(
       160deg,
-      rgba(26, 29, 36, 0.68) 0%,
-      rgba(16, 18, 24, 0.78) 100%
+      rgba(30, 35, 46, 0.48) 0%,
+      rgba(16, 19, 27, 0.62) 100%
     );
-  backdrop-filter: blur(var(--spatial-glass-blur)) saturate(185%);
-  -webkit-backdrop-filter: blur(var(--spatial-glass-blur)) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(var(--spatial-glass-blur)) saturate(190%);
+  -webkit-backdrop-filter: blur(var(--spatial-glass-blur)) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: var(--spatial-glass-rim), var(--spatial-glass-shadow);
 }
 
@@ -85,18 +87,18 @@
   background:
     radial-gradient(
       circle at var(--spatial-gx) var(--spatial-gy),
-      rgba(255, 255, 255, 0.12),
-      transparent 55%
+      rgba(255, 255, 255, 0.14),
+      transparent 52%
     ),
     linear-gradient(
       165deg,
-      rgba(18, 21, 28, 0.82) 0%,
-      rgba(12, 14, 19, 0.88) 100%
+      rgba(22, 26, 36, 0.58) 0%,
+      rgba(12, 15, 22, 0.72) 100%
     );
-  backdrop-filter: blur(calc(var(--spatial-glass-blur) * 1.15)) saturate(175%);
+  backdrop-filter: blur(calc(var(--spatial-glass-blur) * 1.15)) saturate(180%);
   -webkit-backdrop-filter: blur(calc(var(--spatial-glass-blur) * 1.15))
-    saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+    saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: var(--spatial-glass-rim), var(--spatial-glass-shadow);
 }
 
