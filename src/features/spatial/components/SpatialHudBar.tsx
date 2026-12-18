@@ -1,6 +1,12 @@
 "use client";
 
-import { ArrowLeft, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import {
+  Activity,
+  ArrowLeft,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -8,6 +14,7 @@ import {
   GlassPill,
   GlassSurface,
 } from "@/features/spatial/components/LiquidGlass";
+import { useAgentCrew } from "@/features/spatial/components/agents/AgentCrewProvider";
 import type { SpatialSettings } from "@/features/spatial/hooks/use-spatial-settings";
 import { type LayoutTier } from "@/features/spatial/lib/spatial-math";
 
@@ -25,6 +32,7 @@ export function SpatialHudBar({
   reducedMotion,
 }: SpatialHudBarProps) {
   const [open, setOpen] = useState(false);
+  const crew = useAgentCrew();
 
   return (
     <div className="relative flex flex-col items-end gap-2">
@@ -36,6 +44,19 @@ export function SpatialHudBar({
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Classic</span>
         </Link>
+
+        {crew && (
+          <GlassButton
+            variant="clear"
+            active={crew.activityOpen}
+            aria-label="Open agent activity timeline"
+            onClick={() => crew.setActivityOpen(!crew.activityOpen)}
+            className="hidden sm:inline-flex"
+          >
+            <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Activity</span>
+          </GlassButton>
+        )}
 
         <GlassButton
           variant="clear"
@@ -95,6 +116,34 @@ export function SpatialHudBar({
               }
               className="w-full accent-sky-400"
             />
+          </div>
+
+          <div className="flex items-center justify-between pt-1">
+            <span className="text-[11px] font-medium text-white/70">
+              Pointer Parallax
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.parallaxEnabled && !reducedMotion}
+              disabled={reducedMotion}
+              onClick={() =>
+                onUpdateSettings({
+                  parallaxEnabled: !settings.parallaxEnabled,
+                })
+              }
+              className={`glass-hit-target rounded-full px-3 py-1 text-[11px] font-medium transition ${
+                settings.parallaxEnabled && !reducedMotion
+                  ? "bg-sky-500/35 text-white"
+                  : "bg-white/10 text-white/60"
+              }`}
+            >
+              {reducedMotion
+                ? "Reduced Motion"
+                : settings.parallaxEnabled
+                  ? "On"
+                  : "Off"}
+            </button>
           </div>
         </GlassSurface>
       )}

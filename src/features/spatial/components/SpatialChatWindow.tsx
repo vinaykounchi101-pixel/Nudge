@@ -40,6 +40,10 @@ import {
   GlassPill,
   GlassSurface,
 } from "@/features/spatial/components/LiquidGlass";
+import {
+  useAgentCrew,
+  type NudgeToolOutcome,
+} from "@/features/spatial/components/agents/AgentCrewProvider";
 import type { LayoutTier } from "@/features/spatial/lib/spatial-math";
 import { buildCanonicalVoiceResponse } from "@/lib/multilingual/canonical-response";
 import { cn } from "@/lib/utils";
@@ -138,6 +142,8 @@ export function SpatialChatWindow({
   depthScale = 1,
   reducedMotion = false,
 }: SpatialChatWindowProps) {
+  const crew = useAgentCrew();
+  const chatInputRef = useRef<HTMLInputElement | null>(null);
   const queryClient = useQueryClient();
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -170,6 +176,12 @@ export function SpatialChatWindow({
     voiceAutoSend,
     onTranscriptReady: (transcript) => setInput(transcript),
   });
+
+  useEffect(() => {
+    if (!crew) return;
+    crew.registerChatFocus(() => chatInputRef.current?.focus());
+    return () => crew.registerChatFocus(null);
+  }, [crew]);
 
   useEffect(() => {
     const firstId = conversationsQuery.data?.[0]?.id;
@@ -228,6 +240,25 @@ export function SpatialChatWindow({
       if (hasMutating) {
         void queryClient.invalidateQueries({ queryKey: ["tasks"] });
       }
+      if (crew) {
+        const outcomes: NudgeToolOutcome[] = [];
+        for (const part of message.parts) {
+          const info = extractToolInfo(part);
+          if (!info) continue;
+          const conf = extractConfirmation(info.result);
+          const data = info.result?.data as Record<string, unknown> | undefined;
+          const taskObj = data?.task as Record<string, unknown> | undefined;
+          outcomes.push({
+            toolName: info.toolName,
+            status: info.status,
+            requiresConfirmation: Boolean(conf),
+            taskTitle:
+              conf?.targetTaskTitle ??
+              (typeof taskObj?.title === "string" ? taskObj.title : undefined),
+          });
+        }
+        crew.recordNudgeOutcomes(outcomes, false);
+      }
       void queryClient.invalidateQueries({ queryKey: agentKeys.conversations });
       if (activeConvRef.current) {
         void queryClient.invalidateQueries({
@@ -260,6 +291,9 @@ export function SpatialChatWindow({
         });
       }
     },
+    onError: () => {
+      crew?.recordNudgeOutcomes([], true);
+    },
   });
 
   useEffect(() => {
@@ -286,9 +320,10 @@ export function SpatialChatWindow({
       if (!trimmed || isBusy || !agentEnabled) return;
       clearError();
       setInput("");
+      crew?.beginNudgeRun(trimmed);
       void sendMessage({ text: trimmed });
     },
-    [agentEnabled, clearError, isBusy, sendMessage],
+    [agentEnabled, clearError, crew, isBusy, sendMessage],
   );
 
   const handleFormSubmit = (event: FormEvent) => {
@@ -316,7 +351,10 @@ export function SpatialChatWindow({
   };
 
   return (
-    <div className="relative flex h-full min-h-0 flex-1 flex-col">
+    <div
+      data-agent-avoid="true"
+      className="relative flex h-full min-h-0 flex-1 flex-col"
+    >
       <GlassSurface
         variant="deep"
         className="flex min-h-0 flex-1 flex-col rounded-[28px] p-4 pb-10 sm:p-5 sm:pb-11"
@@ -613,6 +651,7 @@ export function SpatialChatWindow({
             </button>
 
             <input
+              ref={chatInputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}

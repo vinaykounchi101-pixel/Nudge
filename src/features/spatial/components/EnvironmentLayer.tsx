@@ -29,7 +29,7 @@ export function EnvironmentLayer({ room }: EnvironmentLayerProps) {
             alt=""
             fetchPriority="high"
             onError={() => setImageError(currentRoom.id)}
-            className="h-full w-full scale-[1.03] object-cover object-center opacity-95 transition-opacity duration-500"
+            className="spatial-env-backdrop h-full w-full object-cover object-center opacity-95 transition-opacity duration-500"
           />
         </picture>
       )}

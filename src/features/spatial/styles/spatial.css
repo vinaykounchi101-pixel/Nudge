@@ -14,6 +14,10 @@
   --spatial-glass-shadow:
     0 24px 60px -12px rgba(0, 0, 0, 0.52),
     0 4px 16px -4px rgba(0, 0, 0, 0.24);
+  --spatial-rx: 0deg;
+  --spatial-ry: 0deg;
+  --spatial-bg-x: 0px;
+  --spatial-bg-y: 0px;
 
   background-color: var(--spatial-bg-canvas);
   color: var(--spatial-text-primary);
@@ -38,10 +42,26 @@
 
 .nudge-spatial .spatial-stage-rig {
   transform-style: preserve-3d;
+  transform: rotateX(var(--spatial-rx, 0deg)) rotateY(var(--spatial-ry, 0deg));
 }
 
-.nudge-spatial[data-reduced-motion="true"] .spatial-stage-rig {
+.nudge-spatial[data-reduced-motion="true"] .spatial-stage-rig,
+.nudge-spatial[data-parallax="false"] .spatial-stage-rig {
   transform: none;
+}
+
+.nudge-spatial .spatial-env-backdrop {
+  transform: translate3d(
+      var(--spatial-bg-x, 0px),
+      var(--spatial-bg-y, 0px),
+      0
+    )
+    scale(1.03);
+}
+
+.nudge-spatial[data-reduced-motion="true"] .spatial-env-backdrop,
+.nudge-spatial[data-parallax="false"] .spatial-env-backdrop {
+  transform: scale(1.03);
 }
 
 .nudge-spatial .liquid-glass-clear {

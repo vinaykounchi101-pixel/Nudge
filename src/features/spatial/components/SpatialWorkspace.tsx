@@ -16,6 +16,8 @@ import { SpatialChatWindow } from "@/features/spatial/components/SpatialChatWind
 import { SpatialHudBar } from "@/features/spatial/components/SpatialHudBar";
 import { SpatialStage } from "@/features/spatial/components/SpatialStage";
 import { SpatialTaskPanel } from "@/features/spatial/components/SpatialTaskPanel";
+import { AgentCrewLayer } from "@/features/spatial/components/agents/AgentCrewLayer";
+import { AgentCrewProvider } from "@/features/spatial/components/agents/AgentCrewProvider";
 import { useLayoutTier } from "@/features/spatial/hooks/use-layout-tier";
 import { useSpatialSettings } from "@/features/spatial/hooks/use-spatial-settings";
 
@@ -27,7 +29,7 @@ const MOBILE_PANE_OPTIONS: readonly SegmentedOption<MobilePane>[] = [
 ];
 
 export function SpatialWorkspace() {
-  const { tier, reducedMotion } = useLayoutTier();
+  const { tier, reducedMotion, viewportWidth, viewportHeight } = useLayoutTier();
   const { settings, updateSettings } = useSpatialSettings();
   const [activeView, setActiveView] = useState<SpatialTaskView>("today");
   const [mobilePane, setMobilePane] = useState<MobilePane>("tasks");
@@ -35,8 +37,19 @@ export function SpatialWorkspace() {
   const isSpatial = tier === "spatial";
 
   return (
-    <SpatialStage tier={tier} reducedMotion={reducedMotion}>
-      <EnvironmentLayer room={settings.room} />
+    <AgentCrewProvider
+      tier={tier}
+      viewportWidth={viewportWidth}
+      viewportHeight={viewportHeight}
+      reducedMotion={reducedMotion}
+    >
+      <SpatialStage
+        tier={tier}
+        reducedMotion={reducedMotion}
+        parallaxEnabled={settings.parallaxEnabled}
+        depthScale={settings.depthScale}
+      >
+        <EnvironmentLayer room={settings.room} />
 
       {/* Floating top-left restrained brand pill (no dashboard header bar) */}
       <div className="fixed top-3 left-3 z-40 sm:top-4 sm:left-5">
@@ -143,5 +156,7 @@ export function SpatialWorkspace() {
         )}
       </main>
     </SpatialStage>
+    <AgentCrewLayer />
+    </AgentCrewProvider>
   );
 }

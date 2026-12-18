@@ -159,6 +159,7 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
   return (
     <GlassSurface
       variant="frosted"
+      data-agent-avoid="true"
       className="relative flex h-full min-h-0 flex-1 flex-col rounded-[28px] p-3.5 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">

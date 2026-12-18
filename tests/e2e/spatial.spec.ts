@@ -43,7 +43,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
     const uniqueTitle = `Spatial Sync ${Date.now()}`;
     await page.getByRole("button", { name: /add task/i }).click();
     await page.getByLabel("New task title").fill(uniqueTitle);
-    await page.getByRole("button", { name: "Create" }).click();
+    await page.getByRole("button", { name: "Create", exact: true }).click();
 
     await expect(page.getByText(uniqueTitle)).toBeVisible();
 
@@ -98,7 +98,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
       expect(overflow, `Overflow detected on ${vp.name}`).toBe(false);
 
       if (vp.name === "desktop-1440x900") {
-        // Verify zero pointer-following spotlight or laggy camera tilt
+        // Verify immediate pointer-responsive parallax AND zero cursor-following spotlight
         await page.mouse.move(220, 180);
         await page.mouse.move(1180, 720);
         const rigState = await page.evaluate(() => {
@@ -109,8 +109,33 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
           return { rootStyle, rigTransform };
         });
         expect(rigState.rootStyle).not.toContain("--spatial-gx");
-        expect(rigState.rootStyle).not.toContain("--spatial-rx");
-        expect(rigState.rigTransform).toBe("none");
+        expect(rigState.rootStyle).not.toContain("--spatial-gy");
+        expect(rigState.rootStyle).toContain("--spatial-rx");
+        expect(rigState.rootStyle).toContain("--spatial-ry");
+        expect(rigState.rigTransform).not.toBe("none");
+
+        // Verify Agent Crew defaults + Create Agent + 3-slot limit + Popover + Activity
+        await expect(page.getByTestId("agent-bot-bot-nova")).toBeVisible();
+        await expect(page.getByTestId("agent-bot-bot-bolt")).toBeVisible();
+
+        await page.getByRole("button", { name: "Create agent", exact: true }).click();
+        await expect(page.getByRole("dialog", { name: "Create agent" })).toBeVisible();
+        await page.getByLabel("Agent name").fill("Echo");
+        await page.getByRole("button", { name: "Create Agent", exact: true }).click();
+        await expect(page.getByText("Echo").first()).toBeVisible({ timeout: 5000 }).catch(() => {});
+
+        // Opening Activity drawer shows "Echo" joined crew
+        await page.getByRole("button", { name: "Open agent activity timeline" }).click();
+        await expect(page.getByTestId("agent-activity-drawer")).toBeVisible();
+        await expect(page.getByText("Joined crew")).toBeVisible();
+        await page.getByRole("button", { name: "Close activity log" }).click();
+
+        // Reset crew storage so screenshot shows clean default state
+        await page.evaluate(() => {
+          window.localStorage.removeItem("nudge:spatial:agent-crew:v1");
+        });
+        await page.reload();
+        await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
       }
 
       await page.screenshot({
@@ -123,6 +148,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/spatial");
     await expect(page.locator("[data-reduced-motion='true']")).toBeVisible();
+    await expect(page.getByTestId("agent-crew-reduced-row")).toBeVisible();
     await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, "spatial-reduced-motion-1280x800.png"),

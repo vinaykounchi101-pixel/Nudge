@@ -9,12 +9,18 @@ import {
 export function useLayoutTier(): {
   tier: LayoutTier;
   reducedMotion: boolean;
+  viewportWidth: number;
+  viewportHeight: number;
 } {
   const [tier, setTier] = useState<LayoutTier>("spatial");
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(1440);
+  const [viewportHeight, setViewportHeight] = useState(900);
 
   useEffect(() => {
     const updateTier = () => {
+      setViewportWidth(window.innerWidth);
+      setViewportHeight(window.innerHeight);
       setTier(resolveLayoutTier(window.innerWidth, window.innerHeight));
     };
 
@@ -35,5 +41,5 @@ export function useLayoutTier(): {
     };
   }, []);
 
-  return { tier, reducedMotion };
+  return { tier, reducedMotion, viewportWidth, viewportHeight };
 }
