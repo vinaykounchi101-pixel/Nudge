@@ -180,7 +180,7 @@ export function AgentCrewProvider({
   );
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
+    const runTick = () => {
       const avoidRects: CrewRect[] = [];
       if (typeof document !== "undefined") {
         const avoidEls = document.querySelectorAll("[data-agent-avoid]");
@@ -208,9 +208,15 @@ export function AgentCrewProvider({
         },
         false,
       );
-    }, 1_600);
+    };
 
-    return () => window.clearInterval(interval);
+    const rafId = window.requestAnimationFrame(runTick);
+    const interval = window.setInterval(runTick, 1_600);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearInterval(interval);
+    };
   }, [bounds, reducedMotion]);
 
   const createBot = useCallback(

@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
+import { examples, getExample } from "open-bot-avatar";
 import { useState } from "react";
 import { GlassSurface } from "@/features/spatial/components/LiquidGlass";
 import type { CrewBot } from "@/features/spatial/lib/agents/types";
@@ -21,6 +22,7 @@ export function AgentPopover({
 }) {
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(bot.name);
+  const def = getExample(bot.shapeId) ?? examples[0]!;
 
   const commitRename = () => {
     const cleaned = draftName.trim();
@@ -39,13 +41,14 @@ export function AgentPopover({
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <BotAvatar
-            shapeId={bot.shapeId}
+            definition={def}
             color={bot.color}
             eyeColor={bot.eyeColor}
             state={bot.state}
             mood={bot.mood}
             size={40}
             still
+            label=""
           />
           <div className="min-w-0">
             {editingName ? (

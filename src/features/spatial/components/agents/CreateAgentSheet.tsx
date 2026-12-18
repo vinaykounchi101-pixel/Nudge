@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight, X } from "lucide-react";
+import { examples, getExample } from "open-bot-avatar";
 import { useState, type FormEvent } from "react";
 import {
   GlassSegmented,
@@ -13,7 +14,7 @@ import type {
   CreateBotInput,
   CrewSlots,
 } from "@/features/spatial/lib/agents/types";
-import { BOT_SHAPES, BotAvatar } from "./BotAvatar";
+import { BotAvatar } from "./BotAvatar";
 
 const COLOR_SWATCHES = [
   "#38bdf8",
@@ -54,10 +55,12 @@ export function CreateAgentSheet({
   );
   const [name, setName] = useState("Echo");
   const [role, setRole] = useState<AgentRole>("planner");
-  const [shapeId, setShapeId] = useState<string>(BOT_SHAPES[0]!.id);
+  const [shapeId, setShapeId] = useState<string>(examples[0]?.id ?? "lightbulb");
   const [color, setColor] = useState<string>(COLOR_SWATCHES[2]);
   const [eyeColor, setEyeColor] = useState<string>(EYE_SWATCHES[0]);
   const [preferredMood, setPreferredMood] = useState<AgentMood>("happy");
+
+  const activeShape = getExample(shapeId) ?? examples[0]!;
 
   const needsReplacementChoice = isFull && !replaceBotId;
 
@@ -112,21 +115,24 @@ export function CreateAgentSheet({
               Replace an existing agent to add a new one:
             </p>
             <div className="grid grid-cols-1 gap-2">
-              {existingBots.map((bot) => (
-                <button
-                  key={bot.id}
-                  type="button"
-                  onClick={() => setReplaceBotId(bot.id)}
-                  className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/18 bg-white/[0.08] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.16]"
-                >
-                  <div className="flex items-center gap-3">
-                    <BotAvatar
-                      shapeId={bot.shapeId}
-                      color={bot.color}
-                      eyeColor={bot.eyeColor}
-                      size={36}
-                      still
-                    />
+              {existingBots.map((bot) => {
+                const def = getExample(bot.shapeId) ?? examples[0]!;
+                return (
+                  <button
+                    key={bot.id}
+                    type="button"
+                    onClick={() => setReplaceBotId(bot.id)}
+                    className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/18 bg-white/[0.08] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.16]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <BotAvatar
+                        definition={def}
+                        color={bot.color}
+                        eyeColor={bot.eyeColor}
+                        size={36}
+                        still
+                        label=""
+                      />
                     <div>
                       <div className="text-sm font-medium text-white">
                         Replace {bot.name}
@@ -136,9 +142,10 @@ export function CreateAgentSheet({
                       </div>
                     </div>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-white/60" aria-hidden="true" />
-                </button>
-              ))}
+                    <ChevronRight className="h-4 w-4 text-white/60" aria-hidden="true" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         ) : (
@@ -146,7 +153,7 @@ export function CreateAgentSheet({
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center rounded-2xl border border-white/14 bg-white/[0.06] p-2">
                 <BotAvatar
-                  shapeId={shapeId}
+                  definition={activeShape}
                   color={color}
                   eyeColor={eyeColor}
                   mood={preferredMood}
@@ -190,7 +197,7 @@ export function CreateAgentSheet({
                 Body shape
               </span>
               <div className="grid grid-cols-4 gap-2">
-                {BOT_SHAPES.map((ex) => {
+                {examples.map((ex) => {
                   const selected = ex.id === shapeId;
                   return (
                     <button
@@ -206,11 +213,12 @@ export function CreateAgentSheet({
                       }`}
                     >
                       <BotAvatar
-                        shapeId={ex.id}
+                        definition={ex}
                         color={color}
                         eyeColor={eyeColor}
                         size={36}
                         still
+                        label=""
                       />
                       <span className="max-w-full truncate text-[10px] text-white/80">
                         {ex.name}

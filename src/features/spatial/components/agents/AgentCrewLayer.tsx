@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import { examples, getExample } from "open-bot-avatar";
 import { GlassPill, GlassSurface } from "@/features/spatial/components/LiquidGlass";
 import type { CrewBot } from "@/features/spatial/lib/agents/types";
 import { ActivityDrawer } from "./ActivityDrawer";
@@ -89,6 +90,7 @@ export function AgentCrewLayer() {
                   </button>
                 );
               }
+              const def = getExample(bot.shapeId) ?? examples[0]!;
               return (
                 <button
                   key={bot.id}
@@ -102,7 +104,7 @@ export function AgentCrewLayer() {
                   className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
                 >
                   <BotAvatar
-                    shapeId={bot.shapeId}
+                    definition={def}
                     color={bot.color}
                     eyeColor={bot.eyeColor}
                     state={bot.state}
@@ -110,6 +112,7 @@ export function AgentCrewLayer() {
                     size={32}
                     still={reducedMotion || bot.paused}
                     reducedMotion={reducedMotion}
+                    label=""
                   />
                   <span
                     className={`absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border border-black/60 ${
@@ -149,6 +152,7 @@ export function AgentCrewLayer() {
                 </button>
               );
             }
+            const def = getExample(bot.shapeId) ?? examples[0]!;
             return (
               <div
                 key={bot.id}
@@ -165,7 +169,7 @@ export function AgentCrewLayer() {
                   className="relative cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <BotAvatar
-                    shapeId={bot.shapeId}
+                    definition={def}
                     color={bot.color}
                     eyeColor={bot.eyeColor}
                     state={bot.state}
@@ -173,6 +177,7 @@ export function AgentCrewLayer() {
                     size={avatarSize}
                     still
                     reducedMotion
+                    label=""
                   />
                 </button>
                 <span className="rounded-full border border-white/16 bg-black/60 px-2 py-0.5 text-[10px] text-white/90">
@@ -233,6 +238,7 @@ export function AgentCrewLayer() {
               );
             }
 
+            const def = getExample(bot.shapeId) ?? examples[0]!;
             const clampedX = Math.max(
               16,
               Math.min(viewportWidth - avatarSize - 16, bot.position.x),
@@ -274,15 +280,17 @@ export function AgentCrewLayer() {
                     className="relative cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-white"
                   >
                     <BotAvatar
-                      shapeId={bot.shapeId}
+                      definition={def}
                       color={bot.color}
                       eyeColor={bot.eyeColor}
                       state={bot.state}
                       mood={bot.mood}
                       lookAt={bot.lookAt}
-                      yaw={bot.yaw}
+                      view={{ yaw: bot.yaw, pitch: 0 }}
                       size={avatarSize}
                       still={bot.paused}
+                      reducedMotion={reducedMotion}
+                      label=""
                     />
                     <span
                       className={`absolute right-0.5 bottom-0.5 h-3 w-3 rounded-full border-2 border-black/70 ${

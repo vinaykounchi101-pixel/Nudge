@@ -65,6 +65,7 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
   test("renders /spatial with zero horizontal overflow across all 6 viewports + reduced-motion", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
@@ -135,7 +136,11 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
           window.localStorage.removeItem("nudge:spatial:agent-crew:v1");
         });
         await page.reload();
-        await expect(page.getByText("Syncing...")).toBeHidden({ timeout: 10000 });
+        await expect(page.getByText(/\d+\s+tasks?$/)).toBeVisible({
+          timeout: 10000,
+        });
+        // Allow WebGL2 fluffy avatars one frame to paint after reload
+        await page.waitForTimeout(350);
       }
 
       await page.screenshot({

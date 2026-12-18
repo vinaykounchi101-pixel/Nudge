@@ -44,8 +44,8 @@ export function SpatialStage({
       return;
     }
 
-    const maxDeg = 2.6 * Math.min(depthScale, 1.5);
-    const maxBgShiftPx = 10 * Math.min(depthScale, 1.5);
+    const maxDeg = 3.8 * Math.min(depthScale, 1.5);
+    const maxBgShiftPx = 18 * Math.min(depthScale, 1.5);
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType && event.pointerType !== "mouse") return;

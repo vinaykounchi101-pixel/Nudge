@@ -36,7 +36,7 @@
 }
 
 .nudge-spatial .spatial-stage-viewport {
-  perspective: 1400px;
+  perspective: 1100px;
   perspective-origin: 50% 48%;
 }
 
@@ -56,12 +56,12 @@
       var(--spatial-bg-y, 0px),
       0
     )
-    scale(1.03);
+    scale(1.05);
 }
 
 .nudge-spatial[data-reduced-motion="true"] .spatial-env-backdrop,
 .nudge-spatial[data-parallax="false"] .spatial-env-backdrop {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .nudge-spatial .liquid-glass-clear {

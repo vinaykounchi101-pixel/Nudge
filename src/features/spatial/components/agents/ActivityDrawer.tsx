@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { examples, getExample } from "open-bot-avatar";
 import { GlassSurface } from "@/features/spatial/components/LiquidGlass";
 import { useAgentCrew } from "./AgentCrewProvider";
 import { BotAvatar } from "./BotAvatar";
@@ -67,6 +68,7 @@ export function ActivityDrawer() {
             </div>
           ) : (
             crew.activityLog.map((entry) => {
+              const def = getExample(entry.botShapeId) ?? examples[0]!;
               const badgeColor =
                 entry.status === "success"
                   ? "bg-emerald-400"
@@ -80,10 +82,11 @@ export function ActivityDrawer() {
                   className="flex items-start gap-2.5 rounded-2xl border border-white/14 bg-white/[0.07] px-3 py-2.5"
                 >
                   <BotAvatar
-                    shapeId={entry.botShapeId}
+                    definition={def}
                     color={entry.botColor}
                     size={28}
                     still
+                    label=""
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
