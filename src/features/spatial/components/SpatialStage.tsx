@@ -25,7 +25,6 @@ export function SpatialStage({
   children,
 }: SpatialStageProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const frameRef = useRef<number | null>(null);
 
   const activeParallax =
     tier === "spatial" && !reducedMotion && parallaxEnabled && depthScale > 0;
@@ -42,43 +41,77 @@ export function SpatialStage({
       return;
     }
 
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let velX = 0;
+    let velY = 0;
+    let rafId: number | null = null;
+
+    const stiffness = 0.14;
+    const damping = 0.78;
+    const maxDeg = 4.2 * Math.min(depthScale, 1.5);
+
+    const tick = () => {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      velX = (velX + dx * stiffness) * damping;
+      velY = (velY + dy * stiffness) * damping;
+      currentX += velX;
+      currentY += velY;
+
+      const rx = clampTilt(-currentY * maxDeg * 2, maxDeg);
+      const ry = clampTilt(currentX * maxDeg * 2, maxDeg);
+
+      el.style.setProperty("--spatial-rx", `${rx.toFixed(2)}deg`);
+      el.style.setProperty("--spatial-ry", `${ry.toFixed(2)}deg`);
+      el.style.setProperty(
+        "--spatial-gx",
+        `${((currentX + 0.5) * 100).toFixed(1)}%`,
+      );
+      el.style.setProperty(
+        "--spatial-gy",
+        `${((currentY + 0.5) * 100).toFixed(1)}%`,
+      );
+
+      if (
+        Math.abs(dx) > 0.0008 ||
+        Math.abs(dy) > 0.0008 ||
+        Math.abs(velX) > 0.0008 ||
+        Math.abs(velY) > 0.0008
+      ) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const schedule = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      if (frameRef.current !== null) {
-        cancelAnimationFrame(frameRef.current);
-      }
-      frameRef.current = requestAnimationFrame(() => {
-        const nx = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
-        const ny = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
-        const maxDeg = 3.6 * Math.min(depthScale, 1.5);
-        const rx = clampTilt(-ny * maxDeg * 2, maxDeg);
-        const ry = clampTilt(nx * maxDeg * 2, maxDeg);
-        el.style.setProperty("--spatial-rx", `${rx.toFixed(2)}deg`);
-        el.style.setProperty("--spatial-ry", `${ry.toFixed(2)}deg`);
-        el.style.setProperty(
-          "--spatial-gx",
-          `${((nx + 0.5) * 100).toFixed(1)}%`,
-        );
-        el.style.setProperty(
-          "--spatial-gy",
-          `${((ny + 0.5) * 100).toFixed(1)}%`,
-        );
-      });
+      targetX = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
+      targetY = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
+      schedule();
     };
 
     const handlePointerLeave = () => {
-      el.style.setProperty("--spatial-rx", "0deg");
-      el.style.setProperty("--spatial-ry", "0deg");
-      el.style.setProperty("--spatial-gx", "50%");
-      el.style.setProperty("--spatial-gy", "20%");
+      targetX = 0;
+      targetY = 0;
+      schedule();
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave);
 
     return () => {
-      if (frameRef.current !== null) {
-        cancelAnimationFrame(frameRef.current);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
       }
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerleave", handlePointerLeave);

@@ -30,7 +30,8 @@ export function DepthPlane({
   children,
 }: DepthPlaneProps) {
   const isSpatial = tier === "spatial" && !reducedMotion;
-  const zPx = isSpatial ? Math.round(DEPTH[layer] * depthScale) : 0;
+  const baseZ = DEPTH[layer] >= 0 ? DEPTH[layer] + 12 : DEPTH[layer];
+  const zPx = isSpatial ? Math.round(baseZ * depthScale) : 0;
   const rotY = isSpatial ? rotateYDeg : 0;
 
   return (

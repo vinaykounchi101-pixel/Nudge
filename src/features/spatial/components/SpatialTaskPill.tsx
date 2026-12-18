@@ -177,8 +177,8 @@ export function SpatialTaskPill({
   return (
     <div
       className={cn(
-        "group flex items-start gap-2 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 transition-all duration-150 hover:border-white/28 hover:bg-white/[0.11] sm:gap-2.5 sm:px-3.5",
-        task.completed && "opacity-65",
+        "group flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 transition-all duration-150 hover:border-white/28 hover:bg-white/[0.11]",
+        task.completed && "opacity-60",
       )}
     >
       <button
@@ -198,45 +198,32 @@ export function SpatialTaskPill({
             "flex h-5 w-5 items-center justify-center rounded-full border transition-colors duration-150",
             task.completed
               ? "border-sky-400 bg-sky-500 text-white shadow-[0_0_10px_rgba(56,189,248,0.45)]"
-              : "border-white/40 bg-black/25 text-transparent group-hover:border-sky-400/80",
+              : "border-white/40 bg-black/20 text-transparent group-hover:border-sky-400/80",
           )}
         >
           <Check className="h-3 w-3" aria-hidden="true" />
         </span>
       </button>
 
-      <div className="min-w-0 flex-1 pt-0.5">
-        <div className="flex items-center gap-2">
+      <div className="min-w-0 flex-1">
+        <p
+          className={cn(
+            "truncate text-[13.5px] leading-snug font-medium text-white",
+            task.completed && "line-through text-white/60",
+          )}
+        >
+          {task.title}
+        </p>
+
+        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
           <span
             className={cn(
-              "inline-block h-2 w-2 shrink-0 rounded-full",
+              "inline-block h-1.5 w-1.5 shrink-0 rounded-full",
               priorityMeta.dot,
             )}
             aria-hidden="true"
           />
-          <p
-            className={cn(
-              "min-w-0 flex-1 break-words text-[13.5px] leading-snug font-medium text-white",
-              task.completed && "line-through text-white/60",
-            )}
-          >
-            {task.title}
-          </p>
-        </div>
-
-        {task.description && (
-          <p className="mt-0.5 line-clamp-2 text-xs text-white/65">
-            {task.description}
-          </p>
-        )}
-
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span
-            className={cn(
-              "rounded-full border px-2 py-0.5 text-[10px] font-medium",
-              priorityMeta.badge,
-            )}
-          >
+          <span className="text-[10.5px] font-medium text-white/65">
             {priorityMeta.label}
           </span>
           {dueLabel && (
@@ -244,16 +231,21 @@ export function SpatialTaskPill({
               {dueLabel}
             </span>
           )}
+          {task.description && (
+            <span className="max-w-[160px] truncate text-[10.5px] text-white/50">
+              · {task.description}
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-0.5">
         <button
           type="button"
           onClick={startEdit}
           disabled={isBusy}
           aria-label={`Edit task "${task.title}"`}
-          className="glass-hit-target flex h-8 w-8 items-center justify-center rounded-full text-white/65 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="glass-hit-target flex h-8 w-8 items-center justify-center rounded-full text-white/55 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400"
         >
           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -262,7 +254,7 @@ export function SpatialTaskPill({
           onClick={() => onRequestDelete(task)}
           disabled={isBusy}
           aria-label={`Delete task "${task.title}"`}
-          className="glass-hit-target flex h-8 w-8 items-center justify-center rounded-full text-white/65 transition hover:bg-rose-500/25 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="glass-hit-target flex h-8 w-8 items-center justify-center rounded-full text-white/55 transition hover:bg-rose-500/25 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-sky-400"
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

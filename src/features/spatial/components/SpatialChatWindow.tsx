@@ -7,6 +7,7 @@ import {
   AlertCircle,
   BotOff,
   CheckCircle2,
+  MessageSquare,
   Mic,
   MicOff,
   Plus,
@@ -34,10 +35,12 @@ import {
 } from "@/features/agent/hooks/use-agent";
 import { useVoiceSession } from "@/features/agent/hooks/use-voice-session";
 import type { StoredMessageDto } from "@/features/agent/types/agent";
+import { DepthPlane } from "@/features/spatial/components/DepthPlane";
 import {
   GlassPill,
   GlassSurface,
 } from "@/features/spatial/components/LiquidGlass";
+import type { LayoutTier } from "@/features/spatial/lib/spatial-math";
 import { buildCanonicalVoiceResponse } from "@/lib/multilingual/canonical-response";
 import { cn } from "@/lib/utils";
 
@@ -124,7 +127,17 @@ function extractConfirmation(
   };
 }
 
-export function SpatialChatWindow() {
+interface SpatialChatWindowProps {
+  tier?: LayoutTier;
+  depthScale?: number;
+  reducedMotion?: boolean;
+}
+
+export function SpatialChatWindow({
+  tier = "spatial",
+  depthScale = 1,
+  reducedMotion = false,
+}: SpatialChatWindowProps) {
   const queryClient = useQueryClient();
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -303,10 +316,10 @@ export function SpatialChatWindow() {
   };
 
   return (
-    <div className="flex h-full min-h-[420px] flex-col gap-3">
+    <div className="relative flex h-full min-h-[420px] flex-col">
       <GlassSurface
         variant="deep"
-        className="flex min-h-0 flex-1 flex-col p-4 sm:p-5"
+        className="flex min-h-0 flex-1 flex-col rounded-[28px] p-4 pb-10 sm:p-5 sm:pb-11"
       >
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div className="flex items-center gap-2">
@@ -371,23 +384,26 @@ export function SpatialChatWindow() {
             className="min-h-0 flex-1 space-y-3 overflow-y-auto py-3 pr-1"
           >
             {messages.length === 0 ? (
-              <div className="flex h-full flex-col justify-between gap-4 py-3">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <p className="text-xs font-medium text-white/90">
-                    How can I help with your tasks?
+              <div className="flex h-full flex-col items-center justify-center gap-4 px-2 py-6 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] text-sky-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
+                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="max-w-[260px] space-y-1">
+                  <p className="text-sm font-semibold text-white">
+                    Ask me to manage your tasks
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-white/60">
+                  <p className="text-[11px] leading-relaxed text-white/60">
                     Create, search, update, or complete tasks naturally.
-                    Destructive actions always pause for your confirmation.
+                    Destructive actions pause for confirmation.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex max-w-[320px] flex-wrap justify-center gap-1.5">
                   {SUGGESTED_PROMPTS.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       onClick={() => handleSubmitText(prompt)}
-                      className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-left text-[11px] text-white/85 transition-colors duration-150 hover:border-white/25 hover:bg-white/[0.14]"
+                      className="rounded-full border border-white/15 bg-white/[0.07] px-3 py-1.5 text-[11px] text-white/85 transition-colors duration-150 hover:border-white/28 hover:bg-white/[0.15]"
                     >
                       {prompt}
                     </button>
@@ -557,62 +573,70 @@ export function SpatialChatWindow() {
         )}
       </GlassSurface>
 
-      <form onSubmit={handleFormSubmit}>
-        <GlassPill
-          variant="clear"
-          className="flex items-center gap-1.5 px-3 py-1.5"
-        >
-          <button
-            type="button"
-            disabled={!agentEnabled}
-            aria-label={
-              voice.isListening ? "Stop voice input" : "Start voice input"
-            }
-            onClick={() => {
-              if (voice.isListening) {
-                voice.stopListening();
-              } else {
-                void voice.startListening();
+      <DepthPlane
+        layer="dock"
+        depthScale={depthScale}
+        tier={tier}
+        reducedMotion={reducedMotion}
+        className="relative z-20 mx-3 -mt-6"
+      >
+        <form onSubmit={handleFormSubmit}>
+          <GlassPill
+            variant="clear"
+            className="flex items-center gap-1.5 px-3 py-1.5 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.65),0_10px_28px_-12px_var(--spatial-accent-warm)]"
+          >
+            <button
+              type="button"
+              disabled={!agentEnabled}
+              aria-label={
+                voice.isListening ? "Stop voice input" : "Start voice input"
               }
-            }}
-            className={cn(
-              "glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition",
-              voice.isListening
-                ? "bg-rose-500 text-white"
-                : "text-white/75 hover:bg-white/15 hover:text-white",
-            )}
-          >
-            {voice.isListening ? (
-              <MicOff className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Mic className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
+              onClick={() => {
+                if (voice.isListening) {
+                  voice.stopListening();
+                } else {
+                  void voice.startListening();
+                }
+              }}
+              className={cn(
+                "glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition",
+                voice.isListening
+                  ? "bg-rose-500 text-white"
+                  : "text-white/75 hover:bg-white/15 hover:text-white",
+              )}
+            >
+              {voice.isListening ? (
+                <MicOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Mic className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
 
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={!agentEnabled || isBusy}
-            aria-label="Message Nudge Assistant"
-            placeholder={
-              agentEnabled
-                ? "Ask Nudge Assistant..."
-                : "Enable agent to send messages"
-            }
-            className="min-w-0 flex-1 bg-transparent px-1.5 py-1.5 text-xs text-white placeholder:text-white/45 focus:outline-none"
-          />
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              disabled={!agentEnabled || isBusy}
+              aria-label="Message Nudge Assistant"
+              placeholder={
+                agentEnabled
+                  ? "Ask Nudge Assistant..."
+                  : "Enable agent to send messages"
+              }
+              className="min-w-0 flex-1 bg-transparent px-1.5 py-1.5 text-xs text-white placeholder:text-white/50 focus:outline-none"
+            />
 
-          <button
-            type="submit"
-            disabled={!agentEnabled || isBusy || !input.trim()}
-            aria-label="Send message"
-            className="glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-45"
-          >
-            <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </GlassPill>
-      </form>
+            <button
+              type="submit"
+              disabled={!agentEnabled || isBusy || !input.trim()}
+              aria-label="Send message"
+              className="glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white shadow-[0_2px_10px_rgba(29,155,240,0.45)] transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/35 disabled:shadow-none"
+            >
+              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </GlassPill>
+        </form>
+      </DepthPlane>
     </div>
   );
 }

@@ -1,8 +1,8 @@
-<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="14.10726">
-<testsuite name="spatial.spec.ts" timestamp="2026-12-18T10:47:45.266Z" hostname="chromium" tests="2" failures="0" skipped="0" time="9.402" errors="0">
-<testcase name="Spatial Nudge E2E &amp; Responsive Verification › preserves Classic /, supports /classic, and syncs tasks between /spatial and /" classname="spatial.spec.ts" time="4.058">
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="20.95032">
+<testsuite name="spatial.spec.ts" timestamp="2026-12-18T11:28:24.373Z" hostname="chromium" tests="2" failures="0" skipped="0" time="15.892" errors="0">
+<testcase name="Spatial Nudge E2E &amp; Responsive Verification › preserves Classic /, supports /classic, and syncs tasks between /spatial and /" classname="spatial.spec.ts" time="10.165">
 </testcase>
-<testcase name="Spatial Nudge E2E &amp; Responsive Verification › renders /spatial with zero horizontal overflow across all 6 viewports + reduced-motion" classname="spatial.spec.ts" time="5.344">
+<testcase name="Spatial Nudge E2E &amp; Responsive Verification › renders /spatial with zero horizontal overflow across all 6 viewports + reduced-motion" classname="spatial.spec.ts" time="5.727">
 </testcase>
 </testsuite>
 </testsuites>

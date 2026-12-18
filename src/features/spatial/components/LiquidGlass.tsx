@@ -62,6 +62,24 @@ export function GlassPill({
   );
 }
 
+export function GlassDock({
+  className,
+  children,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn(
+        "liquid-glass-dock flex items-center justify-around rounded-full text-white",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
+
 interface GlassButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: GlassVariant;
   active?: boolean;

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { DepthPlane } from "@/features/spatial/components/DepthPlane";
 import { EnvironmentLayer } from "@/features/spatial/components/EnvironmentLayer";
 import {
+  GlassPill,
   GlassSegmented,
   type SegmentedOption,
 } from "@/features/spatial/components/LiquidGlass";
@@ -42,95 +43,104 @@ export function SpatialWorkspace() {
     >
       <EnvironmentLayer room={settings.room} />
 
-      <div className="mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col px-3 py-3 sm:px-6 sm:py-5">
-        <header className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-2xl bg-sky-500/25 text-sm font-bold text-sky-200 ring-1 ring-sky-400/40">
-              N
-            </span>
-            <div>
-              <h1 className="text-sm font-semibold tracking-tight text-white sm:text-base">
-                Nudge Spatial
-              </h1>
-              <p className="hidden text-[11px] text-white/60 sm:block">
-                Capture · Clarify · Plan · Do · Review
-              </p>
-            </div>
+      {/* Floating top-left restrained brand pill (no dashboard header bar) */}
+      <div className="fixed top-3 left-3 z-40 sm:top-4 sm:left-5">
+        <GlassPill
+          variant="clear"
+          className="inline-flex items-center gap-2 px-3 py-1.5"
+        >
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/30 text-[11px] font-bold text-sky-200">
+            N
+          </span>
+          <h1 className="text-xs font-semibold tracking-tight text-white">
+            Nudge Spatial
+          </h1>
+        </GlassPill>
+      </div>
+
+      {/* Floating top-right spatial HUD */}
+      <div className="fixed top-3 right-3 z-40 sm:top-4 sm:right-5">
+        <SpatialHudBar
+          settings={settings}
+          onUpdateSettings={updateSettings}
+          tier={tier}
+          reducedMotion={reducedMotion}
+        />
+      </div>
+
+      <main className="mx-auto flex min-h-dvh w-full max-w-[1360px] flex-col justify-center px-3 pt-16 pb-4 sm:px-6 sm:pt-16 sm:pb-6">
+        {isSpatial ? (
+          <div className="grid h-[min(680px,calc(100dvh-6.5rem))] grid-cols-[56px_minmax(0,1.22fr)_minmax(340px,0.98fr)] items-stretch gap-5">
+            <DepthPlane
+              layer="leftRail"
+              depthScale={settings.depthScale}
+              tier={tier}
+              reducedMotion={reducedMotion}
+              className="flex items-center justify-center"
+            >
+              <MenuRail
+                activeView={activeView}
+                onSelectView={setActiveView}
+                variant="rail"
+              />
+            </DepthPlane>
+
+            <DepthPlane
+              layer="window"
+              depthScale={settings.depthScale}
+              tier={tier}
+              reducedMotion={reducedMotion}
+              className="min-h-0"
+            >
+              <SpatialTaskPanel activeView={activeView} />
+            </DepthPlane>
+
+            <DepthPlane
+              layer="messages"
+              depthScale={settings.depthScale}
+              tier={tier}
+              reducedMotion={reducedMotion}
+              rotateYDeg={-8}
+              className="min-h-0 pb-3"
+            >
+              <SpatialChatWindow
+                tier={tier}
+                depthScale={settings.depthScale}
+                reducedMotion={reducedMotion}
+              />
+            </DepthPlane>
           </div>
-
-          <SpatialHudBar
-            settings={settings}
-            onUpdateSettings={updateSettings}
-            tier={tier}
-            reducedMotion={reducedMotion}
-          />
-        </header>
-
-        {!isSpatial && (
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <MenuRail
-              activeView={activeView}
-              onSelectView={setActiveView}
-              orientation="horizontal"
-            />
-            <GlassSegmented
-              options={MOBILE_PANE_OPTIONS}
-              value={mobilePane}
-              onChange={setMobilePane}
-              ariaLabel="Switch between Tasks and Assistant"
-            />
-          </div>
-        )}
-
-        <main className="flex min-h-0 flex-1 flex-col">
-          {isSpatial ? (
-            <div className="grid h-[calc(100dvh-6.25rem)] grid-cols-[84px_minmax(0,1.25fr)_minmax(320px,0.95fr)] items-stretch gap-4">
-              <DepthPlane
-                layer="leftRail"
-                depthScale={settings.depthScale}
-                tier={tier}
-                reducedMotion={reducedMotion}
-                className="flex items-center"
-              >
-                <MenuRail
-                  activeView={activeView}
-                  onSelectView={setActiveView}
-                  orientation="vertical"
-                />
-              </DepthPlane>
-
-              <DepthPlane
-                layer="window"
-                depthScale={settings.depthScale}
-                tier={tier}
-                reducedMotion={reducedMotion}
-                className="min-h-0"
-              >
-                <SpatialTaskPanel activeView={activeView} />
-              </DepthPlane>
-
-              <DepthPlane
-                layer="messages"
-                depthScale={settings.depthScale}
-                tier={tier}
-                reducedMotion={reducedMotion}
-                rotateYDeg={-4}
-                className="min-h-0"
-              >
-                <SpatialChatWindow />
-              </DepthPlane>
+        ) : (
+          <div className="flex min-h-0 flex-1 flex-col gap-3 pb-20">
+            <div className="flex justify-center">
+              <GlassSegmented
+                options={MOBILE_PANE_OPTIONS}
+                value={mobilePane}
+                onChange={setMobilePane}
+                ariaLabel="Switch between Tasks and Assistant"
+              />
             </div>
-          ) : (
+
             <div className="flex min-h-0 flex-1 flex-col">
               {mobilePane === "tasks" ? (
                 <SpatialTaskPanel activeView={activeView} />
               ) : (
-                <SpatialChatWindow />
+                <SpatialChatWindow
+                  tier={tier}
+                  depthScale={settings.depthScale}
+                  reducedMotion={reducedMotion}
+                />
               )}
             </div>
-          )}
-        </main>
-      </div>
+
+            <MenuRail
+              activeView={activeView}
+              onSelectView={setActiveView}
+              variant="dock"
+            />
+          </div>
+        )}
+      </main>
     </SpatialStage>
   );
 }

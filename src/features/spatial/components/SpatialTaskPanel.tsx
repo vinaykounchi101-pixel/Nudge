@@ -159,56 +159,33 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
   return (
     <GlassSurface
       variant="frosted"
-      className="relative flex h-full min-h-[420px] flex-col p-4 sm:p-5"
+      className="relative flex h-full min-h-[420px] flex-col rounded-[28px] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <div>
+        <div className="flex items-baseline gap-2">
           <h2 className="text-lg font-semibold tracking-tight text-white">
             {VIEW_TITLES[activeView]}
           </h2>
-          <p className="text-xs text-white/60">
+          <span className="text-xs text-white/55">
             {tasksQuery.isLoading
-              ? "Syncing tasks..."
-              : `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`}
-          </p>
+              ? "Syncing..."
+              : `· ${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`}
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {activeView !== "completed" && (
-            <GlassSegmented
-              options={STATUS_OPTIONS}
-              value={statusOverride}
-              onChange={setStatusOverride}
-              ariaLabel="Filter tasks by status"
-            />
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              setFormError(null);
-              setShowAddForm((prev) => {
-                const next = !prev;
-                if (next && activeView === "today" && !newDueDate) {
-                  const now = new Date();
-                  const pad = (n: number) => String(n).padStart(2, "0");
-                  setNewDueDate(
-                    `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
-                  );
-                }
-                return next;
-              });
-            }}
-            className="glass-hit-target inline-flex items-center gap-1 rounded-full bg-sky-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm transition hover:bg-sky-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
-          >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Add task</span>
-          </button>
-        </div>
+        {activeView !== "completed" && (
+          <GlassSegmented
+            options={STATUS_OPTIONS}
+            value={statusOverride}
+            onChange={setStatusOverride}
+            ariaLabel="Filter tasks by status"
+          />
+        )}
       </div>
 
       <div className="relative mb-3">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-white/50"
+          className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-white/50"
           aria-hidden="true"
         />
         <input
@@ -216,8 +193,8 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           aria-label="Search spatial tasks"
-          placeholder="Search tasks by title or notes..."
-          className="w-full rounded-full border border-white/15 bg-black/25 py-2 pr-9 pl-9 text-xs text-white placeholder:text-white/45 focus-visible:outline-2 focus-visible:outline-sky-400"
+          placeholder="Search tasks, notes, or priority..."
+          className="w-full rounded-full border border-white/15 bg-white/[0.06] py-2 pr-9 pl-9 text-xs text-white placeholder:text-white/45 focus-visible:outline-2 focus-visible:outline-sky-400"
         />
         {searchInput && (
           <button
@@ -234,7 +211,7 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
       {showAddForm && (
         <form
           onSubmit={(e) => void handleCreateTask(e)}
-          className="mb-3 space-y-2.5 rounded-2xl border border-white/20 bg-white/10 p-3"
+          className="relative z-10 mb-3 space-y-2.5 rounded-2xl border border-white/20 bg-white/10 p-3"
         >
           <input
             type="text"
@@ -338,6 +315,29 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
           ))
         )}
       </div>
+
+      {!showAddForm && (
+        <div className="pt-3">
+          <button
+            type="button"
+            onClick={() => {
+              setFormError(null);
+              if (activeView === "today" && !newDueDate) {
+                const now = new Date();
+                const pad = (n: number) => String(n).padStart(2, "0");
+                setNewDueDate(
+                  `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+                );
+              }
+              setShowAddForm(true);
+            }}
+            className="glass-hit-target flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.08] py-2.5 text-xs font-medium text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-150 hover:border-white/30 hover:bg-white/[0.14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+          >
+            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Add task</span>
+          </button>
+        </div>
+      )}
 
       {deleteTarget && (
         <div

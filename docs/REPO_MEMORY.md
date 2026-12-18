@@ -41,4 +41,9 @@
   - Updated `speakWithBrowserFallback()` (`use-voice-session.ts`) to use `effectiveLanguage` and `ChatPanel.tsx` to reset `lastServerLanguageRef` per turn.
   - Verified `test` (24 files / 92 tests including `tests/unit/auto-language-voice.test.ts`), `test:evals` (2/2), `lint`, `typecheck`, `test:integration` (6 files / 10 tests on `nudge_test`), and `build`.
   - Live `gemini-2.5-flash-preview-tts` probe hit `HTTP 429` (`generate_content_free_tier_requests` limit: 10 req/day, retry ~12h21m). Report & alternative Marathi TTS comparison in `Nudge_Auto_Language_Marathi_Voice_Report/`.
+- **Vercel Readiness & Spatial Nudge `/spatial` (2026-12-18):**
+  - Added `export const maxDuration = 60;` to `/api/chat`, `/api/voice/transcribe`, and `/api/voice/synthesize` (`e96d49d`).
+  - Extracted `Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2.zip` locally (excluded from `eslint.config.mjs`, `tsconfig.json`, and Git) and implemented isolated `/spatial` + `/classic` routes (`404aa88`, refined in working tree).
+  - Key technical finding: inside Chromium `preserve-3d` tilting rigs (`SpatialStage`), `z: 0` `DepthPlane`s can lose hit-testing; offsetting `DEPTH[layer] >= 0` by `+12px` in `DepthPlane.tsx` keeps all interactive panels cleanly clickable during 3D parallax.
+  - Verified `lint`, `typecheck`, `test` (26 files, 96/96), `build`, and `tests/e2e/spatial.spec.ts` (2/2 on `nudge_test`).
 - **Next:** Awaiting `gemini-2.5-flash-preview-tts` quota reset (or PO approval for Sarvam AI / Google Cloud TTS / Azure Speech) for live Chrome speaker audition, PO acceptance for Phase 3, and discovery sign-off (`P9-D03`) for Phase 9.

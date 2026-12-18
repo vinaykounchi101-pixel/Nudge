@@ -1,6 +1,6 @@
 # Nudge — Technical Reference
 
-**Last Updated:** 2026-12-17  
+**Last Updated:** 2026-12-18  
 **Framework:** Next.js `15.5.29` (App Router) + React `19.3.1` + TypeScript `5.9.3` (strict, `noUncheckedIndexedAccess`)  
 **Styling:** Tailwind CSS `4.3.5` + shadcn/ui (`components.json`)  
 **AI SDK:** `ai` `7.1.7` + `@ai-sdk/google` `4.0.141` + `@ai-sdk/react` `4.0.203`
@@ -42,8 +42,14 @@ Enforced via `eslint.config.mjs` (`no-restricted-imports`):
 - **Speech Formatting & Canonical Response (`src/lib/multilingual/speech-formatter.ts`, `canonical-response.ts`):** `VoiceService.synthesize()` formats spoken output (stripping UUIDs/markdown/status labels, protecting ISO dates, localizing numbers/times/currency). `resolveResponseLanguage()` prioritizes explicit user selection (`!== "auto"`) and in `auto` mode resolves from the completed Agent response (`writtenText`), using `queryLanguage` only for non-alphabetic replies or same-family Latin-script disambiguation (`hi-IN` ↔ `hinglish`, `mr-IN` ↔ `minglish`).
 - **Voice UI & Playback (`useVoiceSession`, `VoiceControls`, `SettingsModal`, `ChatPanel`):** Supports `Play/Replay`, `Pause`, `Resume`, `Stop` (`AbortController` + `playbackGenRef`), `Volume 0–100%` (`localStorage`), `minglish` language option, honest `VoiceAccent` (`en-IN` active; `en-US`/`en-GB`/`en-AU` disabled on Gemini), `MediaRecorder` fallback on `no-speech`/`aborted`, `effectiveLanguage` in `speakWithBrowserFallback()`, conversation-switch `stopAudio()`, `lastServerLanguageRef` per-turn reset, and a 20-entry synthesis cache keyed by `${language}::${voiceStyle}::${accent}::${text}`.
 
+## Spatial Nudge Frontend (`/spatial`, `/classic`)
+- **Isolated Route & Scoped Styles (`src/app/spatial/`, `src/features/spatial/styles/spatial.css`):** All spatial tokens, Liquid Glass materials (`.liquid-glass-{clear,frosted,deep,tinted,dock}`), `::before` specular sheen (`--spatial-gx/--spatial-gy`), and `prefers-reduced-motion` / `prefers-reduced-transparency` fallbacks are scoped strictly under `.nudge-spatial`. `/classic` aliases `<HybridWorkspace />` while `/` remains unchanged.
+- **3D Rig & Shared Backend (`SpatialStage`, `DepthPlane`, `SpatialTaskPanel`, `SpatialChatWindow`):** Spring-damped `requestAnimationFrame` parallax, `+12px` base Z-offset on non-negative `DepthPlane` layers for Chromium `preserve-3d` hit-testing, `MenuRail` (desktop icon rail + mobile/tablet `GlassDock`), and full TanStack Query + `/api/chat` + `pending_actions` + `useVoiceSession` integration.
+- **Vercel Serverless Timeout Config:** `export const maxDuration = 60;` configured on `/api/chat`, `/api/voice/transcribe`, and `/api/voice/synthesize`.
+
 ## Verified Quality Gates (2026-12-18)
 - `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`: **PASS**
-- `npm.cmd run test`: **PASS** (24 files, 92 tests)
+- `npm.cmd run test`: **PASS** (26 files, 96 tests)
+- `npx.cmd playwright test tests/e2e/spatial.spec.ts`: **PASS** (2/2 on `nudge_test` across 6 viewports + reduced-motion)
 - `npm.cmd run test:evals`: **PASS** (2 files / 2 suites)
 - `npm.cmd run test:integration`: **PASS** (6 files, 10 tests against `nudge_test`)

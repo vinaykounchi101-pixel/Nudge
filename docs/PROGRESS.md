@@ -67,6 +67,12 @@
   - Updated `speakWithBrowserFallback()` (`src/features/agent/hooks/use-voice-session.ts`) to use `effectiveLanguage` instead of `"auto"`.
   - Added `tests/unit/auto-language-voice.test.ts` (6 tests covering all 10 Stage 7 assertions). Verified `test` (24 files, 92 tests), `test:evals` (2/2), `lint`, `typecheck`, `test:integration` (6 files, 10 tests on `nudge_test`), and `build`.
   - Documented root cause, `gemini-2.5-flash-preview-tts` `HTTP 429` (10 req/day Free Tier limit) blocker, and Marathi TTS provider comparison in `Nudge_Auto_Language_Marathi_Voice_Report/`.
+- **2026-12-18 (Afternoon/Evening):** Completed **Vercel Deployment Readiness** and **Spatial Nudge (`/spatial`) Liquid Glass Frontend**:
+  - Added `export const maxDuration = 60;` to `/api/chat`, `/api/voice/transcribe`, and `/api/voice/synthesize` (`e96d49d`).
+  - Extracted `Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2.zip` into `docs/Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2/` and completed Stages A–E (`docs/spatial/INTEGRATION_AUDIT.md`, `IMPLEMENTATION_PLAN.md`, `IMPLEMENTATION_REPORT.md`).
+  - Implemented isolated `/spatial` route (`src/app/spatial/`, `src/features/spatial/`) and `/classic` alias (`src/app/classic/page.tsx`) with restrained `Spatial` link in `TopBar`, strictly preserving Classic `/` and sharing all Nudge APIs, services, auth, agent conversations, confirmations, and PostgreSQL database.
+  - Transformed `/spatial` into a frameless Spatial Liquid Glass experience (natural `quiet-studio` room lighting, `::before` dynamic specular sheen, spring-damped `SpatialStage` RAF physics, `rotateY(-8deg)` `SpatialChatWindow` with detached `z: +72` `ChatComposer`, icon-only `MenuRail`, mobile/tablet `GlassDock`, `rounded-full` task pills, and `DepthPlane` `+12px` Z-offset for Chromium `preserve-3d` hit-testing).
+  - Verified with `lint`, `typecheck`, `test` (26 files, 96/96 tests), `build`, and `tests/e2e/spatial.spec.ts` (2/2 on `nudge_test` across 6 viewports + `prefers-reduced-motion`).
 
 ## Remaining / Next
 1. Product Owner sign-off to close **Phase 3** and live Gemini speaker audition once `gemini-2.5-flash-preview-tts` quota resets (or approve an alternative Marathi TTS provider such as Sarvam AI / Google Cloud TTS / Azure Speech).
