@@ -99,21 +99,75 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
       expect(overflow, `Overflow detected on ${vp.name}`).toBe(false);
 
       if (vp.name === "desktop-1440x900") {
-        // Verify immediate pointer-responsive parallax AND zero cursor-following spotlight
-        await page.mouse.move(220, 180);
-        await page.mouse.move(1180, 720);
+        // Verify compact floating horizontal navigation dock (no vertical rail)
+        await expect(page.getByTestId("spatial-nav-dock")).toBeVisible();
+        await expect(page.getByRole("button", { name: "Today" })).toBeVisible();
+        await expect(
+          page.getByRole("button", { name: "Upcoming" }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole("button", { name: "All Tasks" }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole("button", { name: "Completed" }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole("button", { name: "High Priority" }),
+        ).toBeVisible();
+
+        // Profile direct rAF pointer parallax & verify zero cursor spotlight
+        await page.evaluate(() => {
+          (
+            window as unknown as { __frameDeltas: number[] }
+          ).__frameDeltas = [];
+          let last = performance.now();
+          const sample = (now: number) => {
+            const deltas = (
+              window as unknown as { __frameDeltas: number[] }
+            ).__frameDeltas;
+            if (deltas.length < 30) {
+              deltas.push(now - last);
+              last = now;
+              requestAnimationFrame(sample);
+            }
+          };
+          requestAnimationFrame(sample);
+        });
+        await page.mouse.move(220, 180, { steps: 10 });
+        await page.mouse.move(1180, 720, { steps: 14 });
+        await page.waitForTimeout(120);
+
         const rigState = await page.evaluate(() => {
           const root = document.querySelector(".nudge-spatial");
-          const rig = document.querySelector(".spatial-stage-rig");
-          const rootStyle = root?.getAttribute("style") ?? "";
-          const rigTransform = rig ? getComputedStyle(rig).transform : "none";
-          return { rootStyle, rigTransform };
+          const plane = document.querySelector<HTMLElement>(
+            "[data-depth-plane='true']",
+          );
+          const backdrop = document.querySelector<HTMLElement>(
+            ".spatial-env-backdrop",
+          );
+          const deltas =
+            (window as unknown as { __frameDeltas?: number[] })
+              .__frameDeltas ?? [];
+          const sorted = [...deltas].sort((a, b) => a - b);
+          const medianFrameMs =
+            sorted.length > 0 ? sorted[Math.floor(sorted.length / 2)]! : 0;
+          return {
+            rootStyle: root?.getAttribute("style") ?? "",
+            planeTransform: plane?.style.transform ?? "",
+            backdropTransform: backdrop?.style.transform ?? "",
+            medianFrameMs,
+            sampleCount: sorted.length,
+          };
         });
         expect(rigState.rootStyle).not.toContain("--spatial-gx");
         expect(rigState.rootStyle).not.toContain("--spatial-gy");
-        expect(rigState.rootStyle).toContain("--spatial-rx");
-        expect(rigState.rootStyle).toContain("--spatial-ry");
-        expect(rigState.rigTransform).not.toBe("none");
+        expect(rigState.rootStyle).not.toContain("--spatial-rx");
+        expect(rigState.planeTransform).toContain("translate3d(");
+        expect(rigState.backdropTransform).toContain("translate3d(");
+        expect(rigState.sampleCount).toBeGreaterThan(0);
+        console.log(
+          `[Parallax Profile 1440x900] samples=${rigState.sampleCount} medianFrameMs=${rigState.medianFrameMs.toFixed(2)}`,
+        );
 
         // Verify Agent Crew defaults + Create Agent + 3-slot limit + Popover + Activity
         await expect(page.getByTestId("agent-bot-bot-nova")).toBeVisible();

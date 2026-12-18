@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SpatialWorkspace } from "@/features/spatial";
 
 const mockUseTasksQuery = vi.fn();
@@ -60,6 +60,10 @@ function renderWithQuery(ui: ReactNode) {
 }
 
 describe("SpatialWorkspace", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   beforeEach(() => {
     Object.defineProperty(window, "matchMedia", {
       writable: true,

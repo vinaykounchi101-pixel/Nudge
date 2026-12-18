@@ -33,15 +33,22 @@ export function DepthPlane({
   const baseZ = DEPTH[layer] >= 0 ? DEPTH[layer] + 12 : DEPTH[layer];
   const zPx = isSpatial ? Math.round(baseZ * depthScale) : 0;
   const rotY = isSpatial ? rotateYDeg : 0;
+  const parallaxFactor = isSpatial
+    ? Number(Math.max(0.35, zPx / 48).toFixed(2))
+    : 0;
 
   return (
     <div
+      data-depth-plane={isSpatial ? "true" : undefined}
+      data-depth-factor={isSpatial ? String(parallaxFactor) : undefined}
+      data-base-z={isSpatial ? String(zPx) : undefined}
+      data-rotate-y={isSpatial && rotY !== 0 ? String(rotY) : undefined}
       className={cn(className)}
       style={{
         ...style,
         transform:
           isSpatial && (zPx !== 0 || rotY !== 0)
-            ? `translateZ(${zPx}px) rotateY(${rotY}deg)`
+            ? `translate3d(0px, 0px, ${zPx}px)${rotY !== 0 ? ` rotateY(${rotY}deg)` : ""}`
             : undefined,
         transformStyle: isSpatial ? "preserve-3d" : undefined,
       }}

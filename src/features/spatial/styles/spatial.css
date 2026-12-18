@@ -8,16 +8,12 @@
   --spatial-text-primary: rgba(255, 255, 255, 0.96);
   --spatial-text-secondary: rgba(255, 255, 255, 0.72);
   --spatial-text-tertiary: rgba(255, 255, 255, 0.52);
-  --spatial-glass-blur: 28px;
-  --spatial-glass-saturate: 185%;
+  --spatial-glass-blur: 18px;
+  --spatial-glass-saturate: 175%;
   --spatial-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --spatial-glass-shadow:
     0 24px 60px -12px rgba(0, 0, 0, 0.52),
     0 4px 16px -4px rgba(0, 0, 0, 0.24);
-  --spatial-rx: 0deg;
-  --spatial-ry: 0deg;
-  --spatial-bg-x: 0px;
-  --spatial-bg-y: 0px;
 
   background-color: var(--spatial-bg-canvas);
   color: var(--spatial-text-primary);
@@ -28,40 +24,42 @@
 }
 
 .nudge-spatial[data-tier="tablet"] {
-  --spatial-glass-blur: 22px;
+  --spatial-glass-blur: 16px;
 }
 
 .nudge-spatial[data-tier="mobile"] {
-  --spatial-glass-blur: 18px;
+  --spatial-glass-blur: 14px;
 }
 
 .nudge-spatial .spatial-stage-viewport {
-  perspective: 1100px;
+  perspective: 1200px;
   perspective-origin: 50% 48%;
 }
 
 .nudge-spatial .spatial-stage-rig {
   transform-style: preserve-3d;
-  transform: rotateX(var(--spatial-rx, 0deg)) rotateY(var(--spatial-ry, 0deg));
+  contain: layout style;
+}
+
+.nudge-spatial[data-parallax="true"] [data-depth-plane="true"],
+.nudge-spatial[data-parallax="true"] .spatial-env-backdrop {
+  will-change: transform;
 }
 
 .nudge-spatial[data-reduced-motion="true"] .spatial-stage-rig,
 .nudge-spatial[data-parallax="false"] .spatial-stage-rig {
-  transform: none;
+  transform: none !important;
+  will-change: auto;
 }
 
 .nudge-spatial .spatial-env-backdrop {
-  transform: translate3d(
-      var(--spatial-bg-x, 0px),
-      var(--spatial-bg-y, 0px),
-      0
-    )
-    scale(1.05);
+  transform: translate3d(0px, 0px, 0) scale(1.05);
 }
 
 .nudge-spatial[data-reduced-motion="true"] .spatial-env-backdrop,
 .nudge-spatial[data-parallax="false"] .spatial-env-backdrop {
-  transform: scale(1.05);
+  transform: translate3d(0px, 0px, 0) scale(1.05) !important;
+  will-change: auto;
 }
 
 .nudge-spatial .liquid-glass-clear {

@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import {
-  clampTilt,
-  type LayoutTier,
-} from "@/features/spatial/lib/spatial-math";
+import type { LayoutTier } from "@/features/spatial/lib/spatial-math";
 import { cn } from "@/lib/utils";
 
 interface SpatialStageProps {
@@ -29,46 +26,84 @@ export function SpatialStage({
     tier === "spatial" && !reducedMotion && parallaxEnabled && depthScale > 0;
 
   useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
+    const root = rootRef.current;
+    if (!root) return;
 
-    const resetParallax = () => {
-      el.style.setProperty("--spatial-rx", "0deg");
-      el.style.setProperty("--spatial-ry", "0deg");
-      el.style.setProperty("--spatial-bg-x", "0px");
-      el.style.setProperty("--spatial-bg-y", "0px");
+    const backdrop = root.querySelector<HTMLElement>(".spatial-env-backdrop");
+    const planes = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-depth-plane='true']"),
+    ).map((el) => ({
+      el,
+      factor: Number(el.dataset.depthFactor ?? "0"),
+      baseZ: Number(el.dataset.baseZ ?? "0"),
+      rotY: Number(el.dataset.rotateY ?? "0"),
+    }));
+
+    const resetTransforms = () => {
+      if (backdrop) {
+        backdrop.style.transform = "translate3d(0px, 0px, 0) scale(1.05)";
+      }
+      for (const p of planes) {
+        const rot = p.rotY !== 0 ? ` rotateY(${p.rotY}deg)` : "";
+        p.el.style.transform = `translate3d(0px, 0px, ${p.baseZ}px)${rot}`;
+      }
     };
 
     if (!activeParallax) {
-      resetParallax();
+      resetTransforms();
       return;
     }
 
-    const maxDeg = 3.8 * Math.min(depthScale, 1.5);
-    const maxBgShiftPx = 18 * Math.min(depthScale, 1.5);
+    const maxBgShiftPx = 14 * Math.min(depthScale, 1.5);
+    const maxPlaneShiftPx = 10 * Math.min(depthScale, 1.5);
+
+    let pendingNx = 0;
+    let pendingNy = 0;
+    let rafId: number | null = null;
+
+    const applyFrame = () => {
+      rafId = null;
+      const bgX = -pendingNx * 2 * maxBgShiftPx;
+      const bgY = -pendingNy * 2 * maxBgShiftPx;
+
+      if (backdrop) {
+        backdrop.style.transform = `translate3d(${bgX.toFixed(1)}px, ${bgY.toFixed(1)}px, 0) scale(1.05)`;
+      }
+
+      for (const p of planes) {
+        const px = pendingNx * 2 * maxPlaneShiftPx * p.factor;
+        const py = pendingNy * 2 * maxPlaneShiftPx * p.factor;
+        const rot = p.rotY !== 0 ? ` rotateY(${p.rotY}deg)` : "";
+        p.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, ${p.baseZ}px)${rot}`;
+      }
+    };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType && event.pointerType !== "mouse") return;
-      const nx = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
-      const ny = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
+      pendingNx = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
+      pendingNy = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(applyFrame);
+      }
+    };
 
-      const rx = clampTilt(-ny * maxDeg * 2, maxDeg);
-      const ry = clampTilt(nx * maxDeg * 2, maxDeg);
-      const bgX = -nx * 2 * maxBgShiftPx;
-      const bgY = -ny * 2 * maxBgShiftPx;
-
-      el.style.setProperty("--spatial-rx", `${rx.toFixed(2)}deg`);
-      el.style.setProperty("--spatial-ry", `${ry.toFixed(2)}deg`);
-      el.style.setProperty("--spatial-bg-x", `${bgX.toFixed(1)}px`);
-      el.style.setProperty("--spatial-bg-y", `${bgY.toFixed(1)}px`);
+    const handlePointerLeave = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      resetTransforms();
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("pointerleave", resetParallax);
+    window.addEventListener("pointerleave", handlePointerLeave);
 
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerleave", resetParallax);
+      window.removeEventListener("pointerleave", handlePointerLeave);
     };
   }, [activeParallax, depthScale]);
 

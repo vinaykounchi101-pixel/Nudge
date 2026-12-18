@@ -79,26 +79,12 @@ export function SpatialWorkspace() {
       <main
         className={
           isSpatial
-            ? "mx-auto flex min-h-dvh w-full max-w-[1340px] flex-col justify-center px-4 pt-16 pb-5 sm:px-6"
+            ? "mx-auto flex min-h-dvh w-full max-w-[1260px] flex-col justify-center px-5 pt-14 pb-20 sm:px-8"
             : "mx-auto flex h-dvh w-full max-w-[760px] flex-col px-3 pt-16 pb-4 sm:px-6 sm:pt-18 sm:pb-6"
         }
       >
         {isSpatial ? (
-          <div className="grid h-[min(700px,calc(100dvh-6rem))] grid-cols-[54px_minmax(0,0.96fr)_minmax(400px,1.04fr)] items-stretch gap-6">
-            <DepthPlane
-              layer="leftRail"
-              depthScale={settings.depthScale}
-              tier={tier}
-              reducedMotion={reducedMotion}
-              className="flex items-center justify-center"
-            >
-              <MenuRail
-                activeView={activeView}
-                onSelectView={setActiveView}
-                variant="rail"
-              />
-            </DepthPlane>
-
+          <div className="grid h-[min(680px,calc(100dvh-8.25rem))] grid-cols-[minmax(0,0.96fr)_minmax(400px,1.04fr)] items-stretch gap-6">
             <DepthPlane
               layer="window"
               depthScale={settings.depthScale}
@@ -114,7 +100,7 @@ export function SpatialWorkspace() {
               depthScale={settings.depthScale}
               tier={tier}
               reducedMotion={reducedMotion}
-              rotateYDeg={-8}
+              rotateYDeg={-7}
               className="flex min-h-0 flex-col pb-3"
             >
               <SpatialChatWindow
@@ -146,15 +132,10 @@ export function SpatialWorkspace() {
                 />
               )}
             </div>
-
-            <MenuRail
-              activeView={activeView}
-              onSelectView={setActiveView}
-              variant="dock"
-            />
           </div>
         )}
       </main>
+      <MenuRail activeView={activeView} onSelectView={setActiveView} />
     </SpatialStage>
     <AgentCrewLayer />
     </AgentCrewProvider>
