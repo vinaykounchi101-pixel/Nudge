@@ -46,4 +46,9 @@
   - Extracted `Nudge_Spatial_Liquid_Glass_Antigravity_Handoff_v2.zip` locally (excluded from `eslint.config.mjs`, `tsconfig.json`, and Git) and implemented isolated `/spatial` + `/classic` routes (`404aa88`, refined in working tree).
   - Key technical finding: inside Chromium `preserve-3d` tilting rigs (`SpatialStage`), `z: 0` `DepthPlane`s can lose hit-testing; offsetting `DEPTH[layer] >= 0` by `+12px` in `DepthPlane.tsx` keeps all interactive panels cleanly clickable during 3D parallax.
   - Verified `lint`, `typecheck`, `test` (26 files, 96/96), `build`, and `tests/e2e/spatial.spec.ts` (2/2 on `nudge_test`).
+- **Spatial Refinements, Agent Crew (`open-bot-avatar@0.5.2`) & GPU Parallax (2026-12-18 Night):**
+  - Removed cursor-following spotlight (`--spatial-gx`/`--spatial-gy`) and spring inertia; kept static overhead glass sheen (`73679b4`).
+  - Installed `open-bot-avatar@0.5.2` and integrated 3-slot **Agent Crew** (`Nova` + `Bolt` + `+ Create agent`) with `CreateAgentSheet`, `AgentPopover`, `ActivityDrawer`, `AgentCrewLayer` (rendered outside `<SpatialStage>`'s `preserve-3d` rig so `position: fixed` overlays stay viewport-anchored), and truthful `/api/chat` tool-call activity tracking (`11b47a5`, `a21e034`).
+  - Replaced the vertical left rail with a centered horizontal floating `GlassDock` (`MenuRail`), and refactored `SpatialStage` + `DepthPlane` to single-`rAF` coalesced per-plane `translate3d` transforms (avoiding `preserve-3d` parent rotation re-blurring on every pointer event) (`dc43979`).
+  - Verified `lint`, `typecheck`, `test` (26 files, 100/100), `build`, and `tests/e2e/spatial.spec.ts` (2/2 on `nudge_test`).
 - **Next:** Awaiting `gemini-2.5-flash-preview-tts` quota reset (or PO approval for Sarvam AI / Google Cloud TTS / Azure Speech) for live Chrome speaker audition, PO acceptance for Phase 3, and discovery sign-off (`P9-D03`) for Phase 9.
