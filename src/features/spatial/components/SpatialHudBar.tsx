@@ -96,34 +96,6 @@ export function SpatialHudBar({
               className="w-full accent-sky-400"
             />
           </div>
-
-          <div className="flex items-center justify-between pt-1">
-            <span className="text-[11px] font-medium text-white/70">
-              Pointer Parallax
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={settings.parallaxEnabled && !reducedMotion}
-              disabled={reducedMotion}
-              onClick={() =>
-                onUpdateSettings({
-                  parallaxEnabled: !settings.parallaxEnabled,
-                })
-              }
-              className={`glass-hit-target rounded-full px-3 py-1 text-[11px] font-medium transition ${
-                settings.parallaxEnabled && !reducedMotion
-                  ? "bg-sky-500/35 text-white"
-                  : "bg-white/10 text-white/60"
-              }`}
-            >
-              {reducedMotion
-                ? "Reduced Motion"
-                : settings.parallaxEnabled
-                  ? "On"
-                  : "Off"}
-            </button>
-          </div>
         </GlassSurface>
       )}
     </div>

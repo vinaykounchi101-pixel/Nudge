@@ -427,10 +427,10 @@ export function SpatialChatWindow({
                           <div
                             key={`${msg.id}-text-${idx}`}
                             className={cn(
-                              "max-w-[90%] rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed whitespace-pre-wrap",
+                              "max-w-[90%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-wrap",
                               isUser
-                                ? "bg-sky-500/35 text-white"
-                                : "border border-white/15 bg-white/[0.08] text-white/95",
+                                ? "border border-sky-400/30 bg-sky-500/28 text-white"
+                                : "border border-white/14 bg-black/30 text-white/95",
                             )}
                           >
                             {part.text}
@@ -578,12 +578,12 @@ export function SpatialChatWindow({
         depthScale={depthScale}
         tier={tier}
         reducedMotion={reducedMotion}
-        className="relative z-20 mx-3 -mt-6"
+        className="relative z-20 mx-3 -mt-5"
       >
         <form onSubmit={handleFormSubmit}>
           <GlassPill
-            variant="clear"
-            className="flex items-center gap-1.5 px-3 py-1.5 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.65),0_10px_28px_-12px_var(--spatial-accent-warm)]"
+            variant="deep"
+            className="flex items-center gap-1.5 px-3 py-1.5 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.62)]"
           >
             <button
               type="button"
@@ -630,7 +630,7 @@ export function SpatialChatWindow({
               type="submit"
               disabled={!agentEnabled || isBusy || !input.trim()}
               aria-label="Send message"
-              className="glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white shadow-[0_2px_10px_rgba(29,155,240,0.45)] transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/35 disabled:shadow-none"
+              className="glass-hit-target flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-500 text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/35"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

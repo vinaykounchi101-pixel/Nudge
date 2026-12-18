@@ -166,7 +166,7 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
           <h2 className="text-lg font-semibold tracking-tight text-white">
             {VIEW_TITLES[activeView]}
           </h2>
-          <span className="text-xs text-white/55">
+          <span className="text-xs font-medium text-white/65">
             {tasksQuery.isLoading
               ? "Syncing..."
               : `· ${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`}
@@ -185,7 +185,7 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
 
       <div className="relative mb-3">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-white/50"
+          className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-white/55"
           aria-hidden="true"
         />
         <input
@@ -194,7 +194,7 @@ export function SpatialTaskPanel({ activeView }: SpatialTaskPanelProps) {
           onChange={(e) => setSearchInput(e.target.value)}
           aria-label="Search spatial tasks"
           placeholder="Search tasks, notes, or priority..."
-          className="w-full rounded-full border border-white/15 bg-white/[0.06] py-2 pr-9 pl-9 text-xs text-white placeholder:text-white/45 focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="w-full rounded-full border border-white/18 bg-black/25 py-2 pr-9 pl-9 text-xs text-white placeholder:text-white/50 focus-visible:outline-2 focus-visible:outline-sky-400"
         />
         {searchInput && (
           <button

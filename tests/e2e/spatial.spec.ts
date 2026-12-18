@@ -79,6 +79,22 @@ test.describe("Spatial Nudge E2E & Responsive Verification", () => {
       );
       expect(overflow, `Overflow detected on ${vp.name}`).toBe(false);
 
+      if (vp.name === "desktop-1440x900") {
+        // Verify zero pointer-following spotlight or laggy camera tilt
+        await page.mouse.move(220, 180);
+        await page.mouse.move(1180, 720);
+        const rigState = await page.evaluate(() => {
+          const root = document.querySelector(".nudge-spatial");
+          const rig = document.querySelector(".spatial-stage-rig");
+          const rootStyle = root?.getAttribute("style") ?? "";
+          const rigTransform = rig ? getComputedStyle(rig).transform : "none";
+          return { rootStyle, rigTransform };
+        });
+        expect(rigState.rootStyle).not.toContain("--spatial-gx");
+        expect(rigState.rootStyle).not.toContain("--spatial-rx");
+        expect(rigState.rigTransform).toBe("none");
+      }
+
       await page.screenshot({
         path: path.join(SCREENSHOT_DIR, `spatial-${vp.name}.png`),
         fullPage: false,

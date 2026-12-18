@@ -22,17 +22,17 @@ const PRIORITY_STYLES: Record<
   { dot: string; label: string; badge: string }
 > = {
   HIGH: {
-    dot: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.65)]",
+    dot: "bg-amber-400",
     label: "High",
     badge: "border-amber-400/35 bg-amber-400/15 text-amber-200",
   },
   MEDIUM: {
-    dot: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.55)]",
+    dot: "bg-sky-400",
     label: "Med",
     badge: "border-sky-400/30 bg-sky-400/15 text-sky-200",
   },
   LOW: {
-    dot: "bg-white/45",
+    dot: "bg-white/50",
     label: "Low",
     badge: "border-white/15 bg-white/10 text-white/75",
   },
@@ -177,7 +177,7 @@ export function SpatialTaskPill({
   return (
     <div
       className={cn(
-        "group flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-2 transition-all duration-150 hover:border-white/28 hover:bg-white/[0.11]",
+        "group flex items-center gap-3 rounded-2xl border border-white/16 bg-white/[0.07] px-3.5 py-2.5 transition-colors duration-150 hover:border-white/26 hover:bg-white/[0.11]",
         task.completed && "opacity-60",
       )}
     >
@@ -197,8 +197,8 @@ export function SpatialTaskPill({
           className={cn(
             "flex h-5 w-5 items-center justify-center rounded-full border transition-colors duration-150",
             task.completed
-              ? "border-sky-400 bg-sky-500 text-white shadow-[0_0_10px_rgba(56,189,248,0.45)]"
-              : "border-white/40 bg-black/20 text-transparent group-hover:border-sky-400/80",
+              ? "border-sky-400 bg-sky-500 text-white"
+              : "border-white/45 bg-black/25 text-transparent group-hover:border-sky-400/80",
           )}
         >
           <Check className="h-3 w-3" aria-hidden="true" />
@@ -208,14 +208,14 @@ export function SpatialTaskPill({
       <div className="min-w-0 flex-1">
         <p
           className={cn(
-            "truncate text-[13.5px] leading-snug font-medium text-white",
-            task.completed && "line-through text-white/60",
+            "truncate text-sm leading-snug font-semibold text-white/95",
+            task.completed && "line-through text-white/55",
           )}
         >
           {task.title}
         </p>
 
-        <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
           <span
             className={cn(
               "inline-block h-1.5 w-1.5 shrink-0 rounded-full",
@@ -223,16 +223,16 @@ export function SpatialTaskPill({
             )}
             aria-hidden="true"
           />
-          <span className="text-[10.5px] font-medium text-white/65">
+          <span className="text-[11px] font-medium text-white/70">
             {priorityMeta.label}
           </span>
           {dueLabel && (
-            <span className="rounded-full border border-white/15 bg-white/10 px-2 py-0.5 text-[10px] text-white/75">
+            <span className="rounded-full border border-white/14 bg-white/[0.09] px-2 py-0.5 text-[10.5px] font-medium text-white/80">
               {dueLabel}
             </span>
           )}
           {task.description && (
-            <span className="max-w-[160px] truncate text-[10.5px] text-white/50">
+            <span className="max-w-[180px] truncate text-[11px] text-white/60">
               · {task.description}
             </span>
           )}

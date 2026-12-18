@@ -35,12 +35,7 @@ export function SpatialWorkspace() {
   const isSpatial = tier === "spatial";
 
   return (
-    <SpatialStage
-      tier={tier}
-      reducedMotion={reducedMotion}
-      parallaxEnabled={settings.parallaxEnabled}
-      depthScale={settings.depthScale}
-    >
+    <SpatialStage tier={tier} reducedMotion={reducedMotion}>
       <EnvironmentLayer room={settings.room} />
 
       {/* Floating top-left restrained brand pill (no dashboard header bar) */}
@@ -68,9 +63,9 @@ export function SpatialWorkspace() {
         />
       </div>
 
-      <main className="mx-auto flex min-h-dvh w-full max-w-[1360px] flex-col justify-center px-3 pt-16 pb-4 sm:px-6 sm:pt-16 sm:pb-6">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[1180px] flex-col justify-center px-3 pt-16 pb-4 sm:px-6 sm:pt-16 sm:pb-6">
         {isSpatial ? (
-          <div className="grid h-[min(680px,calc(100dvh-6.5rem))] grid-cols-[56px_minmax(0,1.22fr)_minmax(340px,0.98fr)] items-stretch gap-5">
+          <div className="grid h-[min(640px,calc(100dvh-7.5rem))] grid-cols-[52px_minmax(0,0.94fr)_minmax(380px,1.06fr)] items-stretch gap-6">
             <DepthPlane
               layer="leftRail"
               depthScale={settings.depthScale}
